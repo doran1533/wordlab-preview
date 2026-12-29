@@ -7,6 +7,10 @@
 <title>WordLab · 从音标到雅思的发音-音节记忆工具</title>
 <meta name="description" content="小学 / 初中 / 高中 / 雅思全学段 6,030 词：48 个音标、12 条自然拼读、美式音标与音节拆解、16 条音系规则、38 条反向拼写规则与艾宾浩斯复习。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23394548%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%23d7dfc4%27 font-family=%27serif%27%3EWL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://dict.youdao.com">
+<link rel="preconnect" href="https://ydlunacommon-cdn.nosdn.127.net" crossorigin>
+<link rel="preconnect" href="https://fanyi.baidu.com">
+<link rel="preconnect" href="https://ssl.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>:root{
@@ -570,7 +574,8 @@ kbd{font:12px var(--ipa);background:#fff;border:1px solid var(--line);border-bot
 .audio-chip.playing{background:var(--ink);border-color:var(--ink);color:#fff}
 .audio-chip.playing .adot{background:#d7dfc4}
 .audio-chip:disabled{opacity:.45;cursor:not-allowed;background:#e9ece8}
-.audio-chip .adot{width:6px;height:6px;border-radius:50%;background:var(--m-cloud);flex:none}
+.audio-chip .adot{width:6px;height:6px;border-radius:50%;background:var(--m-cloud);flex:none;transition:background .15s}
+.audio-chip.ready .adot{background:var(--m-blue)}
 .audio-chip.local .adot{background:var(--m-olive)}
 .audio-chip.missing .adot{background:var(--irr)}
 .audio-chip .areg{font:600 9.5px var(--ipa);color:var(--ink3);margin-left:1px}
@@ -2386,7 +2391,9 @@ const WORD_AUDIO_MAP = Object.fromEntries(WORD_AUDIO_SOURCES.map(s => [s.id, s])
 const DEFAULT_WORD_AUDIO_SRC = 'yd_us';
 const SINGLE_ALPHA_RE = /^[a-z]+$/i;
 
-let wordAudioEl = null;
+let activeOnlineEl = null;
+const onlineAudioPool = new Map(); // url -> { el, ready, failed, readyCbs, failCbs }
+const ONLINE_POOL_MAX = 48;
 let wordAudioSettle = null;
 let wordAudioNode = null;
 let wordPlayToken = 0;
@@ -2399,20 +2406,76 @@ const localBufCache = new Map();
 const localRawCache = new Map();
 const localInflightMap = new Map();
 let detailPreloadToken = 0;
+let neighborPreloadTimer = null;
 
-function getWordAudioEl(){
-  if (!wordAudioEl) {
-    const a = new Audio();
-    a.preload = 'auto';
-    a.setAttribute('playsinline', 'true');
-    a.setAttribute('webkit-playsinline', 'true');
-    a.referrerPolicy = 'no-referrer';
-    wordAudioEl = a;
+function warmOnlineUrl(url, onReady, onFail){
+  if (!url) return null;
+  let entry = onlineAudioPool.get(url);
+  if (entry) {
+    // Refresh LRU order
+    onlineAudioPool.delete(url);
+    onlineAudioPool.set(url, entry);
+    if (entry.ready || entry.el.readyState >= 3) {
+      entry.ready = true;
+      if (onReady) setTimeout(onReady, 0);
+    } else if (entry.failed) {
+      if (onFail) setTimeout(onFail, 0);
+    } else {
+      if (onReady) entry.readyCbs.push(onReady);
+      if (onFail) entry.failCbs.push(onFail);
+    }
+    return entry;
   }
-  return wordAudioEl;
+  if (onlineAudioPool.size >= ONLINE_POOL_MAX) {
+    for (const [oldUrl, oldEntry] of onlineAudioPool) {
+      if (oldEntry.el === activeOnlineEl) continue;
+      onlineAudioPool.delete(oldUrl);
+      try {
+        oldEntry.el.pause();
+        oldEntry.el.removeAttribute('src');
+        oldEntry.el.load();
+      } catch(e) {}
+      break;
+    }
+  }
+  const a = new Audio();
+  a.preload = 'auto';
+  a.setAttribute('playsinline', 'true');
+  a.setAttribute('webkit-playsinline', 'true');
+  a.referrerPolicy = 'no-referrer';
+  entry = { el: a, ready: false, failed: false, readyCbs: onReady ? [onReady] : [], failCbs: onFail ? [onFail] : [] };
+  const markReady = () => {
+    if (entry.ready) return;
+    entry.ready = true;
+    entry.failed = false;
+    const cbs = entry.readyCbs.splice(0);
+    cbs.forEach(fn => { try { fn(); } catch(e) {} });
+  };
+  const markFail = () => {
+    if (entry.ready || entry.failed) return;
+    entry.failed = true;
+    const cbs = entry.failCbs.splice(0);
+    cbs.forEach(fn => { try { fn(); } catch(e) {} });
+  };
+  a.addEventListener('canplaythrough', markReady, { once: true });
+  a.addEventListener('loadeddata', markReady, { once: true });
+  a.addEventListener('error', markFail, { once: true });
+  a.src = url;
+  try { a.load(); } catch(e) {}
+  onlineAudioPool.set(url, entry);
+  return entry;
 }
+
+function isUrlPrebuffered(url){
+  const entry = onlineAudioPool.get(url);
+  return !!(entry && !entry.failed && (entry.ready || entry.el.readyState >= 3));
+}
+
 document.addEventListener('pointerdown', () => {
-  try { getSaAudioCtx(); } catch(e) {}
+  try {
+    getSaAudioCtx();
+    setTimeout(() => { try { loadSaAudioBuffer(); } catch(e) {} }, 60);
+  } catch(e) {}
 }, {once:true, passive:true});
 
 const djAudioBufCache = new Map();
@@ -2450,14 +2513,15 @@ function stopWordAudio(){
     wordAudioSettle = null;
     done({ ok: false, reason: 'cancelled' });
   }
-  if (wordAudioEl) {
+  if (activeOnlineEl) {
     try {
-      wordAudioEl.onended = null;
-      wordAudioEl.onerror = null;
-      wordAudioEl.onplaying = null;
-      wordAudioEl.pause();
-      wordAudioEl.currentTime = 0;
+      activeOnlineEl.onended = null;
+      activeOnlineEl.onerror = null;
+      activeOnlineEl.onplaying = null;
+      activeOnlineEl.pause();
+      if (activeOnlineEl.readyState >= 1) activeOnlineEl.currentTime = 0;
     } catch(e) {}
+    activeOnlineEl = null;
   }
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
   document.querySelectorAll('.audio-chip.playing, .audio-seq-btn.playing').forEach(n => n.classList.remove('playing'));
@@ -2467,16 +2531,21 @@ function detectLocalAudioServer(){
   if (localAudioBase !== undefined) return Promise.resolve(localAudioBase);
   if (localAudioProbe) return localAudioProbe;
   const candidates = [];
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const isStaticHost = /\.github\.io$/i.test(location.hostname || '');
+  if (!isStaticHost && (location.protocol === 'http:' || location.protocol === 'https:')) {
     candidates.push('');
   }
-  if (location.origin !== 'http://127.0.0.1:8765') {
+  if (location.protocol !== 'https:' && location.origin !== 'http://127.0.0.1:8765') {
     candidates.push('http://127.0.0.1:8765');
+  }
+  if (!candidates.length) {
+    localAudioBase = null;
+    return Promise.resolve(null);
   }
   localAudioProbe = (async () => {
     for (const base of candidates) {
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(() => ctrl.abort(), 900) : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 320) : null;
       try {
         const res = await fetch(`${base}/health`, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' });
         if (timer) clearTimeout(timer);
@@ -2642,7 +2711,17 @@ async function playLocalViaWebAudio(url, cacheKey, token){
 function playUrlOnce(url, token, timeoutMs){
   return new Promise(resolve => {
     if (token !== wordPlayToken) { resolve({ ok: false, reason: 'cancelled' }); return; }
-    const a = getWordAudioEl();
+    let entry = onlineAudioPool.get(url);
+    if (!entry || entry.failed || (entry.el && entry.el.error)) {
+      onlineAudioPool.delete(url);
+      entry = warmOnlineUrl(url);
+    } else {
+      onlineAudioPool.delete(url);
+      onlineAudioPool.set(url, entry);
+    }
+    if (!entry) { resolve({ ok: false, reason: 'empty-url' }); return; }
+    const a = entry.el;
+    activeOnlineEl = a;
     let settled = false;
     let started = false;
     let startTimer = null;
@@ -2655,6 +2734,7 @@ function playUrlOnce(url, token, timeoutMs){
       a.onended = null;
       a.onerror = null;
       if (wordAudioSettle === finish) wordAudioSettle = null;
+      if (activeOnlineEl === a) activeOnlineEl = null;
     };
     const finish = (r) => {
       if (settled) return;
@@ -2666,23 +2746,33 @@ function playUrlOnce(url, token, timeoutMs){
 
     a.onplaying = () => {
       started = true;
+      entry.ready = true;
       if (startTimer) { clearTimeout(startTimer); startTimer = null; }
     };
     a.onended = () => finish({ ok: true });
     a.onerror = () => {
+      entry.failed = true;
+      entry.ready = false;
       const code = a.error ? a.error.code : 0;
       finish({ ok: false, reason: `audio-err(${code})` });
     };
 
-    try { a.pause(); } catch(e) {}
+    try {
+      a.pause();
+      if (a.readyState >= 1) a.currentTime = 0;
+    } catch(e) {}
     a.volume = 1;
-    a.src = url;
-    try { a.load(); } catch(e) {}
-    startTimer = setTimeout(() => { if (!started) finish({ ok: false, reason: 'timeout' }); }, timeoutMs || 3800);
+    startTimer = setTimeout(() => { if (!started) finish({ ok: false, reason: 'timeout' }); }, timeoutMs || 2500);
     maxTimer = setTimeout(() => finish({ ok: started, reason: started ? '' : 'timeout' }), 15000);
     const p = a.play();
     if (p && typeof p.then === 'function') {
-      p.catch(e => finish({ ok: false, reason: (e && e.name) ? e.name : 'play-rejected' }));
+      p.then(() => {
+        if (!settled && !a.paused && a.readyState >= 2) {
+          started = true;
+          entry.ready = true;
+          if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+        }
+      }).catch(e => finish({ ok: false, reason: (e && e.name) ? e.name : 'play-rejected' }));
     }
   });
 }
@@ -2716,10 +2806,45 @@ function speak(text, sourceId, opts){
     return Promise.resolve(ok ? 'synth' : 'fail');
   }
 
+  const perUrlTimeout = (srcId === 'g_au' || srcId === 'g_us' || srcId === 'ox_us') ? 1800 : 2500;
+  const playOnlineUrls = async (urls, prevReason) => {
+    let lastReason = prevReason || '';
+    const readyNow = urls.some(u => isUrlPrebuffered(u));
+    setStatus(readyNow ? `正在播放：${src.label}…` : `正在加载：${src.label}（在线）…`, false);
+    for (const url of urls) {
+      const r = await playUrlOnce(url, token, perUrlTimeout);
+      if (token !== wordPlayToken) return 'cancelled';
+      if (r.ok) {
+        setStatus(`已播放：${src.label} · 在线音频`, false);
+        clearBtn();
+        return 'online';
+      }
+      lastReason = (lastReason ? lastReason + ' / ' : '') + `在线:${r.reason}`;
+    }
+    if (token !== wordPlayToken) return 'cancelled';
+    const synthOk = speakSynth(raw, src.lang);
+    const detail = lastReason ? `（${lastReason}）` : '';
+    setStatus(
+      synthOk
+        ? `${src.label} 暂不可用${detail}，已回退浏览器本地语音 (${src.lang})`
+        : `${src.label} 播放失败${detail}，请检查网络或本地音频服务`,
+      !synthOk
+    );
+    setTimeout(clearBtn, 700);
+    return synthOk ? 'synth' : 'fail';
+  };
+
+  // Fast synchronous path when no local SQLite server exists (e.g. GitHub Pages):
+  // fire a.play() immediately inside the user click gesture with zero await overhead
+  if (localAudioBase === null) {
+    return playOnlineUrls(src.online(norm), '');
+  }
+
   return (async () => {
     let lastReason = '';
-    // 1. Prefer local SQLite DB served by tools/serve_wordlab.py (via Web Audio API first, HTMLAudio fallback)
-    const base = await detectLocalAudioServer();
+    const base = localAudioBase !== undefined
+      ? localAudioBase
+      : await Promise.race([detectLocalAudioServer(), new Promise(r => setTimeout(() => r(null), 200))]);
     if (token !== wordPlayToken) return 'cancelled';
     if (base !== null) {
       const meta = localMetaCache.get(norm);
@@ -2734,7 +2859,7 @@ function speak(text, sourceId, opts){
           clearBtn();
           return 'local';
         }
-        const r2 = await playUrlOnce(localUrl, token, 2600);
+        const r2 = await playUrlOnce(localUrl, token, 2200);
         if (token !== wordPlayToken) return 'cancelled';
         if (r2.ok) {
           setStatus(`已播放：${src.label} · 本地音频库`, false);
@@ -2744,34 +2869,50 @@ function speak(text, sourceId, opts){
         lastReason = `本地:${r1.reason || r2.reason}`;
       }
     }
-
-    // 2. Fallback to direct online source URL(s)
-    const urls = src.online(norm);
-    setStatus(`正在加载：${src.label}（在线）…`, false);
-    for (const url of urls) {
-      const r = await playUrlOnce(url, token, 3800);
-      if (token !== wordPlayToken) return 'cancelled';
-      if (r.ok) {
-        setStatus(`已播放：${src.label} · 在线音频`, false);
-        clearBtn();
-        return 'online';
-      }
-      lastReason = (lastReason ? lastReason + ' / ' : '') + `在线:${r.reason}`;
-    }
-
-    // 3. Final offline fallback: browser local speechSynthesis
-    if (token !== wordPlayToken) return 'cancelled';
-    const synthOk = speakSynth(raw, src.lang);
-    const detail = lastReason ? `（${lastReason}）` : '';
-    setStatus(
-      synthOk
-        ? `${src.label} 暂不可用${detail}，已回退浏览器本地语音 (${src.lang})`
-        : `${src.label} 播放失败${detail}，请检查网络或本地音频服务`,
-      !synthOk
-    );
-    setTimeout(clearBtn, 700);
-    return synthOk ? 'synth' : 'fail';
+    return playOnlineUrls(src.online(norm), lastReason);
   })();
+}
+
+function preloadDefaultVoice(wordText){
+  const norm = String(wordText || '').trim().toLowerCase();
+  if (!norm) return;
+  const run = (base) => {
+    if (base === null) {
+      const defSrc = WORD_AUDIO_MAP[DEFAULT_WORD_AUDIO_SRC];
+      const urls = defSrc ? defSrc.online(norm) : [];
+      if (urls[0]) warmOnlineUrl(urls[0]);
+      return;
+    }
+    const cacheKey = `${norm}\0${DEFAULT_WORD_AUDIO_SRC}`;
+    if (localBufCache.has(cacheKey) || localRawCache.has(cacheKey)) return;
+    fetchLocalAudioMeta(norm).then(meta => {
+      const info = meta && meta[DEFAULT_WORD_AUDIO_SRC];
+      if (!info || info.status !== 'ok') return;
+      if (localBufCache.has(cacheKey) || localRawCache.has(cacheKey)) return;
+      const url = `${base}/api/audio?w=${encodeURIComponent(norm)}&s=${DEFAULT_WORD_AUDIO_SRC}`;
+      fetchLocalRaw(url, cacheKey).then(r => {
+        if (r.ab && saAudioCtx && !localBufCache.has(cacheKey)) {
+          decodeLocalBuf(saAudioCtx, r.ab, cacheKey).catch(() => {});
+        }
+      });
+    });
+  };
+  if (localAudioBase !== undefined) run(localAudioBase);
+  else detectLocalAudioServer().then(run);
+}
+
+function preloadWordNeighbors(curEntry){
+  if (!curEntry) return;
+  preloadDefaultVoice(curEntry.w);
+  if (neighborPreloadTimer) clearTimeout(neighborPreloadTimer);
+  neighborPreloadTimer = setTimeout(() => {
+    neighborPreloadTimer = null;
+    const adj = getAdjWords(curEntry.i);
+    if (adj.next) preloadDefaultVoice(adj.next.w);
+    const list = state.list || [];
+    if (adj.idx >= 0 && adj.idx + 2 < list.length) preloadDefaultVoice(list[adj.idx + 2].w);
+    if (adj.prev) preloadDefaultVoice(adj.prev.w);
+  }, 90);
 }
 
 function buildDetailAudioBar(wordText){
@@ -2843,44 +2984,91 @@ function buildDetailAudioBar(wordText){
   }, '▶ 连播对比');
   bar.append(seqBtn, statusEl);
 
-  // Reflect local SQLite cache status subtly with green dots, hide missing/failed sources, and silently preload
   const pToken = ++detailPreloadToken;
-  fetchLocalAudioMeta(norm).then(meta => {
-    if (pToken !== detailPreloadToken || !meta || !Object.keys(meta).length) return;
-    let localHit = 0;
-    const kept = [];
-    for (const s of availableSources) {
-      const chip = chipMap.get(s.id);
-      const info = meta[s.id];
-      if (!chip) continue;
-      if (info && (info.status === 'missing' || info.status === 'failed')) {
-        chip.remove();
-        chipMap.delete(s.id);
-        continue;
-      }
-      kept.push(s);
-      if (info && info.status === 'ok') {
-        chip.classList.add('local');
-        chip.title = `${s.label} (${s.reg}) · 本地音频库已缓存`;
-        localHit++;
-      }
-    }
-    availableSources = kept;
-    if (!availableSources.length) {
-      bar.style.display = 'none';
-      return;
-    }
-    if (localHit > 0) {
-      if (statusEl.textContent.startsWith('点击切换')) {
-        statusEl.textContent = `本地音频库已命中 ${localHit} 个音源（预加载中…）`;
-      }
-      preloadLocalAudios(norm, meta, pToken).then(ready => {
-        if (pToken !== detailPreloadToken || ready === 0) return;
-        if (statusEl.textContent.startsWith('本地音频库已命中') || statusEl.textContent.startsWith('点击切换')) {
-          statusEl.textContent = `已预加载 ${ready} 个本地音源 · 点击瞬播`;
+  detectLocalAudioServer().then(base => {
+    if (pToken !== detailPreloadToken) return;
+    if (base !== null) {
+      // Local SQLite mode: mark green dots, remove missing/failed chips, and decode into Web Audio buffer
+      fetchLocalAudioMeta(norm).then(meta => {
+        if (pToken !== detailPreloadToken || !meta || !Object.keys(meta).length) return;
+        let localHit = 0;
+        const kept = [];
+        for (const s of availableSources) {
+          const chip = chipMap.get(s.id);
+          const info = meta[s.id];
+          if (!chip) continue;
+          if (info && (info.status === 'missing' || info.status === 'failed')) {
+            chip.remove();
+            chipMap.delete(s.id);
+            continue;
+          }
+          kept.push(s);
+          if (info && info.status === 'ok') {
+            chip.classList.add('local');
+            chip.title = `${s.label} (${s.reg}) · 本地音频库已缓存`;
+            localHit++;
+          }
+        }
+        availableSources = kept;
+        if (!availableSources.length) {
+          bar.style.display = 'none';
+          return;
+        }
+        if (localHit > 0) {
+          if (statusEl.textContent.startsWith('点击切换')) {
+            statusEl.textContent = `本地音频库已命中 ${localHit} 个音源（预加载中…）`;
+          }
+          preloadLocalAudios(norm, meta, pToken).then(ready => {
+            if (pToken !== detailPreloadToken || ready === 0) return;
+            if (statusEl.textContent.startsWith('本地音频库已命中') || statusEl.textContent.startsWith('点击切换')) {
+              statusEl.textContent = `已预加载 ${ready} 个本地音源 · 点击瞬播`;
+            }
+          });
         }
       });
+      return;
     }
+
+    // Online mode (e.g. GitHub Pages): immediately warm default voice, then warm secondary chips after 120ms
+    let readyCnt = 0;
+    const onSourceWarm = (s) => {
+      if (pToken !== detailPreloadToken) return;
+      const chip = chipMap.get(s.id);
+      if (!chip || chip.classList.contains('ready')) return;
+      chip.classList.add('ready');
+      chip.title = `${s.label} (${s.reg}) · 在线音频已预缓冲`;
+      readyCnt++;
+      if (statusEl.textContent.startsWith('点击切换') || statusEl.textContent.startsWith('已预缓冲')) {
+        statusEl.textContent = `已预缓冲 ${readyCnt} 个在线音源 · 点击即播`;
+      }
+    };
+    const warmSource = (s) => {
+      if (!s || pToken !== detailPreloadToken) return;
+      const urls = s.online(norm);
+      if (!urls.length) return;
+      const tryIdx = (idx) => {
+        if (pToken !== detailPreloadToken || idx >= urls.length) {
+          if (s.id === 'ox_us' && pToken === detailPreloadToken) {
+            const chip = chipMap.get('ox_us');
+            if (chip) {
+              chip.remove();
+              chipMap.delete('ox_us');
+              availableSources = availableSources.filter(x => x.id !== 'ox_us');
+            }
+          }
+          return;
+        }
+        warmOnlineUrl(urls[idx], () => onSourceWarm(s), () => tryIdx(idx + 1));
+      };
+      tryIdx(0);
+    };
+
+    warmSource(WORD_AUDIO_MAP[DEFAULT_WORD_AUDIO_SRC]);
+    setTimeout(() => {
+      if (pToken !== detailPreloadToken) return;
+      const extraIds = ['yd_uk', 'bd_us'].concat(isSingle ? ['ox_us'] : []);
+      for (const id of extraIds) warmSource(WORD_AUDIO_MAP[id]);
+    }, 120);
   });
 
   return bar;
@@ -3476,6 +3664,7 @@ function renderDetail(e, animDir='fade'){
       : el('div', {class:'meter'}, el('div', {class:'cap'}, el('span', {class:'muted'}, '缩写 / 专有名词，整词记忆即可'), el('span', {}, locText))),
     e.n ? el('div', {class:'note'}, '⚠ 词表备注：' + e.n) : null);
   hero.append(buildDetailAudioBar(e.w));
+  preloadWordNeighbors(e);
   box.append(hero);
 
   if (hasAnalysis) {
@@ -3734,6 +3923,7 @@ function renderSrs(){
     ? `艾宾浩斯 ${EBB[curS].short} · 已复习 ${c.reps} 次${c.lapses ? ` · 错 ${c.lapses} 次` : ''}${eLoc ? ' · ' + eLoc : ''}`
     : `新词首学${eLoc ? ' · ' + eLoc : ''}`;
 
+  preloadDefaultVoice(e.w);
   if (set.autoSpeak && !srsSession.answered && !srsSession.flipped) speak(e.w);
 
   const card = el('div', {class:'card pcard'});
@@ -3913,6 +4103,7 @@ function renderPractice(){
   if (!P.cur) P.cur = pickNext();
   const e = P.cur;
   if (!e) { root.append(el('div', {class:'card empty'}, '这里还没有题目，换一个范围试试。')); return; }
+  preloadDefaultVoice(e.w);
   P.answered = false;
   const pLoc = [e.bk, e.u0].filter(Boolean).join(' · ');
   const card = el('div', {class:'card pcard'},
@@ -4078,6 +4269,11 @@ function renderPhonetics(){
         ? gInfo.examples
         : (cur.words || []).map(w => [w.word, w.ipa || '', w.zh || '']);
       const firstWord = examples.length ? examples[0][0] : '';
+      if (saAudioCtx) {
+        if (window.DJ_AUDIO_B64 && window.DJ_AUDIO_B64[cur.id]) loadDjAudioBuffer(cur.id);
+        else loadSaAudioBuffer();
+      }
+      if (firstWord) preloadDefaultVoice(firstWord);
       const metaTags = (gInfo.meta && gInfo.meta.length)
         ? gInfo.meta
         : [cur.group, cur.voicing ? (cur.voicing + '音') : '元音'];
