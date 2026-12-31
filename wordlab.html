@@ -513,9 +513,10 @@ kbd{font:12px var(--ipa);background:#fff;border:1px solid var(--line);border-bot
   .brand h1{font-size:18px}
   .brand p{font-size:11px}
   .logo{width:34px;height:34px;font-size:16px}
-  .tabs{display:flex;gap:2px;padding:3px;width:100%;overflow-x:auto}
-  .tab{flex:1 0 auto;text-align:center;padding:6px 7px;font-size:12.5px;border-radius:8px}
-  .tab .tbadge{margin-left:3px;padding:0 5px;font-size:10px}
+  .tabs{display:flex;gap:1px;padding:3px;width:100%;overflow-x:auto}
+  .tab{flex:1 0 auto;text-align:center;padding:6px 4.5px;font-size:11.8px;border-radius:8px;white-space:nowrap}
+  .tab-toyou{letter-spacing:.02em}
+  .tab .tbadge{margin-left:2px;padding:0 4px;font-size:9.5px}
   .detail,.card,#ipa-sheet,.rules-sec{scroll-margin-top:128px}
   .mobile-list-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 13px;border:1px solid var(--line);background:var(--paper);border-radius:12px;box-shadow:0 2px 10px rgba(57,69,72,.05);text-align:left}
   .mlb-left{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
@@ -588,6 +589,192 @@ kbd{font:12px var(--ipa);background:#fff;border:1px solid var(--line);border-bot
 @media (max-width:900px){
   .audio-seq-btn{margin-left:0}
 }
+
+/* ---------- TO YOU · Personal Daily Journal (Day One × Monet Palette) ---------- */
+.tab-toyou{font-family:var(--serif);letter-spacing:.05em;font-weight:600}
+.toyou-top-note{margin-left:auto;color:var(--ink3);font-size:13px;letter-spacing:.06em;white-space:nowrap}
+body.in-toyou #stage-bar,body.in-toyou #meta{display:none!important}
+body.in-toyou #toyou-top-note{display:block}
+@media (max-width:900px){
+  body.in-toyou #toyou-top-note{display:none}
+}
+
+.toyou{max-width:1180px;margin:0 auto;padding:22px 24px 56px;width:100%;min-width:0}
+.ty-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;padding:20px 24px;margin-bottom:18px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(250,251,249,.96),rgba(234,240,245,.88));border:1px solid var(--line);box-shadow:var(--shadow)}
+.ty-hero-left{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ty-title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ty-brand{font:600 28px/1.1 var(--serif);letter-spacing:.06em;color:var(--ink);margin:0}
+.ty-date-now{font-size:13.5px;color:var(--ink2);letter-spacing:.03em}
+.ty-sub{margin:0;font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ty-store-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:#edf2ee;color:var(--m-pine);border:1px solid #cdd7cf}
+.ty-store-pill.browser{background:#eaf0f6;color:var(--accent-ink);border-color:#c8d6e3}
+.ty-store-pill i{width:7px;height:7px;border-radius:50%;background:var(--m-olive);display:inline-block}
+.ty-store-pill.browser i{background:var(--m-blue)}
+
+.ty-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ty-stat{padding:6px 12px;border-radius:11px;background:rgba(255,255,255,.82);border:1px solid var(--line);display:inline-flex;align-items:baseline;gap:5px}
+.ty-stat b{font:600 17px/1 var(--serif);color:var(--ink)}
+.ty-stat span{font-size:12px;color:var(--ink3)}
+
+.ty-hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.ty-grid{display:grid;grid-template-columns:312px minmax(0,1fr);gap:20px;align-items:start}
+.ty-side{position:sticky;top:76px;display:grid;gap:14px;min-width:0}
+.ty-side .card{padding:16px 18px;margin-bottom:0}
+
+/* Month Calendar */
+.ty-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:6px}
+.ty-cal-title{font:600 15px var(--serif);color:var(--ink);letter-spacing:.02em}
+.ty-cal-nav{display:flex;align-items:center;gap:4px}
+.ty-icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 8px;font-size:12px;color:var(--ink2);transition:.14s}
+.ty-icon-btn:hover{border-color:var(--accent-ink);color:var(--accent-ink);background:var(--accent-soft)}
+.ty-cal-week{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;color:var(--ink3);margin-bottom:4px;font-weight:600}
+.ty-cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.ty-day{position:relative;aspect-ratio:1;border:1px solid transparent;background:transparent;border-radius:9px;font-size:12.5px;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;transition:.13s}
+.ty-day:hover:not(:disabled){background:#edf1ee;color:var(--ink)}
+.ty-day.muted-day{opacity:.32;cursor:default}
+.ty-day.is-today{font-weight:700;color:var(--accent-ink);border-color:#c3d2e0;background:#f2f6fa}
+.ty-day.has-entry{color:var(--ink);font-weight:600;background:#eff3ec}
+.ty-day.has-entry::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--m-olive);margin-top:2px}
+.ty-day.has-photo::after{background:var(--m-blue);box-shadow:0 0 0 2px rgba(124,131,59,.28)}
+.ty-day.sel{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+.ty-day.sel::after{background:#d7dfc4!important;box-shadow:none}
+.ty-cal-foot{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--ink3)}
+
+/* Search & Filters */
+.ty-search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;font-size:13.5px;transition:.15s}
+.ty-search:focus{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.ty-f-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.ty-pill{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:500;transition:.14s;display:inline-flex;align-items:center;gap:4px}
+.ty-pill:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.ty-pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.ty-sec-lbl{font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink3);margin:12px 0 6px;text-transform:uppercase}
+.ty-tag-cloud{display:flex;flex-wrap:wrap;gap:5px}
+.ty-tag-chip{border:1px solid #d5dcd6;background:#f4f6f3;color:var(--m-pine);border-radius:99px;padding:3px 9px;font-size:11.5px;transition:.13s}
+.ty-tag-chip:hover{border-color:var(--m-pine);background:#e7ede6}
+.ty-tag-chip.on{background:var(--m-pine);border-color:var(--m-pine);color:#fff}
+
+/* Composer Card */
+.ty-main{min-width:0;display:grid;gap:16px}
+.ty-composer{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;transition:.18s}
+.ty-composer.drag-over{border-color:var(--m-blue);box-shadow:0 0 0 4px var(--accent-soft)}
+.ty-comp-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ty-dt-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ty-dt-in{padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;color:var(--ink)}
+.ty-star-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:12.5px;color:var(--ink2);transition:.14s}
+.ty-star-btn.on{background:#f5f4e6;border-color:var(--m-chart);color:#5c6227;font-weight:600}
+.ty-draft-hint{font-size:11.5px;color:var(--ink3);margin-left:auto}
+
+/* Gentle Daily Prompt */
+.ty-prompt-box{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:14px;border-radius:11px;background:linear-gradient(90deg,#edf2f6,#f2f4ef);border:1px solid #d1dbe3}
+.ty-prompt-txt{font-size:13.5px;color:var(--ink);line-height:1.5;flex:1;min-width:0}
+.ty-prompt-txt small{display:block;font-size:11px;color:var(--accent-ink);font-weight:600;letter-spacing:.06em;margin-bottom:2px}
+.ty-prompt-acts{display:flex;align-items:center;gap:5px;flex:none}
+
+/* Mood & Weather Pickers */
+.ty-pick-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.ty-pick-lbl{font-size:12px;color:var(--ink3);margin-right:4px;font-weight:500}
+.ty-chip-opt{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;color:var(--ink2);transition:.13s}
+.ty-chip-opt:hover{border-color:var(--m-blue);color:var(--ink)}
+.ty-chip-opt.on{background:var(--accent-soft);border-color:var(--m-blue);color:var(--accent-ink);font-weight:600}
+
+/* Editorial Inputs */
+.ty-title-in{width:100%;border:0;border-bottom:1px dashed var(--line);background:transparent;padding:6px 2px 10px;margin-bottom:10px;font:600 21px/1.35 var(--serif);color:var(--ink);outline:none}
+.ty-title-in::placeholder{color:var(--m-mist);font-weight:400}
+.ty-title-in:focus{border-bottom-color:var(--accent-ink)}
+.ty-body-in{width:100%;min-height:156px;max-height:520px;resize:vertical;border:1px solid #dfe2dd;border-radius:12px;background:#fcfdfb;padding:14px 16px;font:400 15.5px/1.8 var(--sans);color:var(--ink);outline:none;transition:.15s}
+.ty-body-in:focus{border-color:var(--accent-ink);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.ty-body-in::placeholder{color:var(--m-mist)}
+
+/* Tags & Photo Upload in Composer */
+.ty-tags-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ty-tag-edit-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;background:#ebf0ea;color:var(--m-pine);font-size:12px;font-weight:500}
+.ty-tag-edit-chip button{border:0;background:none;padding:0;color:inherit;font-weight:700;opacity:.7}
+.ty-tag-edit-chip button:hover{opacity:1}
+.ty-tag-in{border:1px dashed var(--line);background:#fff;border-radius:99px;padding:3px 11px;font-size:12px;width:146px;outline:none}
+.ty-tag-in:focus{border-color:var(--m-pine);border-style:solid}
+
+.ty-photos-draft{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px;margin-top:12px}
+.ty-ph-card{position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ty-ph-card img{width:100%;height:102px;object-fit:cover;display:block;cursor:zoom-in}
+.ty-ph-card input{border:0;border-top:1px solid #eceee9;padding:5px 7px;font-size:11.5px;outline:none;background:#fafbf9}
+.ty-ph-del{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(57,69,72,.78);color:#fff;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.ty-ph-del:hover{background:var(--irr)}
+
+.ty-comp-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #e7e9e4}
+.ty-comp-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ty-comp-meta{font-size:12px;color:var(--ink3)}
+
+/* Day One Timeline Feed */
+.ty-month-grp{display:grid;gap:12px}
+.ty-month-hd{display:flex;align-items:center;gap:10px;font:600 14px var(--serif);color:var(--ink2);letter-spacing:.05em;margin:6px 0 2px}
+.ty-month-hd::after{content:"";flex:1;height:1px;background:var(--line)}
+.ty-entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.ty-day-badge{position:sticky;top:84px;text-align:center;padding:8px 4px;border-radius:12px;background:rgba(250,251,249,.88);border:1px solid var(--line)}
+.ty-day-badge b{display:block;font:600 24px/1.05 var(--serif);color:var(--ink)}
+.ty-day-badge span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
+.ty-day-badge small{display:block;font-size:10.5px;color:var(--m-blue);margin-top:2px;font-weight:600}
+
+.ty-entry-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 24px;min-width:0;transition:.15s}
+.ty-entry-card:hover{border-color:#c2c9c4}
+.ty-entry-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;font-size:12.5px;color:var(--ink3)}
+.ty-meta-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:99px;background:#f0f3f0;color:var(--ink2);font-size:12px}
+.ty-entry-acts{margin-left:auto;display:flex;align-items:center;gap:4px}
+.ty-act-btn{border:0;background:transparent;color:var(--ink3);padding:3px 7px;border-radius:6px;font-size:12px;transition:.12s}
+.ty-act-btn:hover{background:#ecefe9;color:var(--ink)}
+.ty-act-btn.starred{color:#7C833B;font-weight:700}
+.ty-act-btn.del:hover{background:#f5e9e6;color:var(--irr)}
+
+.ty-entry-prompt{margin:0 0 10px;padding:7px 12px;border-left:3px solid var(--m-sky);background:#f2f5f8;border-radius:0 8px 8px 0;font-size:12.5px;color:var(--ink2)}
+.ty-entry-title{margin:0 0 8px;font:600 20px/1.35 var(--serif);color:var(--ink)}
+.ty-entry-body{font-size:15px;line-height:1.82;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.ty-inline-tag{color:var(--m-pine);background:#ebf0ea;padding:1px 7px;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;margin:0 1px}
+.ty-inline-tag:hover{background:#dce6da}
+
+/* Entry Photo Gallery */
+.ty-gallery{display:grid;gap:8px;margin-top:14px}
+.ty-gallery.g-1{grid-template-columns:minmax(0,460px)}
+.ty-gallery.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ty-gallery.g-many{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.ty-gal-item{margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f3f5f3;cursor:zoom-in}
+.ty-gal-item img{width:100%;max-height:340px;object-fit:cover;display:block;transition:transform .22s}
+.ty-gallery.g-2 .ty-gal-item img,.ty-gallery.g-many .ty-gal-item img{height:176px}
+.ty-gal-item:hover img{transform:scale(1.02)}
+.ty-gal-item figcaption{padding:5px 9px;font-size:12px;color:var(--ink2);background:#fafbf9;border-top:1px solid #eceee9}
+
+.ty-entry-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ty-empty{padding:52px 24px;text-align:center;background:var(--paper);border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--ink2)}
+.ty-empty h3{font:600 20px var(--serif);color:var(--ink);margin:0 0 6px}
+.ty-empty p{margin:0 auto 14px;max-width:420px;font-size:13.5px;color:var(--ink3);line-height:1.65}
+
+/* Lightbox Modal */
+.ty-lightbox{position:fixed;inset:0;z-index:80;background:rgba(36,44,46,.86);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.ty-lb-img{max-width:min(92vw,1080px);max-height:78vh;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.38);object-fit:contain;background:#1e2527}
+.ty-lb-cap{margin-top:12px;color:#eef1f2;font-size:14px;text-align:center;max-width:680px}
+.ty-lb-close{position:absolute;top:18px;right:22px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:6px 14px;font-size:13px}
+.ty-lb-close:hover{background:rgba(255,255,255,.24)}
+.ty-lb-nav{position:absolute;top:50%;transform:translateY(-50%);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;display:inline-flex;align-items:center;justify-content:center}
+.ty-lb-nav:hover{background:rgba(255,255,255,.25)}
+.ty-lb-nav.prev{left:20px}
+.ty-lb-nav.next{right:20px}
+
+@media (max-width:920px){
+  .toyou{padding:14px 12px 44px}
+  .ty-hero{padding:16px}
+  .ty-grid{grid-template-columns:minmax(0,1fr)}
+  .ty-side{position:static}
+  .ty-entry{grid-template-columns:52px minmax(0,1fr);gap:10px}
+  .ty-entry-card,.ty-composer{padding:16px}
+  .ty-day-badge{position:static;padding:6px 2px}
+  .ty-day-badge b{font-size:20px}
+}
+@media (max-width:540px){
+  .ty-entry{grid-template-columns:minmax(0,1fr)}
+  .ty-day-badge{display:flex;align-items:baseline;gap:8px;padding:4px 10px;width:fit-content}
+  .ty-day-badge b{font-size:17px}
+  .ty-gallery.g-2{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 </head>
 <body>
@@ -605,9 +792,11 @@ kbd{font:12px var(--ipa);background:#fff;border:1px solid var(--line);border-bot
     <button id="tab-srs" class="tab" data-tab="srs" role="tab" title="艾宾浩斯间隔复习">复习 <span id="srs-badge" class="tbadge"></span></button>
     <button id="tab-practice" class="tab" data-tab="practice" role="tab">自由练习</button>
     <button id="tab-rules" class="tab" data-tab="rules" role="tab">规则库</button>
+    <button id="tab-toyou" class="tab tab-toyou" data-tab="toyou" role="tab" title="TO YOU · 写给自己的每日私人记录">TO YOU</button>
   </nav>
   <div class="stage-bar" id="stage-bar" role="group" aria-label="选择学段"></div>
   <div class="meta" id="meta"></div>
+  <div class="toyou-top-note" id="toyou-top-note" hidden>写给自己的每一天 · 私人记录</div>
 </header>
 
 <main id="view-learn" class="view on">
@@ -666,6 +855,10 @@ kbd{font:12px var(--ipa);background:#fff;border:1px solid var(--line);border-bot
 
 <main id="view-rules" class="view">
   <section class="rules" id="rules"></section>
+</main>
+
+<main id="view-toyou" class="view">
+  <section class="toyou" id="toyou"></section>
 </main>
 
 <script id="rules-data" type="application/json">{"ntu_rules":[{"id":"ntu_ae_tap","title":"美式闪音 Tap [ɾ]","badge":"闪音 [ɾ]","lectures":["AA05","AA07","AA09","AA13"],"priority":"高频听力混淆","principle":"美式英语中 /t, d/ 夹在元音（含 V+r）与非重读元音之间时变成舌尖闪音 [ɾ]（如 water, pity, tutor, limited），听感极像极短的 /d/。","trap":"听到像短 /d/ 的闪音时，切勿直接写成 d——反推拼写要优先检查高频的 t / tt（以及 d / dd）。","examples":["waterfall","tutor","limited","suitable"],"count":139,"sample_ids":[6,45,33,64,5,66,72,85]},{"id":"ntu_glottal_nasal","title":"喉塞音 [ʔ] 与鼻腔爆破 [ʔn̩]（边界修订）","badge":"喉塞 [ʔ]","lectures":["AA04","AA05","AA07","AA09","AA12"],"priority":"高频漏字母陷阱","principle":"/t/ 仅在 /ən/ 前（-ten/-ton/-tain/-tant/-tence，如 button ['bʌʔn̩], mountain, important, sentence）或音节尾 /t/ 后接辅音音节（department, fitness）时变成喉塞音 [ʔ]，绝不读闪音 [ɾ]；注意：/t/ + /əl/（如 hospital, capital, digital, little）在美音中通常读闪音 [ɾ] 而非喉塞音。","trap":"听到鼻腔爆破直接吞音或短促顿音时，极易漏写字母 t，必须补全喉塞位置的 t；听到 [ɾɫ̩] 时优先排查 -tal / -tle。","examples":["department","mountain","uncertain","fitness","button","sentence"],"count":27,"sample_ids":[95,145,850,702,620,1098,122,135]},{"id":"ntu_schwa_elision","title":"重音后弱读元音省音（Schwa Elision，边界修订）","badge":"弱读省音 (ə)","lectures":["AA07","AA10","AA13"],"priority":"少听音节陷阱","principle":"仅限重读音节之后的词中非重读 /ə/（尤其在 /r, l, n/ 前，如讲义纠错的 different ['dɪfɹənt]、separate ['sɛpɹət]，以及词典标词中 (ə) 的 conference, opera, catalogue, bakery, moderate）口语常脱落少读一个音节（排除词尾成音节辅音 -tion/-ment/-ble 等与重音前音节）。","trap":"耳朵听到的音节数比拼写少（如 3 音节听成 2 音节），拼写时要把脱落的中间元音字母（e/a/o/u）在辅音间补回来。","examples":["conference","reference","bakery","moderate","cookery","opera","cultural","catalogue"],"count":40,"sample_ids":[22,42,41,5,31,65,101,64]},{"id":"ntu_sp_unaspirated","title":"/s/ 后清塞音不送气（sp / st / sk）","badge":"s后不送气","lectures":["AA07","AA11","AA13"],"priority":"清浊听辨规律","principle":"清塞音 /p, t, k/ 紧跟在同一音节首 /s/ 后时完全失去送气（如 stomach ['stʌmək], screen, station, express），物理听感接近普通话的 b, d, g。","trap":"听到类似 sb / sd / sg 的声音时，记住英语音节首 s 后永远拼清辅音 p / t / k(c/ch/qu)，绝不拼 b / d / g。","examples":["express","screen","studio","instruction"],"count":112,"sample_ids":[7,49,69,53,23,39,98,125]},{"id":"ntu_yod_drop","title":"美式 /j/ 介音脱落（Yod-dropping）","badge":"美式省 /j/","lectures":["AA06","AA14"],"priority":"英美口音差异","principle":"在齿龈音 /t, d, n, s, l/ 后，英音保留上升介音 /juː/（如书中 ['tjuːtə], ['stjuːdɪəʊ]），美式英语常脱落 /j/ 直读 /u/。","trap":"美式听力听到 /tu, du, nu, su/ 时，拼写往往是单个元音字母 u（tu / du / nu / su），不要误拼成 oo！","examples":["tutor","studio","avenue","suitable"],"count":34,"sample_ids":[45,69,9,35,44,160,171,208]},{"id":"ntu_pos_stress","title":"词性转换重音移位（名/形前重 · 动后重）","badge":"名动重音移位","lectures":["AA03","AA06","AA10","AA12"],"priority":"一词两读辨析","principle":"同形多音节词作名词或形容词时重音多在前，作动词时重音常后移（或词尾元音读全元音不弱化，如 desert, permit, record, certificate, separate, transfer, refund）。","trap":"重音移位会引起邻近音节弱化成 /ə/，使名/动两种读音听起来像两个词，但拼写完全相同。","examples":["desert","permit","certificate","refund"],"count":16,"sample_ids":[1030,1280,209,433,5,187,244,341]},{"id":"ntu_s_ed_assim","title":"词尾 -s/-es 与 -ed 清浊同化与插音","badge":"-s/-ed 同化","lectures":["AA03","AA06","AA09","AA11","AA12"],"priority":"语法词尾规律","principle":"-s 在浊音后同化读 [z]、清音后读 [s]、咝音后插音读 [əz]；-ed 在清音后读 [t]、浊音后读 [d]、/t,d/ 后插音读 [ɪd/əd]。","trap":"词尾听到 [t] 或 [z] 时，先结合词义/词性判断是不是动词过去式 -ed 或复数 -s/-es。","examples":["limited","mixed","advanced","trousers"],"count":31,"sample_ids":[33,414,327,228,2,152,284,328]},{"id":"ntu_nasal_epenthesis","title":"软腭鼻音同化（nk/nc/ng）与鼻擦插音（边界修订）","badge":"鼻音同化/插音","lectures":["AA04","AA10","AA13","AA14"],"priority":"隐性字母规律","principle":"① n 在 /k, g/ 前同化必读 /ŋ/（tank [tæŋk]）；② ng 在词中常保留 /ŋɡ/ 读音（single, finger, angle, bungalow）；③ 鼻音接清擦音间常插入同部位塞音（如 length [lɛŋkθ], strength [stɹɛŋkθ], conference/sense [nts]）。","trap":"听到 /ŋk/ 拼 nk/nc（非 ngk）；词中听到 /ŋɡ/ 拼 ng（非 ngg）；在 -ngth/-nce/-nse 中听到过渡塞音 [k/p/t] 时，不要多写塞音字母！","examples":["tank","length","conference","financial","single","finger"],"count":89,"sample_ids":[32,399,22,55,199,1259,15,39]},{"id":"ntu_compound_stress","title":"复合词与短语重音法则","badge":"复合词重音","lectures":["AA04","AA05","AA07","AA08","AA09","AA10","AA14"],"priority":"切块记忆利器","principle":"复合名词（N+N）主重音落在第一词（*water-fall, *credit card）；但材料修饰（leather *shoes）、Adj+N（first *aid）及短语动词（log *in）重音在后词。","trap":"长词先按重音切分成两个熟词词素（Morpheme Encoding），记忆负担直接减半。","examples":["waterfall","leather shoes","first aid","townhall"],"count":171,"sample_ids":[6,2,21,68,14,25,53,84]},{"id":"ntu_rhotic_r","title":"美式儿化音 R-coloring（[ɝ/ɚ]）","badge":"美式儿化 r","lectures":["AA06","AA07","AA09","AA12","AA14"],"priority":"美音核心特征","principle":"美语为儿化方言，元音后 r 全部卷舌（重读 [ɝ] 如 bird，非重读 [ɚ] 如 teacher）；英音（书中音标）则省去韵尾 r 读长元音或中向双元音。","trap":"听美音只要听到卷舌儿化音，拼写里一定有字母 r；重读 [ɝ] 重点排查 er/ir/ur/wor/ear。","examples":["beginner","performer","conference","waterfall"],"count":436,"sample_ids":[0,63,22,6,2,3,5,13]},{"id":"ntu_dark_l","title":"韵尾舌根化边音 Dark /l/ [ɫ]","badge":"Dark [ɫ]","lectures":["AA05","AA11","AA13"],"priority":"韵尾辨音细节","principle":"/l/ 在元音后（音节尾）舌根抬起发成 Dark [ɫ]（如 wheel, pull [pʰʊəɫ], health），听感像元音后多了一截模糊的 [ʊ/ə] 过渡。","trap":"不要把 [ɫ] 前的过渡滑音误写成多余元音字母，也不要漏写韵尾的 l / ll。","examples":["wheel","waterfall","available","cancel"],"count":254,"sample_ids":[4,6,52,62,17,47,55,64]},{"id":"ntu_pre_fortis","title":"韵尾清浊控制元音长短","badge":"元音时长辨清浊","lectures":["AA05","AA06","AA08","AA09","AA13","AA14"],"priority":"词尾不除阻辨音","principle":"英语词尾塞音常不除阻 [p̚, t̚, k̚]，母语者主要靠前元音长短分辨清浊：清辅音前元音短促（block, type），浊辅音前明显拉长（code, kid, avoid）。","trap":"词尾辅音听不清时：元音短促有力 → 拼清辅音（p/t/k/f/s/ce）；元音拉长饱满 → 拼浊辅音（b/d/g/v/z/se）。","examples":["code","avoid","block","type"],"count":230,"sample_ids":[8,40,59,36,2,3,7,11]},{"id":"ntu_gemination","title":"辅音双写判别：重读闭音节锁短与前缀同化（Gemination，新增）","badge":"重读双写辅音","lectures":["AA06","AA12","构词音系"],"priority":"构词单双写规律","principle":"① 词干以重读闭音节「单元音 + 单辅音」结尾（w/x/y 除外），加元音后缀（-er/-ing/-ed/-est/-able）时必双写尾辅音以锁住前短元音（如 be·gin→beginner, pre·fer→preferred, swim→swimming）；若重音不在尾音节则不双写（如 lim·it→limited）；② 拉丁前缀同化（ac-, ap-, at-, com-/cor-, op-, sup-）也会触发双写（如 accommodation, recommend）。","trap":"听到短元音后接单一辅音感（如 [bɪˈɡɪnɚ]）却拼了双写，切勿漏写第二个辅音：看重音是否落在后缀前紧邻的短闭音节（beginner nn vs limited t），同时记清高频同化前缀（ac-com-mo-da-tion）。","examples":["beginner","preferred","swimming pool","regrettable","accommodation","recommend"],"count":98,"sample_ids":[0,284,210,910,102,510,1,28]},{"id":"ntu_palatalization","title":"齿龈音颚化同化（Palatalization，新增）","badge":"颚化音变","lectures":["AA10","AA13"],"priority":"高频音变拼写陷阱","principle":"齿龈音 /t, d, s, z/ 后接 /j/（u, i/e 等前）发生颚化融合：tu/t→/tʃ/（feature, century），du/d→/dʒ/（procedure, gradual），su/ssu/s→/ʃ/ 或 /ʒ/（insurance, measure, leisure），部分 s+tion/si 也现颚化。","trap":"在词中或词尾弱读节前听到 ch / j / sh / zh 音感时，切勿直接按声音拼成 ch / j / sh，优先排查高频构词拼写 tu / du / su / si / ti！","examples":["feature","manufacture","century","procedure","gradual","measure"],"count":38,"sample_ids":[169,44,387,964,812,718,19,99]},{"id":"ntu_silent_clusters","title":"高频静音字母群扩展（Silent Clusters，新增）","badge":"高频静音组合","lectures":["AA13","正字法补全"],"priority":"视觉词块记忆","principle":"除 kn-/wr-/-mb/-alk 外，英语还有五大高频静音集群：① gh 在辅音前或词尾静音（ight, eigh, augh, ough）；② sc 在 e/i/y 前 c 静音（science, scenery）；③ gu 在元音前 u 静音以保硬 /ɡ/（guard, guest, catalogue）；④ -stle/-sten 中 t 静音（castle）；⑤ 词素尾 -gn 中 g 静音（sign, campaign, assignment）及词首 ps-（psychology）。","trap":"切勿按单字母逐个凑音，必须整块（Chunk）记忆：听到 /aɪt/ 排查 ight，听到 /s/ 开头排查 sc，听到 /ɡ/ 后接 e/i/a 排查 gu/-gue，听到 /səl/ 排查 -stle。","examples":["midnight","weight","science","guard","catalogue","castle"],"count":39,"sample_ids":[133,1067,235,369,242,1053,27,29]},{"id":"ntu_ga_rp_bridge","title":"英美音双向对齐法则（GA ↔ RP，新增）","badge":"英美音转换","lectures":["AA06","AA14","雅思实战"],"priority":"雅思真题实战桥接","principle":"词库以美音（GA）为拆音基准，而书中音标与雅思真题常为英音（RP），二者存在五大系统对应：① 儿化对应：美音 [ɝ/ɚ/r] ↔ 英音长元音或中向双元音 [ɜː/ɑː/ɔː/ɪə/eə]；② TRAP–BATH 分裂：在 f/s/θ/ns/nt/mp 前，美音读 /æ/ 而英音读长 /ɑː/（如 plant, staff, dancing, advantage），拼写绝无 r；③ Yod 脱落：美音 [tu/du/nu] ↔ 英音 [tjuː/djuː/njuː]；④ LOT 对应：美音 /ɑ/（hostel, topic）↔ 英音圆唇 /ɒ/；⑤ 高频词异读异拼（如 laboratory, advertisement, leisure, theatre, harbour）。","trap":"考场听英音长 [ɑː] 务必先辨别：是 ar 省略卷舌（如 park）还是 BATH 短 a 拉长（如 plant, staff, advantage，绝对不要多加 r！）；听到美音闪音 [ɾ] 可对照英音清晰 [t] 确认拼写。","examples":["plant","staff","dancing","tutor","theatre","hostel","laboratory","advertisement"],"count":294,"sample_ids":[30,512,404,45,66,87,1315,194]}],"spelling_rules":[{"id":"p0_r_ar","category":"r-controlled","phoneme":"/ɑr/","grapheme":["ar"],"condition":"元音+r 结构（环境优先，优先级高于闭音节与元音组合）","priority":0,"examples":["car","park","chart"],"exceptions":["father (/ɑ/ 无 r)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_r_er_ir_ur","category":"r-controlled","phoneme":"/ɝ / ɚ/","grapheme":["er","ir","ur"],"condition":"重读 r-controlled（or 在 w 后常读 /ɝ/）","priority":0,"examples":["her","bird","fur","word"],"exceptions":["ear (research)","our (journal)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_r_or","category":"r-controlled","phoneme":"/ɔr/","grapheme":["or","ore","oor","oar"],"condition":"r-controlled 音节（覆盖元音组合规律）","priority":0,"examples":["for","storm","score","keyboard","outdoor"],"exceptions":["course / source (our→/ɔr/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_r_air_are","category":"r-controlled","phoneme":"/ɛr/","grapheme":["air","are","ear"],"condition":"r-controlled 前元音（覆盖 silent-e 与元音组合）","priority":0,"examples":["armchair","repair","share","prepare","warehouse"],"exceptions":["wear / bear (ear)","their (eir)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_r_ear_eer","category":"r-controlled","phoneme":"/ɪr/","grapheme":["ear","eer","ere"],"condition":"r-controlled 高前元音","priority":0,"examples":["fear","gear","appearance","engineer","career"],"exceptions":["atmosphere (-ere)","learn (ear→/ɝ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_se_a","category":"silent-e","phoneme":"/eɪ/","grapheme":["a_e"],"condition":"CVCe 静音 e 结构","priority":0,"examples":["make","face","cake"],"exceptions":["have (/æ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_se_i","category":"silent-e","phoneme":"/aɪ/","grapheme":["i_e"],"condition":"CVCe 静音 e 结构","priority":0,"examples":["bike","time","price"],"exceptions":["give / live (/ɪ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_se_o","category":"silent-e","phoneme":"/oʊ/","grapheme":["o_e"],"condition":"CVCe 静音 e 结构","priority":0,"examples":["home","code","note"],"exceptions":["come / love (/ʌ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_se_u","category":"silent-e","phoneme":"/ju / u/","grapheme":["u_e"],"condition":"CVCe 静音 e 结构","priority":0,"examples":["cute","rule","tube"],"exceptions":["美音齿龈音后常省 /j/"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_se_e","category":"silent-e","phoneme":"/i/","grapheme":["e_e"],"condition":"CVCe 静音 e 结构","priority":0,"examples":["these","complete","scene"],"exceptions":["there / where (/ɛr/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_soft_c","category":"context-consonant","phoneme":"/s/","grapheme":["c","ce","ci","cy"],"condition":"c 在 e, i, y 前软化读 /s/","priority":0,"examples":["city","cinema","agency"],"exceptions":["其余环境多读 /k/ (cat)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_soft_g","category":"context-consonant","phoneme":"/dʒ/","grapheme":["g","ge","dge"],"condition":"g 在 e, i, y 前常软化读 /dʒ/","priority":0,"examples":["giant","agency","garage"],"exceptions":["get / give / gift (/ɡ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_silent_kn","category":"silent-letter","phoneme":"/n/","grapheme":["kn-"],"condition":"词首 kn- 中 k 不发音","priority":0,"examples":["know","knife","knowledge"],"exceptions":["gn- (sign / design)"],"memoryType":"lexical","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_silent_wr","category":"silent-letter","phoneme":"/r/","grapheme":["wr-"],"condition":"词首 wr- 中 w 不发音","priority":0,"examples":["write","wrap","wrong"],"exceptions":[],"memoryType":"lexical","source":"IPA.docx + AA13","evidenceLevel":"document-explicit"},{"id":"p0_silent_mb","category":"silent-letter","phoneme":"/m/","grapheme":["-mb"],"condition":"词尾 -mb 中 b 不发音","priority":0,"examples":["comb","climb","thumb"],"exceptions":["number (b 在词中发音)"],"memoryType":"lexical","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_silent_alk","category":"silent-letter","phoneme":"/ɔk/","grapheme":["-alk"],"condition":"词尾 -alk 中 l 不发音","priority":0,"examples":["talk","walk","chalk"],"exceptions":["milk / bulk (l 保留)"],"memoryType":"lexical","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p0_silent_gh_gn","category":"silent-letter","phoneme":"/aɪ / eɪ / n/","grapheme":["igh","eigh","-gn"],"condition":"gh 在辅音前或词尾静音；gn 在词素尾 g 静音","priority":0,"examples":["midnight","weight","thorough","sign","campaign","assignment"],"exceptions":["laugh / rough / enough (gh→/f/)","signal / signature (派生词内 g 恢复发音)"],"memoryType":"chunk","source":"正字法静音集群补全","evidenceLevel":"corpus-supported"},{"id":"p0_silent_sc_gu_st","category":"silent-letter","phoneme":"/s / ɡ / səl/","grapheme":["sc (+e/i/y)","gu (+元音/-gue)","-stle / -sten"],"condition":"sc 合并读 /s/；gu 中 u 静音保硬 /ɡ/；-stle/-sten 中 t 静音","priority":0,"examples":["science","scenery","guard","guest","catalogue","castle"],"exceptions":["distinguish / language (gu→/ɡw/)"],"memoryType":"chunk","source":"正字法静音集群补全","evidenceLevel":"corpus-supported"},{"id":"p1_short_a","category":"closed-vowel","phoneme":"/æ/","grapheme":["a"],"condition":"重读闭音节","priority":1,"examples":["cat","man","campus"],"exceptions":["laugh / plaid"],"memoryType":"phoneme","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_short_e","category":"closed-vowel","phoneme":"/ɛ/","grapheme":["e"],"condition":"重读闭音节","priority":1,"examples":["bed","pen","select"],"exceptions":["head / bread (ea)","said (ai)"],"memoryType":"phoneme","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_short_i","category":"closed-vowel","phoneme":"/ɪ/","grapheme":["i"],"condition":"重读闭音节","priority":1,"examples":["sit","big","limit"],"exceptions":["system / gym (y)","busy (u)"],"memoryType":"phoneme","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_short_u","category":"closed-vowel","phoneme":"/ʌ/","grapheme":["u"],"condition":"重读闭音节","priority":1,"examples":["cup","sun","budget"],"exceptions":["cover / love (o)","double (ou)"],"memoryType":"phoneme","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_short_o_us","category":"closed-vowel","phoneme":"/ɑ/","grapheme":["o","a"],"condition":"美式重读闭音节（英音常为 /ɒ/）","priority":1,"examples":["hot","stop","topic","drama"],"exceptions":["watch / quality (w/qu 后 a→/ɑ/)"],"memoryType":"phoneme","source":"IPA.docx + AA14","evidenceLevel":"document-explicit"},{"id":"p1_long_u","category":"vowel-team","phoneme":"/u / ju/","grapheme":["oo","u","ue","ew"],"condition":"长后高元音（开音节或元音组合；美音齿龈音后常省 /j/）","priority":1,"examples":["pool","studio","avenue","suitable","view"],"exceptions":["group / youth (ou)","fruit / juice (ui)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_short_oo","category":"closed-vowel","phoneme":"/ʊ/","grapheme":["oo","u","oul"],"condition":"短后高元音（多见于 k, d, l, sh, t 前）","priority":1,"examples":["book","cookery","wood","wooden","put"],"exceptions":["oo 多数读长 /u/，短 /ʊ/ 高频词归类记"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_digraphs","category":"consonant-digraph","phoneme":"/ʃ, tʃ, θ, ð, ŋ, f/","grapheme":["sh","ch/tch","th","ng","ph"],"condition":"双字母辅音组合稳定映射","priority":1,"examples":["ship","chair","think","this","sing","photo"],"exceptions":["chorus (ch→/k/)","chef (ch→/ʃ/)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p1_cle","category":"consonant-le","phoneme":"/əl/","grapheme":["-le"],"condition":"词尾 辅音+le 独立成音节","priority":1,"examples":["table","apple","available"],"exceptions":["label / camel (-el)","local (-al)"],"memoryType":"chunk","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_ei_team","category":"vowel-team","phoneme":"/eɪ/","grapheme":["ai (词中)","ay (词尾)"],"condition":"元音组合位置互补规律","priority":2,"examples":["rain","wait","day","delay"],"exceptions":["great (ea)","eight (eigh)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit + project-derived"},{"id":"p2_oi_team","category":"vowel-team","phoneme":"/ɔɪ/","grapheme":["oi (词中)","oy (词尾)"],"condition":"元音组合位置互补规律","priority":2,"examples":["coin","join","boy","enjoy"],"exceptions":["royal (oy 在元音前)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit + project-derived"},{"id":"p2_ou_team","category":"vowel-team","phoneme":"/oʊ/","grapheme":["oa (词中)","ow (词尾)","o (开音节)"],"condition":"长 o / 双元音多候选","priority":2,"examples":["boat","window","go","yoga"],"exceptions":["soul (ou)","toe (oe)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_au_team","category":"vowel-team","phoneme":"/aʊ/","grapheme":["ou (词中)","ow (词尾/n,l前)"],"condition":"元音组合多候选","priority":2,"examples":["house","out","now","cow","town"],"exceptions":["loud (ou)","power (ow)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_i_team","category":"vowel-team","phoneme":"/i/","grapheme":["ee","ea","ie","-y (词尾)"],"condition":"长 /i/ 多候选","priority":2,"examples":["see","eat","field","happy","city"],"exceptions":["ea 也可发 /ɛ/ (head)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_ai_igh","category":"vowel-team","phoneme":"/aɪ/","grapheme":["i_e","igh","-y (词尾)"],"condition":"双元音 /aɪ/ 多候选","priority":2,"examples":["time","light","flight","my","apply"],"exceptions":["buy (uy)","height (ei)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_ao_team","category":"vowel-team","phoneme":"/ɔ/","grapheme":["aw","au","al"],"condition":"元音组合（美音中部分人合并入 /ɑ/）","priority":2,"examples":["saw","law","cause","author","hall"],"exceptions":["caught (augh)","bought (ough)"],"memoryType":"pattern","source":"IPA.docx","evidenceLevel":"document-explicit"},{"id":"p2_tion","category":"chunk-suffix","phoneme":"/ʃən/","grapheme":["-tion","-sion","-cian"],"condition":"高频名词/职业词尾块","priority":2,"examples":["station","session","musician"],"exceptions":["television (-sion→/ʒən/)"],"memoryType":"chunk","source":"项目推导","evidenceLevel":"project-derived"},{"id":"p2_palatal_ure","category":"chunk-suffix","phoneme":"/tʃɚ, dʒɚ, ʒɚ/","grapheme":["-ture","-dure","-sure"],"condition":"非重读齿龈音颚化词尾块（勿直拼 ch/j/sh）","priority":2,"examples":["feature","manufacture","procedure","measure","leisure"],"exceptions":["pressure (-ssure→/ʃɚ/)","teacher (-cher 源自 teach+er)"],"memoryType":"chunk","source":"AA10/AA13 + 项目推导","evidenceLevel":"corpus-supported"},{"id":"p3_schwa_stop","category":"weak-vowel","phoneme":"/ə/","grapheme":["a","e","i","o","u"],"condition":"非重读音节元音弱化 → STOP_DIRECT_GRAPHEME_MAPPING","priority":3,"examples":["human","problem","formula","sofa","cinema"],"exceptions":["严禁听音直接猜 a/e/o/u，必须用词块/词素/词根记忆"],"memoryType":"chunk / morpheme","source":"IPA.docx + AA06/AA12","evidenceLevel":"document-explicit"},{"id":"p3_weak_i","category":"weak-vowel","phoneme":"/ɪ / i/","grapheme":["i","e","y"],"condition":"特定非重读前缀/词尾（如 de-, re-, -y）","priority":3,"examples":["decide","receive","happy","agency"],"exceptions":["美音词尾 -y 读清晰短 /i/，英音常读 /ɪ/ (AA06)"],"memoryType":"chunk","source":"IPA.docx + AA06","evidenceLevel":"document-explicit"}],"stages":[{"key":"elementary","label":"小学","sub":"PEP 三上–六下","count":974,"sizeKB":703},{"key":"secondary","label":"初中","sub":"PEP 七上–九全","count":1938,"sizeKB":1434},{"key":"high","label":"高中","sub":"人教 必修+选必","count":1789,"sizeKB":1586},{"key":"ielts","label":"雅思","sub":"听力 5.5 / 6.5","count":1329,"sizeKB":1167}]}</script>
@@ -2027,6 +2220,1430 @@ window.SA_TOPICS = [
 // Non-commercial educational display ONLY, used as-is with attribution & source links.
 // Automatic fallback to original inline SVGs (web/ipa_svg.js) when offline.
 window.SA_DIAGRAMS={"ipa-v-001":{"url":"https://soundsamerican.net/article/vowel_sound_tense_i_as_in_be","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/020.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/020.svg"}]},"ipa-v-002":{"url":"https://soundsamerican.net/article/vowel_sound_lax_i_as_in_it","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg"}]},"ipa-v-003":{"url":"https://soundsamerican.net/article/vowel_sound_e_as_in_bed","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/050.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/050.svg"}]},"ipa-v-004":{"url":"https://soundsamerican.net/article/vowel_sound_ae_as_in_cat","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/060.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/060.svg"}]},"ipa-v-005":{"url":"https://soundsamerican.net/article/vowel_sound_a_as_in_got","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg"}]},"ipa-v-006":{"url":"https://soundsamerican.net/article/vowel_sound_a_as_in_got","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg"}]},"ipa-v-007":{"url":"https://soundsamerican.net/article/vowel_sound_o_as_in_on","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/140.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/140.svg"}]},"ipa-v-008":{"url":"https://soundsamerican.net/article/vowel_sound_lax_u_as_in_put","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/120.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/120.svg"}]},"ipa-v-009":{"url":"https://soundsamerican.net/article/vowel_sound_tense_u_as_in_blue","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/110.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/110.svg"}]},"ipa-v-010":{"url":"https://soundsamerican.net/article/vowel_sound_uh_as_in_us","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/080.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/080.svg"}]},"ipa-v-011":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_ur_as_in_first","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/100.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/100.svg"}]},"ipa-v-012":{"url":"https://soundsamerican.net/article/vowel_sound_schwa_as_in_ago","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/070.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/070.svg"}]},"ipa-v-013":{"url":"https://soundsamerican.net/article/vowel_sound_ei_as_in_make","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/040.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/040.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg","label":"过渡"}]},"ipa-v-014":{"url":"https://soundsamerican.net/article/vowel_sound_ai_as_in_like","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg","label":"过渡"}]},"ipa-v-015":{"url":"https://soundsamerican.net/article/vowel_sound_oi_as_in_boy","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/140.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/140.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg","label":"过渡"}]},"ipa-v-016":{"url":"https://soundsamerican.net/article/vowel_sound_oh_as_in_go","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/130.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/130.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/120.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/120.svg","label":"过渡"}]},"ipa-v-017":{"url":"https://soundsamerican.net/article/vowel_sound_au_as_in_cloud","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/120.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/120.svg","label":"过渡"}]},"ipa-v-018":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_ir_as_in_hero","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"过渡"}]},"ipa-v-019":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_er_as_in_chair","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/050.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/050.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"过渡"}]},"ipa-v-020":{"url":"https://soundsamerican.net/article/vowel_sound_lax_u_as_in_put","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/120.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/120.svg","label":"起始 /ʊ/"},{"tom":"https://soundsamerican.net/files/illustrations/tom/070.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/070.svg","label":"滑向 /ə/"}]},"ipa-c-001":{"url":"https://soundsamerican.net/article/consonant_sound_p_as_in_pie","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/150.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/150.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/800.svg","label":"释放"}]},"ipa-c-002":{"url":"https://soundsamerican.net/article/consonant_sound_b_as_in_boy","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/150.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/151.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/801.svg","label":"释放"}]},"ipa-c-003":{"url":"https://soundsamerican.net/article/consonant_sound_t_as_in_toy","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/160.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/800.svg","label":"释放"}]},"ipa-c-004":{"url":"https://soundsamerican.net/article/consonant_sound_d_as_in_dog","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/801.svg","label":"释放"}]},"ipa-c-005":{"url":"https://soundsamerican.net/article/consonant_sound_k_as_in_key","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/170.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/800.svg","label":"释放"}]},"ipa-c-006":{"url":"https://soundsamerican.net/article/consonant_sound_g_as_in_gift","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/171.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/801.svg","label":"释放"}]},"ipa-c-007":{"url":"https://soundsamerican.net/article/consonant_sound_f_as_in_fun","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/200.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/180.svg"}]},"ipa-c-008":{"url":"https://soundsamerican.net/article/consonant_sound_v_as_in_very","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/200.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/181.svg"}]},"ipa-c-009":{"url":"https://soundsamerican.net/article/consonant_sound_voiceless_th_as_in_think","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/210.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/190.svg"}]},"ipa-c-010":{"url":"https://soundsamerican.net/article/consonant_sound_voiced_th_as_in_this","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/210.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/191.svg"}]},"ipa-c-011":{"url":"https://soundsamerican.net/article/consonant_sound_s_as_in_sun","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/180.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/200.svg"}]},"ipa-c-012":{"url":"https://soundsamerican.net/article/consonant_sound_z_as_in_zoo","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/180.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/201.svg"}]},"ipa-c-013":{"url":"https://soundsamerican.net/article/consonant_sound_sh_as_in_show","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/190.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/210.svg"}]},"ipa-c-014":{"url":"https://soundsamerican.net/article/consonant_sound_zh_as_in_vision","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/190.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/211.svg"}]},"ipa-c-015":{"url":"https://soundsamerican.net/article/consonant_sound_r_as_in_run","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg"}]},"ipa-c-016":{"url":"https://soundsamerican.net/article/consonant_sound_h_as_in_home","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/220.svg"}]},"ipa-c-017":{"url":"https://soundsamerican.net/article/consonant_sound_ch_as_in_chair","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/160.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/190.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/210.svg","label":"过渡"}]},"ipa-c-018":{"url":"https://soundsamerican.net/article/consonant_sound_dzh_as_in_job","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/190.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/211.svg","label":"过渡"}]},"ipa-c-023":{"url":"https://soundsamerican.net/article/consonant_sound_m_as_in_map","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/150.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/240.svg"}]},"ipa-c-024":{"url":"https://soundsamerican.net/article/consonant_sound_n_as_in_nice","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/230.svg"}]},"ipa-c-025":{"url":"https://soundsamerican.net/article/consonant_sound_ng_as_in_thing","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/250.svg"}]},"ipa-c-026":{"url":"https://soundsamerican.net/article/consonant_sound_l_as_in_let","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/260.svg"}]},"ipa-c-027":{"url":"https://soundsamerican.net/article/consonant_sound_yod_as_in_yes","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/240.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/290.svg"}]},"ipa-c-028":{"url":"https://soundsamerican.net/article/consonant_sound_w_as_in_way","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/230.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/280.svg"}]},"ga-tap":{"url":"https://soundsamerican.net/article/consonant_sound_flapt_t_as_in_water","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/160.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"释放"}]},"ga-glottal":{"url":"https://soundsamerican.net/article/consonant_sound_glottal_t_as_in_button","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/162.svg"}]},"ga-darkl":{"url":"https://soundsamerican.net/article/consonant_sound_l_as_in_let","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/260.svg"}]},"ga-schwar":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_schwar_as_in_after","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/100.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/100.svg"}]},"ga-ar":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_ar_as_in_car","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"过渡"}]},"ga-or":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_or_as_in_sport","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/140.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/140.svg","label":"起始"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"过渡"}]},"ga-air":{"url":"https://soundsamerican.net/article/rcolored_vowel_sound_air_as_in_fire","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/090.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/090.svg","label":"起音 /ɑ/"},{"tom":"https://soundsamerican.net/files/illustrations/tom/030.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/030.svg","label":"滑向 /ɪ/"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"卷舌 /r/"}]},"ipa-c-019":{"url":"https://soundsamerican.net/article/consonant_sound_t_as_in_toy","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/160.svg","label":"/t/ 阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"/r/ 卷舌"}]},"ipa-c-020":{"url":"https://soundsamerican.net/article/consonant_sound_d_as_in_dog","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"/d/ 阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/220.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/270.svg","label":"/r/ 卷舌"}]},"ipa-c-021":{"url":"https://soundsamerican.net/article/consonant_sound_t_as_in_toy","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/160.svg","label":"/t/ 阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/180.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/200.svg","label":"/s/ 摩擦"}]},"ipa-c-022":{"url":"https://soundsamerican.net/article/consonant_sound_d_as_in_dog","frames":[{"tom":"https://soundsamerican.net/files/illustrations/tom/170.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/161.svg","label":"/d/ 阻塞"},{"tom":"https://soundsamerican.net/files/illustrations/tom/180.svg","bubble":"https://soundsamerican.net/files/illustrations/bubble/201.svg","label":"/z/ 摩擦"}]}};
+
+// ==================== TO YOU · Personal Daily Journal (Day One × Monet) ====================
+// Completely independent from WordLab vocabulary/SRS data.
+// Storage priority: Local independent SQLite DB (journal_local/toyou_journal.db via /api/journal/*)
+//                   -> Browser IndexedDB automatic fallback (with localStorage emergency fallback).
+(function(){
+'use strict';
+
+const IDB_NAME = 'toyou_journal_db';
+const IDB_STORE = 'entries';
+const LS_FALLBACK_KEY = 'toyou_entries_ls_v1';
+const DRAFT_KEY = 'toyou_draft_v1';
+const MAX_PHOTOS_PER_ENTRY = 9;
+
+const MOODS = [
+  { id: 'calm',     icon: '🌿', label: '平静' },
+  { id: 'joy',      icon: '☀️', label: '愉悦' },
+  { id: 'full',     icon: '🌾', label: '充实' },
+  { id: 'hope',     icon: '✨', label: '期待' },
+  { id: 'think',    icon: '🌙', label: '思索' },
+  { id: 'grateful', icon: '🕯️', label: '感恩' },
+  { id: 'tired',    icon: '☁️', label: '疲惫' },
+  { id: 'low',      icon: '🌧️', label: '低落' },
+];
+const MOOD_MAP = Object.fromEntries(MOODS.map(m => [m.id, m]));
+
+const WEATHERS = [
+  { id: 'sunny',    icon: '☀',  label: '晴' },
+  { id: 'cloudy',   icon: '⛅', label: '多云' },
+  { id: 'overcast', icon: '☁',  label: '阴' },
+  { id: 'rain',     icon: '🌧', label: '雨' },
+  { id: 'wind',     icon: '🍃', label: '风' },
+  { id: 'snow',     icon: '❄',  label: '雪' },
+];
+const WEATHER_MAP = Object.fromEntries(WEATHERS.map(w => [w.id, w]));
+
+const DAILY_PROMPTS = [
+  '今天有没有哪一个微小的瞬间，让你觉得生活还不错？',
+  '如果给今天的自己留一句温柔的话，你想说什么？',
+  '此刻脑海里最想放下的念头是什么？',
+  '今天看到了什么好看的光影、颜色或风景？',
+  '最近有什么让你悄悄期待的小事？',
+  '今天哪一刻让你觉得最放松、最像自己？',
+  '记录一件今天做成了的小事，哪怕只是按时吃饭。',
+  '今天听到了哪句让你印象深刻的话，或者哪首歌？',
+  '如果把今天拍成一张照片，画面里会有什么？',
+  '最近在慢慢习惯或接纳的一件事是什么？',
+  '今天有什么想感谢自己或他人的时刻吗？',
+  '此刻窗外的天气和你的心情像不像？',
+  '今天遇到了什么意料之外的小插曲？',
+  '最近有什么让你感到安定的日常习惯？',
+  '如果明天可以完全自由安排两个小时，你想拿来做什么？',
+  '今天身体和精神的状态怎么样，有没有好好休息？',
+  '写下今天吃到的、闻到的或触碰到的一样具体事物。',
+  '最近有没有解开某个之前一直纠结的小问题？',
+  '一年后的自己翻到今天这一页，你希望他/她记得什么？',
+  '今天有什么没说出口、但想留在这里的想法？',
+];
+
+const WEEKDAYS_ZH = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+
+function pad2(n){ return n < 10 ? '0' + n : String(n); }
+function localDateStr(d){
+  const dt = d || new Date();
+  return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
+}
+function localTimeStr(d){
+  const dt = d || new Date();
+  return `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+}
+function parseDateParts(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) {
+    const now = new Date();
+    return { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
+  }
+  return { y: +m[1], m: +m[2], d: +m[3] };
+}
+function weekdayOfDateStr(s){
+  const { y, m, d } = parseDateParts(s);
+  return WEEKDAYS_ZH[new Date(y, m - 1, d).getDay()];
+}
+function countWordsAndChars(text){
+  const s = String(text || '').trim();
+  if (!s) return 0;
+  const cjk = (s.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+  const nonCjk = s.replace(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g, ' ').trim();
+  const words = nonCjk ? nonCjk.split(/\s+/).filter(Boolean).length : 0;
+  return cjk + words;
+}
+function extractInlineTags(text){
+  const out = [];
+  const re = /(?:^|[\s，。！？、；：（(])#([\u4e00-\u9fa5A-Za-z0-9_-]{1,24})/g;
+  let m;
+  while ((m = re.exec(String(text || ''))) !== null) {
+    const t = m[1].trim();
+    if (t && !out.includes(t)) out.push(t);
+  }
+  return out;
+}
+function genId(){
+  return 'ty-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+}
+function seedPromptIndexForDate(dateStr){
+  let h = 0;
+  const s = String(dateStr || localDateStr());
+  for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return Math.abs(h) % DAILY_PROMPTS.length;
+}
+
+function hEl(tag, attrs, ...children){
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'style') node.setAttribute('style', v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+      else if (v === true) node.setAttribute(k, '');
+      else node.setAttribute(k, String(v));
+    }
+  }
+  for (const ch of children.flat()) {
+    if (ch == null || ch === false) continue;
+    node.append(ch instanceof Node ? ch : document.createTextNode(String(ch)));
+  }
+  return node;
+}
+
+// ---------- IndexedDB + Local SQLite Dual Storage Engine ----------
+let idbPromise = null;
+function openIdb(){
+  if (idbPromise) return idbPromise;
+  if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+  idbPromise = new Promise(resolve => {
+    try {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+    } catch(e) {
+      resolve(null);
+    }
+  });
+  return idbPromise;
+}
+
+async function browserGetAll(){
+  const db = await openIdb();
+  if (!db) {
+    try { return JSON.parse(localStorage.getItem(LS_FALLBACK_KEY) || '[]'); } catch(e) { return []; }
+  }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).getAll();
+      req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+      req.onerror = () => resolve([]);
+    } catch(e) { resolve([]); }
+  });
+}
+
+async function browserPut(entry){
+  const db = await openIdb();
+  if (!db) {
+    try {
+      const list = JSON.parse(localStorage.getItem(LS_FALLBACK_KEY) || '[]').filter(x => x.id !== entry.id);
+      list.push(entry);
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(list));
+      return true;
+    } catch(e) { return false; }
+  }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(entry);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch(e) { resolve(false); }
+  });
+}
+
+async function browserPutMany(entries){
+  if (!entries || !entries.length) return true;
+  const db = await openIdb();
+  if (!db) {
+    try {
+      const map = new Map(JSON.parse(localStorage.getItem(LS_FALLBACK_KEY) || '[]').map(x => [x.id, x]));
+      for (const e of entries) map.set(e.id, e);
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify([...map.values()]));
+      return true;
+    } catch(e) { return false; }
+  }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      const st = tx.objectStore(IDB_STORE);
+      for (const e of entries) st.put(e);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch(e) { resolve(false); }
+  });
+}
+
+async function browserDelete(id){
+  const db = await openIdb();
+  if (!db) {
+    try {
+      const list = JSON.parse(localStorage.getItem(LS_FALLBACK_KEY) || '[]').filter(x => x.id !== id);
+      localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify(list));
+      return true;
+    } catch(e) { return false; }
+  }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(id);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch(e) { resolve(false); }
+  });
+}
+
+let journalApiBase = undefined; // undefined=unprobed, null=browser-only, ''=same-origin, string=url
+let journalProbePromise = null;
+let journalDbFileName = 'toyou_journal.db';
+
+function detectJournalApi(){
+  if (journalApiBase !== undefined) return Promise.resolve(journalApiBase);
+  if (journalProbePromise) return journalProbePromise;
+  const candidates = [];
+  const isStaticHost = /\.github\.io$/i.test(location.hostname || '');
+  if (!isStaticHost && (location.protocol === 'http:' || location.protocol === 'https:')) {
+    candidates.push('');
+  }
+  if (location.protocol !== 'https:' && location.origin !== 'http://127.0.0.1:8765') {
+    candidates.push('http://127.0.0.1:8765');
+  }
+  if (!candidates.length) {
+    journalApiBase = null;
+    return Promise.resolve(null);
+  }
+  journalProbePromise = (async () => {
+    for (const base of candidates) {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 360) : null;
+      try {
+        const res = await fetch(`${base}/health`, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' });
+        if (timer) clearTimeout(timer);
+        if (res.ok) {
+          const j = await res.json();
+          if (j && j.ok && j.journal_enabled) {
+            journalApiBase = base;
+            if (j.journal_db) journalDbFileName = j.journal_db;
+            return base;
+          }
+        }
+      } catch(e) {
+        if (timer) clearTimeout(timer);
+      }
+    }
+    journalApiBase = null;
+    return null;
+  })();
+  return journalProbePromise;
+}
+
+function sortEntries(list){
+  return list.slice().sort((a, b) => {
+    if (a.date !== b.date) return b.date.localeCompare(a.date);
+    if ((a.time || '') !== (b.time || '')) return (b.time || '').localeCompare(a.time || '');
+    return (b.createdAt || 0) - (a.createdAt || 0);
+  });
+}
+
+function normalizeEntryClient(raw){
+  if (!raw || typeof raw !== 'object') return null;
+  const now = Date.now();
+  const body = String(raw.body || '');
+  const manualTags = Array.isArray(raw.tags) ? raw.tags : [];
+  const mergedTags = [];
+  for (const t of [...manualTags, ...extractInlineTags(body)]) {
+    const clean = String(t || '').trim().replace(/^#+/, '');
+    if (clean && !mergedTags.includes(clean)) mergedTags.push(clean);
+  }
+  const photos = Array.isArray(raw.photos)
+    ? raw.photos.filter(p => p && p.dataUrl).slice(0, MAX_PHOTOS_PER_ENTRY).map((p, i) => ({
+        id: String(p.id || ('ph-' + now + '-' + i)),
+        dataUrl: String(p.dataUrl),
+        caption: String(p.caption || '').trim(),
+        w: Number(p.w || 0),
+        h: Number(p.h || 0),
+      }))
+    : [];
+  return {
+    id: String(raw.id || genId()),
+    date: String(raw.date || localDateStr()),
+    time: String(raw.time || localTimeStr()),
+    title: String(raw.title || '').trim(),
+    body,
+    mood: String(raw.mood || ''),
+    weather: String(raw.weather || ''),
+    tags: mergedTags,
+    prompt: String(raw.prompt || '').trim(),
+    starred: !!raw.starred,
+    photos,
+    wordCount: countWordsAndChars((raw.title ? raw.title + ' ' : '') + body),
+    createdAt: Number(raw.createdAt || now),
+    updatedAt: Number(raw.updatedAt || now),
+  };
+}
+
+// ---------- State ----------
+const TY = {
+  loaded: false,
+  loading: false,
+  storageMode: 'browser', // 'sqlite' | 'browser'
+  entries: [],
+  calYear: new Date().getFullYear(),
+  calMonth: new Date().getMonth() + 1, // 1..12
+  filterDate: '',
+  filterTab: 'all', // 'all' | 'starred' | 'photos'
+  filterMood: '',
+  filterTag: '',
+  search: '',
+  backupOpen: false,
+  composerOpen: true,
+  editingId: null,
+  promptIdx: seedPromptIndexForDate(localDateStr()),
+  promptVisible: true,
+  promptAttached: false,
+  draft: null,
+  uploadingPhotos: false,
+  statusNotice: '',
+  lightbox: null, // { photos, idx }
+};
+
+function freshDraft(dateOverride){
+  let saved = null;
+  if (!dateOverride) {
+    try { saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch(e) {}
+  }
+  const d = dateOverride || (saved && saved.date) || localDateStr();
+  return {
+    date: d,
+    time: (saved && saved.time) || localTimeStr(),
+    title: (saved && saved.title) || '',
+    body: (saved && saved.body) || '',
+    mood: (saved && saved.mood) || '',
+    weather: (saved && saved.weather) || '',
+    tags: Array.isArray(saved && saved.tags) ? saved.tags : [],
+    prompt: (saved && saved.prompt) || '',
+    starred: !!(saved && saved.starred),
+    photos: [],
+  };
+}
+TY.draft = freshDraft();
+
+function persistNewDraft(){
+  if (TY.editingId) return;
+  try {
+    const { date, time, title, body, mood, weather, tags, prompt, starred } = TY.draft;
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ date, time, title, body, mood, weather, tags, prompt, starred }));
+  } catch(e) {}
+}
+function clearSavedDraft(){
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
+}
+
+async function initJournalData(){
+  if (TY.loading) return;
+  TY.loading = true;
+  const localList = (await browserGetAll()).map(normalizeEntryClient).filter(Boolean);
+  TY.entries = sortEntries(localList);
+  TY.loaded = true;
+
+  const base = await detectJournalApi();
+  if (base !== null) {
+    try {
+      const res = await fetch(`${base}/api/journal/entries`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        const remoteList = Array.isArray(data && data.entries)
+          ? data.entries.map(normalizeEntryClient).filter(Boolean)
+          : [];
+        const remoteMap = new Map(remoteList.map(e => [e.id, e]));
+        const unsynced = localList.filter(loc => {
+          const rem = remoteMap.get(loc.id);
+          return !rem || (loc.updatedAt || 0) > (rem.updatedAt || 0);
+        });
+        let finalEntries = remoteList;
+        if (unsynced.length > 0) {
+          const sRes = await fetch(`${base}/api/journal/sync`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ entries: unsynced }),
+          });
+          if (sRes.ok) {
+            const sj = await sRes.json();
+            if (Array.isArray(sj && sj.entries)) {
+              finalEntries = sj.entries.map(normalizeEntryClient).filter(Boolean);
+            }
+          }
+        }
+        TY.entries = sortEntries(finalEntries);
+        TY.storageMode = 'sqlite';
+        await browserPutMany(TY.entries);
+      }
+    } catch(e) {
+      TY.storageMode = 'browser';
+    }
+  } else {
+    TY.storageMode = 'browser';
+  }
+  TY.loading = false;
+  if (document.body.classList.contains('in-toyou')) renderToYou();
+}
+
+async function saveJournalEntry(entryObj){
+  const item = normalizeEntryClient({ ...entryObj, updatedAt: Date.now() });
+  if (!item) return false;
+  const idx = TY.entries.findIndex(x => x.id === item.id);
+  if (idx >= 0) TY.entries[idx] = item;
+  else TY.entries.push(item);
+  TY.entries = sortEntries(TY.entries);
+
+  await browserPut(item);
+  const base = await detectJournalApi();
+  if (base !== null) {
+    try {
+      const res = await fetch(`${base}/api/journal/entry`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entry: item }),
+      });
+      if (res.ok) {
+        TY.storageMode = 'sqlite';
+        return true;
+      }
+    } catch(e) {}
+    TY.storageMode = 'browser';
+  }
+  return true;
+}
+
+async function removeJournalEntry(id){
+  TY.entries = TY.entries.filter(x => x.id !== id);
+  await browserDelete(id);
+  const base = await detectJournalApi();
+  if (base !== null) {
+    try {
+      await fetch(`${base}/api/journal/entry?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    } catch(e) {}
+  }
+}
+
+// ---------- Client-side Image Compression ----------
+function compressImageFile(file){
+  return new Promise(resolve => {
+    if (!file || !file.type || !file.type.startsWith('image/')) { resolve(null); return; }
+    const reader = new FileReader();
+    reader.onerror = () => resolve(null);
+    reader.onload = () => {
+      const dataUrl = String(reader.result || '');
+      if (!dataUrl) { resolve(null); return; }
+      const img = new Image();
+      img.onerror = () => resolve(null);
+      img.onload = () => {
+        const maxDim = 1280;
+        let w = img.naturalWidth || img.width || 800;
+        let h = img.naturalHeight || img.height || 600;
+        if (file.size <= 95 * 1024 && w <= maxDim && h <= maxDim) {
+          resolve({ id: genId(), dataUrl, caption: '', w, h });
+          return;
+        }
+        if (w > maxDim || h > maxDim) {
+          if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+          else { w = Math.round((w * maxDim) / h); h = maxDim; }
+        }
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const outUrl = canvas.toDataURL('image/jpeg', 0.82);
+          resolve({ id: genId(), dataUrl: outUrl, caption: '', w, h });
+        } catch(e) {
+          resolve({ id: genId(), dataUrl, caption: '', w, h });
+        }
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handleImageFiles(fileList){
+  const files = Array.from(fileList || []).filter(f => f && f.type && f.type.startsWith('image/'));
+  if (!files.length) return;
+  const remain = MAX_PHOTOS_PER_ENTRY - (TY.draft.photos ? TY.draft.photos.length : 0);
+  if (remain <= 0) {
+    TY.statusNotice = `单篇日记最多添加 ${MAX_PHOTOS_PER_ENTRY} 张图片`;
+    renderToYou();
+    return;
+  }
+  TY.uploadingPhotos = true;
+  renderToYou();
+  const picked = files.slice(0, remain);
+  const compressed = (await Promise.all(picked.map(compressImageFile))).filter(Boolean);
+  TY.draft.photos = [...(TY.draft.photos || []), ...compressed];
+  TY.uploadingPhotos = false;
+  TY.statusNotice = compressed.length ? `已添加 ${compressed.length} 张图片` : '';
+  renderToYou();
+}
+
+// ---------- Stats & Filtering ----------
+function computeStats(){
+  const entries = TY.entries;
+  const dateSet = new Set(entries.map(e => e.date));
+  let totalWords = 0;
+  let totalPhotos = 0;
+  for (const e of entries) {
+    totalWords += e.wordCount || countWordsAndChars((e.title ? e.title + ' ' : '') + e.body);
+    totalPhotos += (e.photos ? e.photos.length : 0);
+  }
+  // Consecutive day streak (counting from today, or yesterday if today not yet logged)
+  let streak = 0;
+  const cursor = new Date();
+  cursor.setHours(12, 0, 0, 0);
+  if (!dateSet.has(localDateStr(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (dateSet.has(localDateStr(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return { count: entries.length, streak, totalWords, totalPhotos, dateSet };
+}
+
+function getFilteredEntries(){
+  const q = TY.search.trim().toLowerCase();
+  return TY.entries.filter(e => {
+    if (TY.filterDate && e.date !== TY.filterDate) return false;
+    if (TY.filterTab === 'starred' && !e.starred) return false;
+    if (TY.filterTab === 'photos' && (!e.photos || !e.photos.length)) return false;
+    if (TY.filterMood && e.mood !== TY.filterMood) return false;
+    if (TY.filterTag && !(e.tags || []).includes(TY.filterTag)) return false;
+    if (q) {
+      const hay = [e.title, e.body, e.prompt, ...(e.tags || []).map(t => '#' + t), e.date].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function collectAllTags(){
+  const counts = new Map();
+  for (const e of TY.entries) {
+    for (const t of (e.tags || [])) counts.set(t, (counts.get(t) || 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+}
+
+// ---------- Lightbox ----------
+function openLightbox(photos, idx){
+  if (!photos || !photos.length) return;
+  TY.lightbox = { photos, idx: Math.max(0, Math.min(idx || 0, photos.length - 1)) };
+  renderLightboxModal();
+}
+function closeLightbox(){
+  TY.lightbox = null;
+  const old = document.getElementById('ty-lightbox');
+  if (old) old.remove();
+}
+function stepLightbox(delta){
+  if (!TY.lightbox) return;
+  const len = TY.lightbox.photos.length;
+  TY.lightbox.idx = (TY.lightbox.idx + delta + len) % len;
+  renderLightboxModal();
+}
+function renderLightboxModal(){
+  const old = document.getElementById('ty-lightbox');
+  if (old) old.remove();
+  if (!TY.lightbox) return;
+  const { photos, idx } = TY.lightbox;
+  const cur = photos[idx];
+  if (!cur) return;
+  const modal = hEl('div', {
+    id: 'ty-lightbox',
+    class: 'ty-lightbox',
+    role: 'dialog',
+    'aria-modal': 'true',
+    onclick: ev => { if (ev.target === modal) closeLightbox(); },
+  },
+    hEl('button', { type: 'button', class: 'ty-lb-close', onclick: closeLightbox }, `关闭 (${idx + 1}/${photos.length}) ✕`),
+    photos.length > 1 ? hEl('button', { type: 'button', class: 'ty-lb-nav prev', 'aria-label': '上一张', onclick: () => stepLightbox(-1) }, '‹') : null,
+    hEl('img', { class: 'ty-lb-img', src: cur.dataUrl, alt: cur.caption || '日记图片' }),
+    photos.length > 1 ? hEl('button', { type: 'button', class: 'ty-lb-nav next', 'aria-label': '下一张', onclick: () => stepLightbox(1) }, '›') : null,
+    cur.caption ? hEl('div', { class: 'ty-lb-cap' }, cur.caption) : null
+  );
+  document.body.append(modal);
+}
+
+document.addEventListener('keydown', ev => {
+  if (!TY.lightbox) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closeLightbox(); }
+  else if (ev.key === 'ArrowLeft') { ev.preventDefault(); stepLightbox(-1); }
+  else if (ev.key === 'ArrowRight') { ev.preventDefault(); stepLightbox(1); }
+});
+
+// ---------- Export & Import ----------
+function exportJournalJson(){
+  const payload = {
+    app: 'TO YOU · Personal Journal',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    count: TY.entries.length,
+    entries: TY.entries,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = hEl('a', { href: URL.createObjectURL(blob), download: `toyou-journal-${localDateStr()}.json` });
+  document.body.append(a); a.click(); a.remove();
+}
+
+function exportJournalMarkdown(){
+  const lines = [
+    `# TO YOU · 个人日记归档`,
+    ``,
+    `> 导出日期：${localDateStr()} · 共 ${TY.entries.length} 篇记录`,
+    ``,
+  ];
+  for (const e of sortEntries(TY.entries)) {
+    const mood = MOOD_MAP[e.mood] ? `${MOOD_MAP[e.mood].icon} ${MOOD_MAP[e.mood].label}` : '';
+    const weather = WEATHER_MAP[e.weather] ? `${WEATHER_MAP[e.weather].icon} ${WEATHER_MAP[e.weather].label}` : '';
+    const meta = [e.time, weekdayOfDateStr(e.date), mood, weather, e.starred ? '★ 星标' : ''].filter(Boolean).join(' · ');
+    lines.push(`## ${e.date}${e.title ? ' · ' + e.title : ''}`);
+    if (meta) lines.push(`*${meta}*`);
+    if (e.prompt) lines.push(``, `> 提问：${e.prompt}`);
+    if (e.body) lines.push(``, e.body.trim());
+    if (e.tags && e.tags.length) lines.push(``, e.tags.map(t => `\`#${t}\``).join(' '));
+    if (e.photos && e.photos.length) lines.push(``, `*（含 ${e.photos.length} 张图片，完整图片请使用 JSON 备份保存）*`);
+    lines.push(``, `---`, ``);
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+  const a = hEl('a', { href: URL.createObjectURL(blob), download: `TO-YOU-日记归档-${localDateStr()}.md` });
+  document.body.append(a); a.click(); a.remove();
+}
+
+async function importJournalJsonFile(file){
+  if (!file) return;
+  try {
+    const txt = await file.text();
+    const obj = JSON.parse(txt);
+    const arr = Array.isArray(obj) ? obj : (Array.isArray(obj && obj.entries) ? obj.entries : null);
+    if (!arr) throw new Error('无效格式');
+    const normalized = arr.map(normalizeEntryClient).filter(Boolean);
+    if (!normalized.length) {
+      alert('备份文件中没有找到有效日记条目。');
+      return;
+    }
+    const byId = new Map(TY.entries.map(e => [e.id, e]));
+    for (const item of normalized) {
+      const prev = byId.get(item.id);
+      if (!prev || (item.updatedAt || 0) >= (prev.updatedAt || 0)) byId.set(item.id, item);
+    }
+    TY.entries = sortEntries([...byId.values()]);
+    await browserPutMany(TY.entries);
+    const base = await detectJournalApi();
+    if (base !== null) {
+      try {
+        await fetch(`${base}/api/journal/sync`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ entries: normalized }),
+        });
+        TY.storageMode = 'sqlite';
+      } catch(e) {}
+    }
+    TY.backupOpen = false;
+    TY.statusNotice = `成功导入/合并 ${normalized.length} 篇日记`;
+    renderToYou();
+  } catch(err) {
+    alert('导入失败：请选择 TO YOU 导出的 JSON 备份文件。');
+  }
+}
+
+// ---------- UI Sub-builders ----------
+function buildCalendarCard(){
+  const y = TY.calYear;
+  const m = TY.calMonth;
+  const firstDow = new Date(y, m - 1, 1).getDay(); // 0=Sun..6=Sat
+  const lead = (firstDow + 6) % 7; // Monday=0..Sunday=6
+  const daysInMonth = new Date(y, m, 0).getDate();
+  const prevDays = new Date(y, m - 1, 0).getDate();
+  const todayStr = localDateStr();
+
+  const dayMeta = new Map();
+  let monthEntryCnt = 0;
+  const ymPrefix = `${y}-${pad2(m)}-`;
+  for (const e of TY.entries) {
+    if (e.date.startsWith(ymPrefix)) monthEntryCnt++;
+    const cur = dayMeta.get(e.date) || { count: 0, photos: 0 };
+    cur.count++;
+    cur.photos += (e.photos ? e.photos.length : 0);
+    dayMeta.set(e.date, cur);
+  }
+
+  const cells = [];
+  for (let i = lead - 1; i >= 0; i--) {
+    cells.push(hEl('button', { type: 'button', class: 'ty-day muted-day', disabled: true }, String(prevDays - i)));
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dStr = `${y}-${pad2(m)}-${pad2(d)}`;
+    const info = dayMeta.get(dStr);
+    const cls = [
+      'ty-day',
+      dStr === todayStr ? 'is-today' : '',
+      info ? 'has-entry' : '',
+      info && info.photos > 0 ? 'has-photo' : '',
+      TY.filterDate === dStr ? 'sel' : '',
+    ].filter(Boolean).join(' ');
+    const titleParts = [dStr];
+    if (info) titleParts.push(`${info.count} 篇记录` + (info.photos ? ` · ${info.photos} 张图片` : ''));
+    else titleParts.push('点击筛选或补记这一天');
+    cells.push(hEl('button', {
+      type: 'button',
+      class: cls,
+      title: titleParts.join(' · '),
+      onclick: () => {
+        TY.filterDate = TY.filterDate === dStr ? '' : dStr;
+        renderToYou();
+      },
+    }, String(d)));
+  }
+  const rem = (7 - (cells.length % 7)) % 7;
+  for (let d = 1; d <= rem; d++) {
+    cells.push(hEl('button', { type: 'button', class: 'ty-day muted-day', disabled: true }, String(d)));
+  }
+
+  const stepMonth = (delta) => {
+    let nm = TY.calMonth + delta;
+    let ny = TY.calYear;
+    if (nm < 1) { nm = 12; ny--; }
+    else if (nm > 12) { nm = 1; ny++; }
+    TY.calYear = ny;
+    TY.calMonth = nm;
+    renderToYou();
+  };
+
+  return hEl('div', { class: 'card ty-cal' },
+    hEl('div', { class: 'ty-cal-head' },
+      hEl('span', { class: 'ty-cal-title' }, `${y} 年 ${m} 月`),
+      hEl('div', { class: 'ty-cal-nav' },
+        hEl('button', { type: 'button', class: 'ty-icon-btn', title: '上个月', onclick: () => stepMonth(-1) }, '‹'),
+        hEl('button', { type: 'button', class: 'ty-icon-btn', title: '回到今天', onclick: () => {
+          const now = new Date();
+          TY.calYear = now.getFullYear();
+          TY.calMonth = now.getMonth() + 1;
+          TY.filterDate = '';
+          renderToYou();
+        } }, '今天'),
+        hEl('button', { type: 'button', class: 'ty-icon-btn', title: '下个月', onclick: () => stepMonth(1) }, '›')
+      )
+    ),
+    hEl('div', { class: 'ty-cal-week' }, ...['一', '二', '三', '四', '五', '六', '日'].map(w => hEl('span', null, w))),
+    hEl('div', { class: 'ty-cal-days' }, ...cells),
+    hEl('div', { class: 'ty-cal-foot' },
+      hEl('span', null, `本月记录 ${monthEntryCnt} 篇`),
+      TY.filterDate
+        ? hEl('button', { type: 'button', class: 'link-btn', onclick: () => { TY.filterDate = ''; renderToYou(); } }, `清除 ${TY.filterDate} ×`)
+        : hEl('span', null, '绿点=日记 · 蓝点=含图')
+    )
+  );
+}
+
+let searchDebounce = null;
+function buildFilterCard(){
+  const allTags = collectAllTags();
+  const hasActiveFilter = !!(TY.filterDate || TY.filterTab !== 'all' || TY.filterMood || TY.filterTag || TY.search.trim());
+
+  const searchIn = hEl('input', {
+    type: 'search',
+    class: 'ty-search',
+    id: 'ty-search-input',
+    placeholder: '搜索日记标题、正文或 #标签…',
+    value: TY.search,
+    autocomplete: 'off',
+    oninput: ev => {
+      TY.search = ev.target.value;
+      if (searchDebounce) clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => {
+        searchDebounce = null;
+        refreshTimelineOnly();
+      }, 90);
+    },
+  });
+
+  return hEl('div', { class: 'card ty-filter-card' },
+    searchIn,
+    hEl('div', { class: 'ty-f-tabs' },
+      [['all', '全部'], ['starred', '★ 星标'], ['photos', '📷 含图']].map(([k, lbl]) =>
+        hEl('button', {
+          type: 'button',
+          class: 'ty-pill' + (TY.filterTab === k ? ' on' : ''),
+          onclick: () => { TY.filterTab = k; renderToYou(); },
+        }, lbl)
+      ),
+      hasActiveFilter ? hEl('button', {
+        type: 'button',
+        class: 'ty-pill',
+        style: 'color:var(--accent-ink);border-color:var(--m-mist)',
+        onclick: () => {
+          TY.filterDate = ''; TY.filterTab = 'all'; TY.filterMood = ''; TY.filterTag = ''; TY.search = '';
+          renderToYou();
+        },
+      }, '重置筛选 ×') : null
+    ),
+    hEl('div', { class: 'ty-sec-lbl' }, '按心情筛选'),
+    hEl('div', { class: 'ty-tag-cloud' },
+      MOODS.map(m => hEl('button', {
+        type: 'button',
+        class: 'ty-chip-opt' + (TY.filterMood === m.id ? ' on' : ''),
+        onclick: () => { TY.filterMood = TY.filterMood === m.id ? '' : m.id; renderToYou(); },
+      }, `${m.icon} ${m.label}`))
+    ),
+    allTags.length ? hEl('div', { class: 'ty-sec-lbl' }, '我的 #标签') : null,
+    allTags.length ? hEl('div', { class: 'ty-tag-cloud' },
+      allTags.slice(0, 24).map(([tag, cnt]) => hEl('button', {
+        type: 'button',
+        class: 'ty-tag-chip' + (TY.filterTag === tag ? ' on' : ''),
+        onclick: () => { TY.filterTag = TY.filterTag === tag ? '' : tag; renderToYou(); },
+      }, `#${tag} (${cnt})`))
+    ) : null
+  );
+}
+
+function buildBackupCard(){
+  const fileIn = hEl('input', {
+    type: 'file',
+    accept: '.json,application/json',
+    style: 'display:none',
+    onchange: ev => {
+      const f = ev.target.files && ev.target.files[0];
+      if (f) importJournalJsonFile(f);
+    },
+  });
+  return hEl('div', { class: 'card backup-box' },
+    hEl('div', { class: 'chips' },
+      hEl('button', { type: 'button', class: 'btn primary', onclick: exportJournalJson }, '⬇ 导出 JSON 完整备份（含图片）'),
+      hEl('button', { type: 'button', class: 'btn', onclick: exportJournalMarkdown }, '⬇ 导出 Markdown 日记本'),
+      hEl('button', { type: 'button', class: 'btn', onclick: () => fileIn.click() }, '⬆ 导入 JSON 备份'),
+      fileIn
+    ),
+    hEl('div', { class: 'note' },
+      TY.storageMode === 'sqlite'
+        ? `当前已连接独立 SQLite 数据库（journal_local/${journalDbFileName}），同时自动镜像备份至当前浏览器 IndexedDB。`
+        : '当前运行于纯前端模式，日记与图片保存在浏览器本地 IndexedDB（容量充裕且不会上传任何第三方服务器），建议定期导出 JSON 归档。'
+    )
+  );
+}
+
+function startNewEntry(forDate){
+  TY.editingId = null;
+  TY.composerOpen = true;
+  TY.draft = freshDraft(forDate || TY.filterDate || localDateStr());
+  if (forDate) {
+    TY.draft.date = forDate;
+    TY.draft.time = localTimeStr();
+  }
+  TY.promptIdx = seedPromptIndexForDate(TY.draft.date);
+  TY.promptAttached = !!TY.draft.prompt;
+  renderToYou();
+  setTimeout(() => {
+    const ta = document.getElementById('ty-body-input');
+    if (ta) ta.focus();
+  }, 30);
+}
+
+function startEditEntry(entry){
+  TY.editingId = entry.id;
+  TY.composerOpen = true;
+  TY.draft = {
+    date: entry.date,
+    time: entry.time || localTimeStr(),
+    title: entry.title || '',
+    body: entry.body || '',
+    mood: entry.mood || '',
+    weather: entry.weather || '',
+    tags: [...(entry.tags || [])],
+    prompt: entry.prompt || '',
+    starred: !!entry.starred,
+    photos: (entry.photos || []).map(p => ({ ...p })),
+  };
+  TY.promptAttached = !!entry.prompt;
+  renderToYou();
+  setTimeout(() => {
+    const box = document.getElementById('ty-composer-card');
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const ta = document.getElementById('ty-body-input');
+    if (ta) ta.focus();
+  }, 30);
+}
+
+async function submitComposer(){
+  const d = TY.draft;
+  const hasContent = d.title.trim() || d.body.trim() || (d.photos && d.photos.length > 0);
+  if (!hasContent) {
+    const ta = document.getElementById('ty-body-input');
+    if (ta) ta.focus();
+    return;
+  }
+  const existing = TY.editingId ? TY.entries.find(x => x.id === TY.editingId) : null;
+  const payload = {
+    id: existing ? existing.id : genId(),
+    date: d.date || localDateStr(),
+    time: d.time || localTimeStr(),
+    title: d.title,
+    body: d.body,
+    mood: d.mood,
+    weather: d.weather,
+    tags: d.tags,
+    prompt: TY.promptAttached ? (d.prompt || DAILY_PROMPTS[TY.promptIdx]) : '',
+    starred: d.starred,
+    photos: d.photos || [],
+    createdAt: existing ? existing.createdAt : Date.now(),
+    updatedAt: Date.now(),
+  };
+  const wasEdit = !!existing;
+  await saveJournalEntry(payload);
+  if (!wasEdit) clearSavedDraft();
+  const parts = parseDateParts(payload.date);
+  TY.calYear = parts.y;
+  TY.calMonth = parts.m;
+  TY.editingId = null;
+  TY.promptAttached = false;
+  TY.draft = {
+    date: localDateStr(),
+    time: localTimeStr(),
+    title: '',
+    body: '',
+    mood: '',
+    weather: '',
+    tags: [],
+    prompt: '',
+    starred: false,
+    photos: [],
+  };
+  TY.statusNotice = wasEdit ? '已更新这篇日记' : '已保存到 TO YOU';
+  renderToYou();
+}
+
+function buildComposerCard(){
+  if (!TY.composerOpen) {
+    return null;
+  }
+  const d = TY.draft;
+  const curPrompt = d.prompt || DAILY_PROMPTS[TY.promptIdx];
+  const photoInput = hEl('input', {
+    type: 'file',
+    accept: 'image/*',
+    multiple: true,
+    style: 'display:none',
+    onchange: ev => {
+      if (ev.target.files && ev.target.files.length) handleImageFiles(ev.target.files);
+      ev.target.value = '';
+    },
+  });
+
+  const liveCountEl = hEl('span', { class: 'ty-comp-meta', id: 'ty-live-count' },
+    `${countWordsAndChars((d.title ? d.title + ' ' : '') + d.body)} 字` +
+    (d.photos && d.photos.length ? ` · ${d.photos.length} 张图片` : '') +
+    ' · 支持粘贴/拖拽图片 · Ctrl+Enter 保存'
+  );
+  const updateLiveMeta = () => {
+    const wc = countWordsAndChars((d.title ? d.title + ' ' : '') + d.body);
+    liveCountEl.textContent = `${wc} 字` + (d.photos && d.photos.length ? ` · ${d.photos.length} 张图片` : '') + ' · 支持粘贴/拖拽图片 · Ctrl+Enter 保存';
+    persistNewDraft();
+  };
+
+  const tagInput = hEl('input', {
+    type: 'text',
+    class: 'ty-tag-in',
+    placeholder: '+ 添加标签 (回车)',
+    onkeydown: ev => {
+      if (ev.key === 'Enter' || ev.key === ',') {
+        ev.preventDefault();
+        const val = ev.target.value.trim().replace(/^#+/, '').replace(/,/g, '');
+        if (val && !d.tags.includes(val)) {
+          d.tags.push(val);
+          persistNewDraft();
+          renderToYou();
+          setTimeout(() => {
+            const nextTagIn = document.querySelector('.ty-tag-in');
+            if (nextTagIn) nextTagIn.focus();
+          }, 10);
+        } else {
+          ev.target.value = '';
+        }
+      }
+    },
+  });
+
+  const card = hEl('div', {
+    class: 'ty-composer',
+    id: 'ty-composer-card',
+    ondragover: ev => { ev.preventDefault(); card.classList.add('drag-over'); },
+    ondragleave: () => card.classList.remove('drag-over'),
+    ondrop: ev => {
+      ev.preventDefault();
+      card.classList.remove('drag-over');
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        handleImageFiles(ev.dataTransfer.files);
+      }
+    },
+  },
+    // Top Date/Time & Star row
+    hEl('div', { class: 'ty-comp-top' },
+      hEl('div', { class: 'ty-dt-group' },
+        hEl('input', {
+          type: 'date',
+          class: 'ty-dt-in',
+          'aria-label': '日记日期',
+          value: d.date,
+          onchange: ev => { d.date = ev.target.value || localDateStr(); persistNewDraft(); },
+        }),
+        hEl('input', {
+          type: 'time',
+          class: 'ty-dt-in',
+          'aria-label': '日记时间',
+          value: d.time,
+          onchange: ev => { d.time = ev.target.value || localTimeStr(); persistNewDraft(); },
+        }),
+        hEl('button', {
+          type: 'button',
+          class: 'ty-star-btn' + (d.starred ? ' on' : ''),
+          onclick: () => { d.starred = !d.starred; persistNewDraft(); renderToYou(); },
+        }, d.starred ? '★ 已加星标' : '☆ 星标')
+      ),
+      hEl('span', { class: 'ty-draft-hint' },
+        TY.editingId ? '正在编辑历史记录' : (TY.statusNotice || '草稿实时保存在本地')
+      ),
+      hEl('button', {
+        type: 'button',
+        class: 'ty-icon-btn',
+        title: '收起写日记面板',
+        onclick: () => { TY.composerOpen = false; TY.editingId = null; renderToYou(); },
+      }, '收起 ▴')
+    ),
+
+    // Gentle Daily Prompt Box
+    TY.promptVisible ? hEl('div', { class: 'ty-prompt-box' },
+      hEl('div', { class: 'ty-prompt-txt' },
+        hEl('small', null, TY.promptAttached ? '✓ 已关联到本篇记录的提问' : '写给自己的每日小问题'),
+        curPrompt
+      ),
+      hEl('div', { class: 'ty-prompt-acts' },
+        hEl('button', {
+          type: 'button',
+          class: 'ty-icon-btn',
+          title: '换一个问题',
+          onclick: () => {
+            TY.promptIdx = (TY.promptIdx + 1) % DAILY_PROMPTS.length;
+            d.prompt = TY.promptAttached ? DAILY_PROMPTS[TY.promptIdx] : '';
+            persistNewDraft();
+            renderToYou();
+          },
+        }, '↻ 换一换'),
+        hEl('button', {
+          type: 'button',
+          class: 'ty-icon-btn',
+          style: TY.promptAttached ? 'background:var(--accent-soft);border-color:var(--m-blue);color:var(--accent-ink);font-weight:600' : '',
+          onclick: () => {
+            TY.promptAttached = !TY.promptAttached;
+            d.prompt = TY.promptAttached ? curPrompt : '';
+            persistNewDraft();
+            renderToYou();
+          },
+        }, TY.promptAttached ? '✓ 已引用' : '引用问题'),
+        hEl('button', {
+          type: 'button',
+          class: 'ty-icon-btn',
+          title: '隐藏今日提问',
+          onclick: () => { TY.promptVisible = false; renderToYou(); },
+        }, '×')
+      )
+    ) : null,
+
+    // Mood & Weather Rows
+    hEl('div', { class: 'ty-pick-row' },
+      hEl('span', { class: 'ty-pick-lbl' }, '心情'),
+      ...MOODS.map(m => hEl('button', {
+        type: 'button',
+        class: 'ty-chip-opt' + (d.mood === m.id ? ' on' : ''),
+        onclick: () => { d.mood = d.mood === m.id ? '' : m.id; persistNewDraft(); renderToYou(); },
+      }, `${m.icon} ${m.label}`))
+    ),
+    hEl('div', { class: 'ty-pick-row' },
+      hEl('span', { class: 'ty-pick-lbl' }, '天气'),
+      ...WEATHERS.map(w => hEl('button', {
+        type: 'button',
+        class: 'ty-chip-opt' + (d.weather === w.id ? ' on' : ''),
+        onclick: () => { d.weather = d.weather === w.id ? '' : w.id; persistNewDraft(); renderToYou(); },
+      }, `${w.icon} ${w.label}`))
+    ),
+
+    // Title & Body
+    hEl('input', {
+      type: 'text',
+      class: 'ty-title-in',
+      id: 'ty-title-input',
+      placeholder: '给今天起个小标题（可选）…',
+      value: d.title,
+      oninput: ev => { d.title = ev.target.value; updateLiveMeta(); },
+      onkeydown: ev => {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') { ev.preventDefault(); submitComposer(); }
+      },
+    }),
+    hEl('textarea', {
+      class: 'ty-body-in',
+      id: 'ty-body-input',
+      placeholder: '写给今天的自己… 可以随手记录日常、心情或灵感，输入 #标签 可自动归类，也支持直接粘贴图片。',
+      oninput: ev => { d.body = ev.target.value; updateLiveMeta(); },
+      onkeydown: ev => {
+        if ((ev.metaKey || ev.ctrlKey) && ev.key === 'Enter') { ev.preventDefault(); submitComposer(); }
+      },
+      onpaste: ev => {
+        const items = (ev.clipboardData && ev.clipboardData.items) || [];
+        const imgs = [];
+        for (const it of items) {
+          if (it.kind === 'file' && it.type.startsWith('image/')) {
+            const f = it.getAsFile();
+            if (f) imgs.push(f);
+          }
+        }
+        if (imgs.length) handleImageFiles(imgs);
+      },
+    }, d.body),
+
+    // Tags Bar
+    hEl('div', { class: 'ty-tags-bar' },
+      ...d.tags.map(t => hEl('span', { class: 'ty-tag-edit-chip' },
+        `#${t}`,
+        hEl('button', {
+          type: 'button',
+          title: '移除标签',
+          onclick: () => { d.tags = d.tags.filter(x => x !== t); persistNewDraft(); renderToYou(); },
+        }, '×')
+      )),
+      tagInput
+    ),
+
+    // Uploaded Photos Preview Grid
+    (d.photos && d.photos.length) ? hEl('div', { class: 'ty-photos-draft' },
+      ...d.photos.map((p, idx) => hEl('div', { class: 'ty-ph-card' },
+        hEl('img', {
+          src: p.dataUrl,
+          alt: p.caption || `图片 ${idx + 1}`,
+          onclick: () => openLightbox(d.photos, idx),
+        }),
+        hEl('button', {
+          type: 'button',
+          class: 'ty-ph-del',
+          title: '移除这张图片',
+          onclick: () => { d.photos.splice(idx, 1); renderToYou(); },
+        }, '×'),
+        hEl('input', {
+          type: 'text',
+          placeholder: '添加图片说明（可选）',
+          value: p.caption || '',
+          oninput: ev => { p.caption = ev.target.value; },
+        })
+      ))
+    ) : null,
+
+    // Footer Actions
+    hEl('div', { class: 'ty-comp-foot' },
+      hEl('div', { class: 'ty-comp-tools' },
+        photoInput,
+        hEl('button', {
+          type: 'button',
+          class: 'btn',
+          disabled: TY.uploadingPhotos,
+          onclick: () => photoInput.click(),
+        }, TY.uploadingPhotos ? '正在压缩图片…' : '📷 上传图片'),
+        !TY.promptVisible ? hEl('button', {
+          type: 'button',
+          class: 'btn',
+          onclick: () => { TY.promptVisible = true; renderToYou(); },
+        }, '💡 每日提问') : null,
+        liveCountEl
+      ),
+      hEl('div', { class: 'ty-comp-tools' },
+        TY.editingId ? hEl('button', {
+          type: 'button',
+          class: 'btn',
+          onclick: () => {
+            TY.editingId = null;
+            TY.draft = freshDraft();
+            TY.promptAttached = false;
+            renderToYou();
+          },
+        }, '取消编辑') : null,
+        hEl('button', {
+          type: 'button',
+          class: 'btn primary',
+          id: 'ty-save-btn',
+          onclick: submitComposer,
+        }, TY.editingId ? '保存修改' : '保存记录')
+      )
+    )
+  );
+  return card;
+}
+
+function renderRichBodyWithTags(text){
+  const box = hEl('div', { class: 'ty-entry-body' });
+  const raw = String(text || '');
+  if (!raw) return box;
+  const re = /(#[\u4e00-\u9fa5A-Za-z0-9_-]{1,24})/g;
+  let last = 0;
+  let m;
+  while ((m = re.exec(raw)) !== null) {
+    if (m.index > last) box.append(document.createTextNode(raw.slice(last, m.index)));
+    const tagTxt = m[1].slice(1);
+    box.append(hEl('span', {
+      class: 'ty-inline-tag',
+      title: `筛选 #${tagTxt}`,
+      onclick: () => { TY.filterTag = TY.filterTag === tagTxt ? '' : tagTxt; renderToYou(); },
+    }, m[1]));
+    last = m.index + m[1].length;
+  }
+  if (last < raw.length) box.append(document.createTextNode(raw.slice(last)));
+  return box;
+}
+
+function buildEntryRow(entry){
+  const { d } = parseDateParts(entry.date);
+  const mood = MOOD_MAP[entry.mood];
+  const weather = WEATHER_MAP[entry.weather];
+  const photos = entry.photos || [];
+  const galCls = photos.length === 1 ? 'g-1' : photos.length === 2 ? 'g-2' : 'g-many';
+  const inlineSet = new Set(extractInlineTags(entry.body));
+  const extraTags = (entry.tags || []).filter(t => !inlineSet.has(t));
+
+  return hEl('article', { class: 'ty-entry', 'data-entry-id': entry.id },
+    hEl('div', { class: 'ty-day-badge' },
+      hEl('b', null, pad2(d)),
+      hEl('span', null, weekdayOfDateStr(entry.date)),
+      entry.time ? hEl('small', null, entry.time) : null
+    ),
+    hEl('div', { class: 'ty-entry-card' },
+      hEl('div', { class: 'ty-entry-head' },
+        hEl('span', null, entry.date),
+        mood ? hEl('span', { class: 'ty-meta-badge' }, `${mood.icon} ${mood.label}`) : null,
+        weather ? hEl('span', { class: 'ty-meta-badge' }, `${weather.icon} ${weather.label}`) : null,
+        hEl('span', { class: 'muted', style: 'font-size:12px' }, `${entry.wordCount || countWordsAndChars(entry.body)} 字`),
+        hEl('div', { class: 'ty-entry-acts' },
+          hEl('button', {
+            type: 'button',
+            class: 'ty-act-btn' + (entry.starred ? ' starred' : ''),
+            title: entry.starred ? '取消星标' : '设为星标',
+            onclick: async () => {
+              await saveJournalEntry({ ...entry, starred: !entry.starred });
+              renderToYou();
+            },
+          }, entry.starred ? '★ 星标' : '☆ 星标'),
+          hEl('button', {
+            type: 'button',
+            class: 'ty-act-btn',
+            onclick: () => startEditEntry(entry),
+          }, '编辑'),
+          hEl('button', {
+            type: 'button',
+            class: 'ty-act-btn del',
+            onclick: async () => {
+              if (!confirm(`确定删除 ${entry.date} 的这篇记录吗？`)) return;
+              if (TY.editingId === entry.id) {
+                TY.editingId = null;
+                TY.draft = freshDraft();
+              }
+              await removeJournalEntry(entry.id);
+              TY.statusNotice = '已删除该篇记录';
+              renderToYou();
+            },
+          }, '删除')
+        )
+      ),
+      entry.prompt ? hEl('div', { class: 'ty-entry-prompt' }, `“${entry.prompt}”`) : null,
+      entry.title ? hEl('h4', { class: 'ty-entry-title' }, entry.title) : null,
+      entry.body ? renderRichBodyWithTags(entry.body) : null,
+      photos.length ? hEl('div', { class: `ty-gallery ${galCls}` },
+        ...photos.map((p, idx) => hEl('figure', {
+          class: 'ty-gal-item',
+          onclick: () => openLightbox(photos, idx),
+        },
+          hEl('img', { src: p.dataUrl, alt: p.caption || '日记配图', loading: 'lazy' }),
+          p.caption ? hEl('figcaption', null, p.caption) : null
+        ))
+      ) : null,
+      extraTags.length ? hEl('div', { class: 'ty-entry-tags' },
+        ...extraTags.map(t => hEl('button', {
+          type: 'button',
+          class: 'ty-tag-chip' + (TY.filterTag === t ? ' on' : ''),
+          onclick: () => { TY.filterTag = TY.filterTag === t ? '' : t; renderToYou(); },
+        }, `#${t}`))
+      ) : null
+    )
+  );
+}
+
+function buildTimelineContainer(){
+  const wrap = hEl('div', { id: 'ty-timeline-wrap', style: 'display:grid;gap:16px' });
+  const list = getFilteredEntries();
+
+  if (!list.length) {
+    const hasFilter = !!(TY.filterDate || TY.filterTab !== 'all' || TY.filterMood || TY.filterTag || TY.search.trim());
+    wrap.append(hEl('div', { class: 'ty-empty' },
+      hEl('h3', null, hasFilter ? '没有找到符合筛选条件的记录' : '给今天的自己，留第一页记录吧'),
+      hEl('p', null,
+        TY.filterDate
+          ? `${TY.filterDate}（${weekdayOfDateStr(TY.filterDate)}）还没有写下记录。`
+          : (hasFilter ? '可以尝试切换筛选标签或清空搜索词。' : '像 Day One 一样，把每天的心情、随手拍下的画面和微小瞬间安静地收藏在 TO YOU。')
+      ),
+      TY.filterDate
+        ? hEl('button', { type: 'button', class: 'btn primary', onclick: () => startNewEntry(TY.filterDate) }, `+ 补记 ${TY.filterDate}`)
+        : (!TY.composerOpen
+            ? hEl('button', { type: 'button', class: 'btn primary', onclick: () => startNewEntry() }, '+ 写今天的第一篇')
+            : null)
+    ));
+    return wrap;
+  }
+
+  // Group by YYYY-MM
+  const groups = new Map();
+  for (const e of list) {
+    const ym = e.date.slice(0, 7);
+    if (!groups.has(ym)) groups.set(ym, []);
+    groups.get(ym).push(e);
+  }
+  for (const [ym, items] of groups.entries()) {
+    const [yy, mm] = ym.split('-');
+    wrap.append(hEl('section', { class: 'ty-month-grp' },
+      hEl('div', { class: 'ty-month-hd' }, `${yy} 年 ${Number(mm)} 月 · ${items.length} 篇`),
+      ...items.map(buildEntryRow)
+    ));
+  }
+  return wrap;
+}
+
+function refreshTimelineOnly(){
+  const old = document.getElementById('ty-timeline-wrap');
+  if (!old || !old.parentNode) { renderToYou(); return; }
+  old.replaceWith(buildTimelineContainer());
+}
+
+function renderToYou(){
+  const root = document.getElementById('toyou');
+  if (!root) return;
+  if (!TY.loaded && !TY.loading) {
+    initJournalData();
+  }
+  root.textContent = '';
+
+  const today = localDateStr();
+  const { y, m, d } = parseDateParts(today);
+  const st = computeStats();
+
+  const storePill = TY.storageMode === 'sqlite'
+    ? hEl('span', { class: 'ty-store-pill', title: `优先写入独立本地数据库 journal_local/${journalDbFileName}` }, hEl('i'), `本地 SQLite 独立库 (${journalDbFileName})`)
+    : hEl('span', { class: 'ty-store-pill browser', title: '当前保存于浏览器本地 IndexedDB，支持图片存储与一键导出备份' }, hEl('i'), '浏览器本地存储');
+
+  const hero = hEl('header', { class: 'ty-hero' },
+    hEl('div', { class: 'ty-hero-left' },
+      hEl('div', { class: 'ty-title-row' },
+        hEl('h2', { class: 'ty-brand' }, 'TO YOU'),
+        hEl('span', { class: 'ty-date-now' }, `${y}年${m}月${d}日 · ${weekdayOfDateStr(today)}`)
+      ),
+      hEl('p', { class: 'ty-sub' }, '属于你自己的私人日常与心情记录', storePill)
+    ),
+    hEl('div', { class: 'ty-stats' },
+      hEl('div', { class: 'ty-stat' }, hEl('b', null, st.streak), hEl('span', null, '天连续')),
+      hEl('div', { class: 'ty-stat' }, hEl('b', null, st.count), hEl('span', null, '篇记录')),
+      hEl('div', { class: 'ty-stat' }, hEl('b', null, st.totalWords), hEl('span', null, '总字数')),
+      hEl('div', { class: 'ty-stat' }, hEl('b', null, st.totalPhotos), hEl('span', null, '张图片'))
+    ),
+    hEl('div', { class: 'ty-hero-actions' },
+      hEl('button', {
+        type: 'button',
+        class: 'btn' + (TY.backupOpen ? ' on' : ''),
+        onclick: () => { TY.backupOpen = !TY.backupOpen; renderToYou(); },
+      }, '💾 备份 / 导出'),
+      hEl('button', {
+        type: 'button',
+        class: 'btn primary',
+        id: 'ty-btn-new',
+        onclick: () => startNewEntry(TY.filterDate || today),
+      }, TY.filterDate && TY.filterDate !== today ? `+ 记录 ${TY.filterDate.slice(5)}` : '+ 写今天')
+    )
+  );
+
+  const side = hEl('aside', { class: 'ty-side' },
+    buildCalendarCard(),
+    buildFilterCard()
+  );
+
+  const mainCol = hEl('div', { class: 'ty-main' },
+    TY.backupOpen ? buildBackupCard() : null,
+    buildComposerCard(),
+    buildTimelineContainer()
+  );
+
+  root.append(hero, hEl('div', { class: 'ty-grid' }, side, mainCol));
+}
+
+window.renderToYou = renderToYou;
+})();
 
 (function(){
 'use strict';
@@ -3451,9 +5068,22 @@ function updateListItemSrsPill(id){
 // ---------- navigation helpers ----------------------------------------------------------
 function switchTab(tabName){
   if (tabName !== 'phonetics') stopIpaAudio();
+  if (tabName !== 'learn') stopWordAudio();
+  const isToYou = tabName === 'toyou';
+  document.body.classList.toggle('in-toyou', isToYou);
+  const topNote = document.getElementById('toyou-top-note');
+  if (topNote) topNote.hidden = !isToYou;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === tabName));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + tabName));
   window.scrollTo({top: 0, behavior: 'auto'});
+  if (isToYou) {
+    if (location.hash !== '#toyou') location.hash = '#toyou';
+    if (typeof window.renderToYou === 'function') window.renderToYou();
+    return;
+  }
+  if (tabName === 'learn' && state.sel != null && location.hash === '#toyou') {
+    location.hash = '#w' + state.sel;
+  }
   if (tabName === 'phonetics') renderPhonetics();
   if (tabName === 'srs') renderSrs();
   if (tabName === 'practice') renderPractice();
@@ -3560,7 +5190,8 @@ function select(id, scroll=true, animDir=null){
       else dir = 'fade';
     }
   }
-  state.sel = id; location.hash = '#w' + id;
+  state.sel = id;
+  if (!document.body.classList.contains('in-toyou')) location.hash = '#w' + id;
   let activeNode = null;
   document.querySelectorAll('.item').forEach(n => {
     const on = n.dataset.id == id;
@@ -4818,10 +6449,12 @@ function stageFromHashId(id){
   return 'ielts';
 }
 
+const bootToYou = location.hash === '#toyou';
 const m = location.hash.match(/^#w(\d+)$/);
 const initHashId = m ? +m[1] : null;
 const initStage = initHashId != null ? stageFromHashId(initHashId) : curStageKey;
 renderStageBar();
+if (bootToYou) switchTab('toyou');
 activateStage(initStage, initHashId);
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 detectLocalAudioServer();
