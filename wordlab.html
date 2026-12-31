@@ -880,17 +880,21 @@ body.in-toyou #toyou-top-note{display:block}
 .art-mode-seg{display:inline-flex;background:#e6eae8;padding:3px;border-radius:10px;gap:2px}
 .art-mode-btn{border:0;background:transparent;padding:4px 11px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--ink2);transition:.14s}
 .art-mode-btn.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(57,69,72,.14);font-weight:600}
-.art-interlinear{display:grid;gap:20px;padding:6px 2px 2px}
-.il-para{display:grid;gap:9px;padding-left:2px}
-.il-para + .il-para{border-top:1px dashed #e2e6e1;padding-top:16px}
+.art-interlinear{display:grid;gap:16px;padding:6px 2px 2px}
+.il-para{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:10px 10px 10px 8px;border-radius:12px;border:1px solid transparent;transition:.15s}
+.il-para + .il-para{border-top:1px dashed #e2e6e1;border-top-left-radius:0;border-top-right-radius:0;padding-top:14px}
+.il-para.reading{background:#eaf0f6;border-color:#c2d2e0;border-radius:12px}
+.il-para-play{margin-top:2px}
+.il-para-body{display:grid;gap:9px;min-width:0}
 .il-pair{display:flex;flex-direction:column;gap:1px}
 .il-en{font-size:18px;line-height:1.45;color:var(--ink);letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:clip}
 .il-zh{font-size:14px;line-height:1.45;color:var(--ink2);white-space:normal;word-break:break-all}
 .il-pair .art-target{padding:0 1px;font-weight:700}
 @media (max-width:720px){
-  .art-interlinear{gap:16px}
-  .il-para{gap:8px}
+  .art-interlinear{gap:12px}
+  .il-para{grid-template-columns:28px minmax(0,1fr);gap:8px;padding:8px 4px}
   .il-para + .il-para{padding-top:12px}
+  .il-para-body{gap:8px}
   .il-en{font-size:15.5px;line-height:1.4}
   .il-zh{font-size:12.5px;line-height:1.4}
 }
@@ -2381,6 +2385,7 @@ let curQuizAnswers = {};  // quizIdx -> { ok, chosen }
 let focusWord = '';
 let popoverWord = null;
 let readingSentIdx = -1;
+let readingParaNum = -1;
 let readingFullActive = false;
 let readToken = 0;
 
@@ -2542,11 +2547,13 @@ function stopReading(){
   readToken++;
   readingFullActive = false;
   readingSentIdx = -1;
+  readingParaNum = -1;
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
-  document.querySelectorAll('.art-sent.reading').forEach(n => n.classList.remove('reading'));
-  document.querySelectorAll('.art-spk-btn.playing').forEach(n => n.classList.remove('playing'));
-  const fb = document.getElementById('art-read-all-btn');
-  if (fb) fb.textContent = '🔊 全文朗读';
+  document.querySelectorAll('.art-sent.reading, .il-para.reading').forEach(n => n.classList.remove('reading'));
+  document.querySelectorAll('.art-spk-btn.playing, .il-para-play.playing').forEach(n => {
+    n.classList.remove('playing');
+    if (n.classList.contains('il-para-play')) n.textContent = '▶';
+  });
 }
 
 function speakSentenceText(text, rate, token){
@@ -2588,26 +2595,38 @@ async function readSingleSentence(idx){
   }
 }
 
-async function toggleReadAll(){
-  if (!curArticle) return;
-  if (readingFullActive) {
+function updateParaReadingHighlight(paraNum){
+  document.querySelectorAll('.il-para').forEach(n => {
+    const active = Number(n.dataset.para) === paraNum;
+    n.classList.toggle('reading', active);
+    const b = n.querySelector('.il-para-play');
+    if (b) {
+      b.classList.toggle('playing', active);
+      b.textContent = active ? '■' : '▶';
+      b.title = active ? '停止朗读本段' : '朗读这一段';
+    }
+  });
+}
+
+async function toggleReadParagraph(paraNum, paraSents){
+  if (!paraSents || !paraSents.length) return;
+  if (readingParaNum === paraNum) {
     stopReading();
     return;
   }
   const api = getApi();
   if (api) api.stopWordAudio();
   stopReading();
-  readingFullActive = true;
+  readingParaNum = paraNum;
   const tok = readToken;
-  const btn = document.getElementById('art-read-all-btn');
-  if (btn) btn.textContent = '■ 停止朗读';
-  for (let i = 0; i < curArticle.sentences.length; i++) {
-    if (!readingFullActive || tok !== readToken) break;
-    readingSentIdx = i;
-    updateReadingHighlight(i);
-    await speakSentenceText(curArticle.sentences[i].en, D.slow ? 0.76 : 0.92, tok);
-    if (!readingFullActive || tok !== readToken) break;
-    await new Promise(r => setTimeout(r, 280));
+  updateParaReadingHighlight(paraNum);
+  for (let i = 0; i < paraSents.length; i++) {
+    if (readingParaNum !== paraNum || tok !== readToken) break;
+    await speakSentenceText(paraSents[i].en, D.slow ? 0.76 : 0.92, tok);
+    if (readingParaNum !== paraNum || tok !== readToken) break;
+    if (i < paraSents.length - 1) {
+      await new Promise(r => setTimeout(r, 200));
+    }
   }
   if (tok === readToken) stopReading();
 }
@@ -2791,8 +2810,9 @@ function distributeChineseByRatio(fullZh, lineRatios){
 
 function layoutInterlinearLines(container, article){
   if (!container || !container.isConnected || !article) return;
-  const maxW = Math.max(220, container.clientWidth - 4);
   const isMobile = window.innerWidth <= 720;
+  const playColReserve = isMobile ? 42 : 52; // play button + gap + padding
+  const maxW = Math.max(200, container.clientWidth - playColReserve);
   const enFont = isMobile
     ? '400 15.5px "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif'
     : '400 18px "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif';
@@ -2845,13 +2865,23 @@ function layoutInterlinearLines(container, article){
     }
     const zhLines = distributeChineseByRatio(fullZh, ratios);
 
-    const paraEl = h('div', { class: 'il-para' });
+    const isPlaying = readingParaNum === grp.para;
+    const playBtn = h('button', {
+      type: 'button',
+      class: 'art-spk-btn il-para-play' + (isPlaying ? ' playing' : ''),
+      title: isPlaying ? '停止朗读本段' : `朗读第 ${grp.para} 段`,
+      'aria-label': `朗读第 ${grp.para} 段`,
+      onclick: () => toggleReadParagraph(grp.para, pSents),
+    }, isPlaying ? '■' : '▶');
+
+    const bodyEl = h('div', { class: 'il-para-body' });
     for (let i = 0; i < enLines.length; i++) {
-      paraEl.append(h('div', { class: 'il-pair' },
+      bodyEl.append(h('div', { class: 'il-pair' },
         h('div', { class: 'il-en' }, buildHighlightedSentence(enLines[i], article.targets)),
         D.showZh ? h('div', { class: 'il-zh' }, zhLines[i] || '') : null
       ));
     }
+    const paraEl = h('div', { class: 'il-para' + (isPlaying ? ' reading' : ''), 'data-para': String(grp.para) }, playBtn, bodyEl);
     container.append(paraEl);
   }
 }
@@ -2937,8 +2967,6 @@ function renderArticleView(){
     a.titleZh ? h('div', { class: 'art-title-zh' }, a.titleZh) : null,
     a.intro ? h('p', { class: 'art-intro' }, a.intro) : null,
     h('div', { class: 'art-toolbar' },
-      h('button', { type: 'button', class: 'btn primary', id: 'art-read-all-btn', onclick: toggleReadAll },
-        readingFullActive ? '■ 停止朗读' : '🔊 全文朗读'),
       h('div', { class: 'art-mode-seg', role: 'group', 'aria-label': '排版模式' },
         h('button', {
           type: 'button',
@@ -2985,7 +3013,7 @@ function renderArticleView(){
   if (D.viewMode === 'interlinear') {
     const ilWrap = h('div', { class: 'art-interlinear', id: 'art-interlinear-box' });
     storyCard = h('div', { class: 'card art-story' + (D.highlight ? '' : ' art-plain') },
-      h('h3', null, '单元短文（行间对照）· 点击高亮词查音标发音'),
+      h('h3', null, '单元短文（行间对照）· 点击段落前 ▶ 朗读该段，点击高亮词查音标发音'),
       ilWrap
     );
     // Defer line measurement until mounted in DOM so container width & font metrics are exact
