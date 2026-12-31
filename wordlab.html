@@ -899,6 +899,36 @@ body.in-toyou #toyou-top-note{display:block}
   .il-zh{font-size:12.5px;line-height:1.4}
 }
 
+/* YouTube-style Playback Speed Control */
+.yt-speed-wrap{position:relative;display:inline-flex}
+.yt-speed-btn{gap:5px;white-space:nowrap}
+.yt-sp-val{font-variant-numeric:tabular-nums;font-weight:600}
+.yt-sp-caret{font-size:10px;opacity:.7;margin-left:1px}
+.yt-speed-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:55;width:228px;background:rgba(250,251,249,.98);backdrop-filter:blur(10px);border:1px solid #c6ced3;border-radius:14px;box-shadow:0 14px 36px rgba(57,69,72,.18);padding:10px 0 6px}
+.yt-speed-menu[hidden]{display:none}
+.yt-sp-head{display:flex;align-items:center;justify-content:space-between;padding:0 14px 8px;gap:8px}
+.yt-sp-title{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+.yt-sp-head-r{display:flex;align-items:center;gap:6px}
+.yt-sp-cur{font:600 13px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.yt-sp-reset{border:0;background:transparent;color:var(--accent-ink);font-size:11.5px;font-weight:600;padding:2px 4px;border-radius:5px}
+.yt-sp-reset:hover{background:var(--accent-soft)}
+.yt-sp-slider-row{display:flex;align-items:center;gap:8px;padding:2px 14px 10px;border-bottom:1px solid #e4e7e2}
+.yt-sp-step{width:24px;height:24px;flex:none;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:.12s}
+.yt-sp-step:hover{border-color:var(--accent-ink);background:var(--accent-soft);color:var(--accent-ink)}
+.yt-sp-slider{flex:1;height:4px;accent-color:var(--m-blue);cursor:pointer;min-width:0}
+.yt-sp-list{display:grid;padding-top:4px}
+.yt-sp-opt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;padding:7px 14px;font-size:13.5px;color:var(--ink);text-align:left;transition:.11s}
+.yt-sp-opt:hover{background:#edf1f0}
+.yt-sp-opt.on{font-weight:600;color:var(--accent-ink);background:#f1f5f8}
+.yt-sp-chk{width:14px;font-size:12px;color:var(--accent-ink);opacity:0;flex:none}
+.yt-sp-opt.on .yt-sp-chk{opacity:1}
+.yt-sp-lbl{font-variant-numeric:tabular-nums}
+.yt-sp-sub{margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:400}
+@media (max-width:520px){
+  .yt-speed-menu{left:0;right:auto;width:214px}
+}
+
+
 
 
 </style>
@@ -2359,19 +2389,33 @@ window.SA_DIAGRAMS={"ipa-v-001":{"url":"https://soundsamerican.net/article/vowel
 
 const STORE_KEY = 'wl_daily_v1';
 
+const SPEED_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+
+function clampSpeed(v){
+  const n = Number(v);
+  if (!Number.isFinite(n)) return 1;
+  return Math.round(Math.max(0.5, Math.min(2, n)) * 100) / 100;
+}
+
+function fmtSpeed(v){
+  const s = clampSpeed(v);
+  return (s % 1 === 0 ? s.toFixed(0) : String(s)) + '×';
+}
+
 function loadState(){
   try {
     const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    const sp = raw.speed != null ? clampSpeed(raw.speed) : (raw.slow ? 0.75 : 1);
     return {
       studied: (raw && raw.studied && typeof raw.studied === 'object') ? raw.studied : {},       // unitKey -> [wordLower,...]
       completed: (raw && raw.completed && typeof raw.completed === 'object') ? raw.completed : {}, // articleId -> dateStr
       showZh: raw.showZh !== false,
       highlight: raw.highlight !== false,
-      slow: !!raw.slow,
+      speed: sp,
       viewMode: raw.viewMode === 'sentence' ? 'sentence' : 'interlinear',
     };
   } catch(e) {
-    return { studied: {}, completed: {}, showZh: true, highlight: true, slow: false, viewMode: 'interlinear' };
+    return { studied: {}, completed: {}, showZh: true, highlight: true, speed: 1, viewMode: 'interlinear' };
   }
 }
 
@@ -2387,6 +2431,7 @@ let popoverWord = null;
 let readingSentIdx = -1;
 let readingParaNum = -1;
 let readingFullActive = false;
+let speedMenuOpen = false;
 let readToken = 0;
 
 function todayStr(){
@@ -2588,7 +2633,7 @@ async function readSingleSentence(idx){
   const tok = readToken;
   readingSentIdx = idx;
   updateReadingHighlight(idx);
-  await speakSentenceText(curArticle.sentences[idx].en, D.slow ? 0.76 : 0.92, tok);
+  await speakSentenceText(curArticle.sentences[idx].en, clampSpeed(D.speed), tok);
   if (tok === readToken) {
     readingSentIdx = -1;
     updateReadingHighlight(-1);
@@ -2622,7 +2667,7 @@ async function toggleReadParagraph(paraNum, paraSents){
   updateParaReadingHighlight(paraNum);
   for (let i = 0; i < paraSents.length; i++) {
     if (readingParaNum !== paraNum || tok !== readToken) break;
-    await speakSentenceText(paraSents[i].en, D.slow ? 0.76 : 0.92, tok);
+    await speakSentenceText(paraSents[i].en, clampSpeed(D.speed), tok);
     if (readingParaNum !== paraNum || tok !== readToken) break;
     if (i < paraSents.length - 1) {
       await new Promise(r => setTimeout(r, 200));
@@ -2905,6 +2950,130 @@ function speakerTone(name){
   return sum % 3 === 1 ? 'alt' : (sum % 3 === 2 ? 'warm' : '');
 }
 
+// ---------- YouTube-style Playback Speed Control ----------
+function closeSpeedMenu(){
+  if (!speedMenuOpen) return;
+  speedMenuOpen = false;
+  const menu = document.getElementById('yt-speed-menu');
+  const btn = document.getElementById('yt-speed-btn');
+  if (menu) menu.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function setPlaybackSpeed(val, closeAfter=false){
+  D.speed = clampSpeed(val);
+  saveState();
+  const label = fmtSpeed(D.speed);
+  const btn = document.getElementById('yt-speed-btn');
+  if (btn) {
+    btn.classList.toggle('on', D.speed !== 1);
+    const valSpan = btn.querySelector('.yt-sp-val');
+    if (valSpan) valSpan.textContent = label;
+  }
+  const curEl = document.getElementById('yt-speed-cur');
+  if (curEl) curEl.textContent = label;
+  const rng = document.getElementById('yt-speed-range');
+  if (rng && Number(rng.value) !== D.speed) rng.value = String(D.speed);
+  const rst = document.getElementById('yt-speed-reset');
+  if (rst) rst.hidden = D.speed === 1;
+  document.querySelectorAll('.yt-sp-opt').forEach(opt => {
+    const active = Math.abs(Number(opt.dataset.speed) - D.speed) < 0.001;
+    opt.classList.toggle('on', active);
+  });
+  if (closeAfter) closeSpeedMenu();
+}
+
+function buildYtSpeedControl(){
+  const curLabel = fmtSpeed(D.speed);
+  const btn = h('button', {
+    type: 'button',
+    id: 'yt-speed-btn',
+    class: 'btn yt-speed-btn' + (D.speed !== 1 ? ' on' : ''),
+    'aria-haspopup': 'menu',
+    'aria-expanded': speedMenuOpen ? 'true' : 'false',
+    title: '调节朗读播放速度',
+    onclick: ev => {
+      ev.stopPropagation();
+      speedMenuOpen = !speedMenuOpen;
+      menu.hidden = !speedMenuOpen;
+      btn.setAttribute('aria-expanded', speedMenuOpen ? 'true' : 'false');
+    },
+  }, '速度 ', h('span', { class: 'yt-sp-val' }, curLabel), h('span', { class: 'yt-sp-caret' }, '▾'));
+
+  const slider = h('input', {
+    type: 'range',
+    id: 'yt-speed-range',
+    class: 'yt-sp-slider',
+    min: '0.5',
+    max: '2',
+    step: '0.05',
+    value: String(D.speed),
+    'aria-label': '自定义播放速度',
+    oninput: ev => setPlaybackSpeed(ev.target.value, false),
+  });
+
+  const menu = h('div', {
+    id: 'yt-speed-menu',
+    class: 'yt-speed-menu',
+    role: 'menu',
+    hidden: !speedMenuOpen,
+    onclick: ev => ev.stopPropagation(),
+  },
+    h('div', { class: 'yt-sp-head' },
+      h('span', { class: 'yt-sp-title' }, '播放速度'),
+      h('div', { class: 'yt-sp-head-r' },
+        h('b', { id: 'yt-speed-cur', class: 'yt-sp-cur' }, curLabel),
+        h('button', {
+          type: 'button',
+          id: 'yt-speed-reset',
+          class: 'yt-sp-reset',
+          hidden: D.speed === 1,
+          onclick: () => setPlaybackSpeed(1, false),
+        }, '重置')
+      )
+    ),
+    h('div', { class: 'yt-sp-slider-row' },
+      h('button', {
+        type: 'button',
+        class: 'yt-sp-step',
+        title: '减速 0.05×',
+        onclick: () => setPlaybackSpeed(D.speed - 0.05, false),
+      }, '−'),
+      slider,
+      h('button', {
+        type: 'button',
+        class: 'yt-sp-step',
+        title: '加速 0.05×',
+        onclick: () => setPlaybackSpeed(D.speed + 0.05, false),
+      }, '+')
+    ),
+    h('div', { class: 'yt-sp-list' },
+      ...SPEED_PRESETS.map(sp => {
+        const active = Math.abs(sp - D.speed) < 0.001;
+        return h('button', {
+          type: 'button',
+          role: 'menuitemradio',
+          'aria-checked': active ? 'true' : 'false',
+          'data-speed': String(sp),
+          class: 'yt-sp-opt' + (active ? ' on' : ''),
+          onclick: () => setPlaybackSpeed(sp, true),
+        },
+          h('span', { class: 'yt-sp-chk' }, '✓'),
+          h('span', { class: 'yt-sp-lbl' }, sp === 1 ? '正常' : fmtSpeed(sp)),
+          sp === 1 ? h('span', { class: 'yt-sp-sub' }, '1×') : null
+        );
+      })
+    )
+  );
+
+  return h('div', { class: 'yt-speed-wrap' }, btn, menu);
+}
+
+document.addEventListener('click', () => closeSpeedMenu());
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Escape' && speedMenuOpen) closeSpeedMenu();
+});
+
 // ---------- Open & Render Article View ----------
 function openArticle(article){
   if (!article) return;
@@ -2991,11 +3160,7 @@ function renderArticleView(){
         class: 'btn' + (D.showZh ? ' on' : ''),
         onclick: () => { D.showZh = !D.showZh; saveState(); renderArticleView(); },
       }, '中文译文'),
-      h('button', {
-        type: 'button',
-        class: 'btn' + (D.slow ? ' on' : ''),
-        onclick: () => { D.slow = !D.slow; saveState(); renderArticleView(); },
-      }, '慢速 0.76×')
+      buildYtSpeedControl()
     ),
     h('div', { class: 'art-cov-row' },
       h('span', { class: 'art-cov-lbl' }, `本篇覆盖 ${a.targets.length} 个目标词：`),
