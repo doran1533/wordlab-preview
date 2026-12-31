@@ -876,6 +876,22 @@ body.in-toyou #toyou-top-note{display:block}
   .art-spk-btn{width:28px;height:28px;font-size:12px}
 }
 
+/* Interlinear merged bilingual layout (one English line + paired Chinese line directly below) */
+.art-mode-seg{display:inline-flex;background:#e6eae8;padding:3px;border-radius:10px;gap:2px}
+.art-mode-btn{border:0;background:transparent;padding:4px 11px;border-radius:7px;font-size:12.5px;font-weight:500;color:var(--ink2);transition:.14s}
+.art-mode-btn.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(57,69,72,.14);font-weight:600}
+.art-interlinear{display:grid;gap:10px;padding:6px 2px 2px}
+.il-pair{display:flex;flex-direction:column;gap:1px}
+.il-en{font-size:18px;line-height:1.45;color:var(--ink);letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.il-zh{font-size:14px;line-height:1.45;color:var(--ink2);white-space:normal;word-break:break-all}
+.il-pair .art-target{padding:0 1px;font-weight:700}
+@media (max-width:720px){
+  .art-interlinear{gap:9px}
+  .il-en{font-size:15.5px;line-height:1.4}
+  .il-zh{font-size:12.5px;line-height:1.4}
+}
+
+
 
 </style>
 </head>
@@ -2344,9 +2360,10 @@ function loadState(){
       showZh: raw.showZh !== false,
       highlight: raw.highlight !== false,
       slow: !!raw.slow,
+      viewMode: raw.viewMode === 'sentence' ? 'sentence' : 'interlinear',
     };
   } catch(e) {
-    return { studied: {}, completed: {}, showZh: true, highlight: true, slow: false };
+    return { studied: {}, completed: {}, showZh: true, highlight: true, slow: false, viewMode: 'interlinear' };
   }
 }
 
@@ -2722,6 +2739,117 @@ function renderPopover(word, entry){
   document.body.append(pop);
 }
 
+// ---------- Interlinear Bilingual Line Pairing (exact screenshot-style layout) ----------
+let ilMeasureCanvas = null;
+function getMeasureCtx(){
+  if (!ilMeasureCanvas) ilMeasureCanvas = document.createElement('canvas');
+  return ilMeasureCanvas.getContext('2d');
+}
+
+function wrapEnglishWords(text, maxW, ctx){
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const next = cur ? cur + ' ' + w : w;
+    if (cur && ctx.measureText(next).width > maxW) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function distributeChineseByRatio(fullZh, lineRatios){
+  const chars = Array.from(fullZh);
+  const totalChars = chars.length;
+  const n = lineRatios.length;
+  if (n <= 1 || totalChars === 0) return [fullZh];
+  const out = [];
+  let pos = 0;
+  for (let i = 0; i < n; i++) {
+    if (i === n - 1) {
+      out.push(chars.slice(pos).join(''));
+      break;
+    }
+    const targetEnd = Math.round(totalChars * lineRatios[i]);
+    let end = Math.max(pos + 1, Math.min(totalChars - (n - 1 - i), targetEnd));
+    // Prefer not starting the next line with closing Chinese punctuation
+    while (end < totalChars && /[，。！？；：、”’）》]/.test(chars[end])) end++;
+    out.push(chars.slice(pos, end).join(''));
+    pos = end;
+  }
+  return out;
+}
+
+function layoutInterlinearLines(container, article){
+  if (!container || !container.isConnected || !article) return;
+  const maxW = Math.max(220, container.clientWidth - 4);
+  const isMobile = window.innerWidth <= 720;
+  const enFont = isMobile
+    ? '400 15.5px "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif'
+    : '400 18px "Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif';
+  const ctx = getMeasureCtx();
+  ctx.font = enFont;
+
+  const sents = article.sentences || [];
+  const fullEn = sents.map(s => (s.en || '').trim()).join(' ');
+  // Build cumulative English char position -> cumulative Chinese char ratio for accurate alignment
+  const anchors = [{ enPos: 0, zhRatio: 0 }];
+  let enAcc = 0;
+  let zhAcc = 0;
+  const fullZh = sents.map(s => (s.zh || '').trim()).join('');
+  const totalZhLen = Math.max(1, Array.from(fullZh).length);
+  for (const s of sents) {
+    enAcc += (s.en || '').trim().length + 1;
+    zhAcc += Array.from((s.zh || '').trim()).length;
+    anchors.push({ enPos: enAcc, zhRatio: zhAcc / totalZhLen });
+  }
+
+  // Slightly reserve 4% width for bold target-word expansion so lines never clip
+  const enLines = wrapEnglishWords(fullEn, maxW * 0.94, ctx);
+  const ratios = [];
+  let charCursor = 0;
+  for (const ln of enLines) {
+    charCursor += ln.length + 1;
+    // Piecewise linear interpolation between sentence anchors
+    let ratio = Math.min(1, charCursor / Math.max(1, fullEn.length));
+    for (let k = 0; k < anchors.length - 1; k++) {
+      const a0 = anchors[k], a1 = anchors[k + 1];
+      if (charCursor >= a0.enPos && charCursor <= a1.enPos) {
+        const span = Math.max(1, a1.enPos - a0.enPos);
+        ratio = a0.zhRatio + ((charCursor - a0.enPos) / span) * (a1.zhRatio - a0.zhRatio);
+        break;
+      }
+    }
+    ratios.push(ratio);
+  }
+  const zhLines = distributeChineseByRatio(fullZh, ratios);
+
+  container.textContent = '';
+  for (let i = 0; i < enLines.length; i++) {
+    container.append(h('div', { class: 'il-pair' },
+      h('div', { class: 'il-en' }, buildHighlightedSentence(enLines[i], article.targets)),
+      D.showZh ? h('div', { class: 'il-zh' }, zhLines[i] || '') : null
+    ));
+  }
+}
+
+let ilResizeTimer = null;
+window.addEventListener('resize', () => {
+  if (D.viewMode !== 'interlinear' || !curArticle) return;
+  const view = document.getElementById('view-article');
+  if (!view || !view.classList.contains('on')) return;
+  if (ilResizeTimer) clearTimeout(ilResizeTimer);
+  ilResizeTimer = setTimeout(() => {
+    const box = document.getElementById('art-interlinear-box');
+    if (box) layoutInterlinearLines(box, curArticle);
+  }, 110);
+});
+
 // ---------- Speaker color palette rotation ----------
 function speakerTone(name){
   let sum = 0;
@@ -2793,6 +2921,20 @@ function renderArticleView(){
     h('div', { class: 'art-toolbar' },
       h('button', { type: 'button', class: 'btn primary', id: 'art-read-all-btn', onclick: toggleReadAll },
         readingFullActive ? '■ 停止朗读' : '🔊 全文朗读'),
+      h('div', { class: 'art-mode-seg', role: 'group', 'aria-label': '排版模式' },
+        h('button', {
+          type: 'button',
+          class: 'art-mode-btn' + (D.viewMode === 'interlinear' ? ' on' : ''),
+          id: 'art-mode-interlinear',
+          onclick: () => { D.viewMode = 'interlinear'; saveState(); renderArticleView(); },
+        }, '行间对照'),
+        h('button', {
+          type: 'button',
+          class: 'art-mode-btn' + (D.viewMode === 'sentence' ? ' on' : ''),
+          id: 'art-mode-sentence',
+          onclick: () => { D.viewMode = 'sentence'; saveState(); renderArticleView(); },
+        }, '逐句对话')
+      ),
       h('button', {
         type: 'button',
         class: 'btn' + (D.highlight ? ' on' : ''),
@@ -2820,25 +2962,36 @@ function renderArticleView(){
     )
   );
 
-  // Story Sentences Card
-  const storyCard = h('div', { class: 'card art-story' + (D.highlight ? '' : ' art-plain') },
-    h('h3', null, '单元短文 · 点击高亮词查音标发音，点击左侧图标单句朗读'),
-    ...a.sentences.map((s, idx) =>
-      h('div', { class: 'art-sent' + (readingSentIdx === idx ? ' reading' : '') },
-        h('button', {
-          type: 'button',
-          class: 'art-spk-btn' + (readingSentIdx === idx ? ' playing' : ''),
-          title: '朗读这一句',
-          onclick: () => readSingleSentence(idx),
-        }, '▶'),
-        h('div', { class: 'art-sent-body' },
-          s.speaker ? h('span', { class: 'art-speaker ' + speakerTone(s.speaker) }, s.speaker) : null,
-          h('div', { class: 'art-en' }, buildHighlightedSentence(s.en, a.targets)),
-          D.showZh ? h('div', { class: 'art-zh' }, s.zh) : null
+  // Story Card: Interlinear merged EN/ZH OR Sentence-by-sentence
+  let storyCard;
+  if (D.viewMode === 'interlinear') {
+    const ilWrap = h('div', { class: 'art-interlinear', id: 'art-interlinear-box' });
+    storyCard = h('div', { class: 'card art-story' + (D.highlight ? '' : ' art-plain') },
+      h('h3', null, '单元短文（行间对照）· 点击高亮词查音标发音'),
+      ilWrap
+    );
+    // Defer line measurement until mounted in DOM so container width & font metrics are exact
+    requestAnimationFrame(() => layoutInterlinearLines(ilWrap, a));
+  } else {
+    storyCard = h('div', { class: 'card art-story' + (D.highlight ? '' : ' art-plain') },
+      h('h3', null, '单元短文（逐句对话）· 点击高亮词查音标发音，点击左侧图标单句朗读'),
+      ...a.sentences.map((s, idx) =>
+        h('div', { class: 'art-sent' + (readingSentIdx === idx ? ' reading' : '') },
+          h('button', {
+            type: 'button',
+            class: 'art-spk-btn' + (readingSentIdx === idx ? ' playing' : ''),
+            title: '朗读这一句',
+            onclick: () => readSingleSentence(idx),
+          }, '▶'),
+          h('div', { class: 'art-sent-body' },
+            s.speaker ? h('span', { class: 'art-speaker ' + speakerTone(s.speaker) }, s.speaker) : null,
+            h('div', { class: 'art-en' }, buildHighlightedSentence(s.en, a.targets)),
+            D.showZh ? h('div', { class: 'art-zh' }, s.zh) : null
+          )
         )
       )
-    )
-  );
+    );
+  }
 
   // Quiz Card
   const quizCard = (a.quiz && a.quiz.length) ? h('div', { class: 'card art-quiz-card' },
