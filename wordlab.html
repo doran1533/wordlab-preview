@@ -5558,6 +5558,12 @@ window.renderToYou = renderToYou;
    - Mode 2 (1,000+ users): Supabase Auth + Postgres RLS via official REST API
 */
 (function(){
+  if (!window.__WL_SUPABASE__) {
+    window.__WL_SUPABASE__ = {
+      url: 'https://iwmyyiujtejcoubfgpaj.supabase.co',
+      anonKey: 'sb_publishable_WGX3abkJqhs0UwuBOov-Lg_0r8jZhPA',
+    };
+  }
   const USER_KEYS = [
     'wl_stage_v1',
     'wl_srs_v1',
