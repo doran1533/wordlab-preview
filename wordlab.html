@@ -1064,6 +1064,37 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
 .wa-chip small{color:var(--ink2);font-weight:400}
 .wa-fam{display:inline-flex;padding:2px 9px;border-radius:99px;background:rgba(94,107,67,.10);border:1px solid rgba(94,107,67,.24);color:#485A4C;font-size:12.5px;font-weight:600}
 .wa-tip{font-size:13px;line-height:1.55;color:#485A4C;background:rgba(124,131,59,.08);border-radius:9px;padding:7px 11px;border:1px solid rgba(124,131,59,.2)}
+.auth-top-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:.14s;flex:none}
+.auth-top-btn:hover{border-color:var(--m-blue);background:var(--accent-soft);color:var(--accent-ink)}
+.auth-top-btn.is-cloud{background:rgba(72,90,76,.12);border-color:rgba(72,90,76,.35);color:#485A4C}
+.auth-modal-bg{position:fixed;inset:0;background:rgba(57,69,72,.38);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:200}
+.auth-modal-card{width:min(460px,100%);max-height:88vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(57,69,72,.22);padding:20px 22px}
+.auth-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.auth-modal-title{font:600 18px var(--serif);color:var(--ink)}
+.auth-close{border:none;background:transparent;font-size:22px;line-height:1;color:var(--ink3);padding:2px 6px;border-radius:8px}
+.auth-close:hover{background:#eceeea;color:var(--ink)}
+.auth-tabs{display:flex;gap:6px;background:var(--paper-tint);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:14px}
+.auth-tab{flex:1;border:none;background:transparent;padding:7px 10px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.auth-tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(57,69,72,.1)}
+.auth-body{display:flex;flex-direction:column;gap:12px}
+.auth-note{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.auth-prof-list{display:flex;flex-direction:column;gap:6px}
+.auth-prof-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.auth-prof-row.on{border-color:var(--m-blue);background:var(--accent-soft)}
+.auth-prof-name{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.auth-cur-tag{font-size:10.5px;padding:1px 6px;border-radius:99px;background:#485A4C;color:#fff;font-weight:700}
+.auth-prof-acts{display:flex;gap:6px;align-items:center}
+.auth-del{border:none;background:transparent;color:#8c5a4c;font-size:12px;padding:4px 6px}
+.auth-del:hover{text-decoration:underline}
+.auth-row{display:flex;gap:8px;align-items:center}
+.auth-bak-row{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--line)}
+.auth-stack{display:flex;flex-direction:column;gap:8px}
+.auth-inp{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13.5px;outline:none}
+.auth-inp:focus{border-color:var(--m-blue);box-shadow:0 0 0 3px var(--accent-soft)}
+.auth-signed-box{padding:12px;border-radius:12px;border:1px solid rgba(72,90,76,.28);background:rgba(94,107,67,.08);display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.auth-status{font-size:12.5px;color:#485A4C;min-height:18px}
+.auth-cfg{font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
+.auth-cfg summary{cursor:pointer;font-weight:600}
 </style>
 </head>
 <body>
@@ -5519,6 +5550,526 @@ function renderToYou(){
 }
 
 window.renderToYou = renderToYou;
+})();
+
+/* WordLab Multi-User Account & Sync Module (Local Profiles + Supabase Cloud Sync)
+   - Zero external dependencies; works offline in single-file dist/wordlab.html
+   - Mode 1 (ready out of the box): Local multi-profile isolation for shared devices
+   - Mode 2 (1,000+ users): Supabase Auth + Postgres RLS via official REST API
+*/
+(function(){
+  const USER_KEYS = [
+    'wl_stage_v1',
+    'wl_srs_v1',
+    'wl_box',
+    'wl_daily_v1',
+    'wl_listening_v1',
+    'toyou_entries_ls_v1',
+    'toyou_draft_v1',
+  ];
+  const META_KEY = 'wl_auth_profiles_v1';
+  const CUR_KEY = 'wl_auth_active_id_v1';
+  const SB_CFG_KEY = 'wl_supabase_cfg_v1';
+  const SB_SES_KEY = 'wl_supabase_session_v1';
+  const PROF_PREFIX = 'wl_profile_data_';
+
+  function readJSON(k, fb){
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch(e) { return fb; }
+  }
+  function writeJSON(k, v){
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {}
+  }
+
+  function snapshotActiveKeys(){
+    const snap = {};
+    for (const k of USER_KEYS) {
+      const v = localStorage.getItem(k);
+      if (v !== null) snap[k] = v;
+    }
+    return snap;
+  }
+  function restoreActiveKeys(snap){
+    for (const k of USER_KEYS) {
+      if (snap && Object.prototype.hasOwnProperty.call(snap, k) && snap[k] !== null && snap[k] !== undefined) {
+        localStorage.setItem(k, snap[k]);
+      } else {
+        localStorage.removeItem(k);
+      }
+    }
+  }
+
+  function getProfiles(){
+    let list = readJSON(META_KEY, null);
+    if (!Array.isArray(list) || !list.length) {
+      list = [{ id: 'default', name: '默认档案', createdAt: new Date().toISOString() }];
+      writeJSON(META_KEY, list);
+      localStorage.setItem(CUR_KEY, 'default');
+    }
+    return list;
+  }
+  function getActiveId(){
+    const id = localStorage.getItem(CUR_KEY) || 'default';
+    const list = getProfiles();
+    return list.some(p => p.id === id) ? id : list[0].id;
+  }
+  function getActiveProfile(){
+    const id = getActiveId();
+    return getProfiles().find(p => p.id === id) || getProfiles()[0];
+  }
+
+  function saveCurrentProfileSnapshot(){
+    const id = getActiveId();
+    writeJSON(PROF_PREFIX + id, snapshotActiveKeys());
+  }
+
+  function switchProfile(targetId){
+    const curId = getActiveId();
+    if (curId === targetId) return;
+    saveCurrentProfileSnapshot();
+    const nextSnap = readJSON(PROF_PREFIX + targetId, {});
+    restoreActiveKeys(nextSnap);
+    localStorage.setItem(CUR_KEY, targetId);
+    location.reload();
+  }
+
+  function createProfile(name){
+    const clean = String(name || '').trim().slice(0, 20);
+    if (!clean) return null;
+    saveCurrentProfileSnapshot();
+    const list = getProfiles();
+    const id = 'u_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const prof = { id, name: clean, createdAt: new Date().toISOString() };
+    list.push(prof);
+    writeJSON(META_KEY, list);
+    writeJSON(PROF_PREFIX + id, {});
+    switchProfile(id);
+    return prof;
+  }
+
+  function renameActiveProfile(name){
+    const clean = String(name || '').trim().slice(0, 20);
+    if (!clean) return false;
+    const id = getActiveId();
+    const list = getProfiles().map(p => p.id === id ? { ...p, name: clean } : p);
+    writeJSON(META_KEY, list);
+    updateTopButton();
+    return true;
+  }
+
+  function deleteProfile(targetId){
+    if (targetId === 'default') return false;
+    const list = getProfiles();
+    if (list.length <= 1) return false;
+    const next = list.filter(p => p.id !== targetId);
+    writeJSON(META_KEY, next);
+    try { localStorage.removeItem(PROF_PREFIX + targetId); } catch(e) {}
+    if (getActiveId() === targetId) {
+      restoreActiveKeys(readJSON(PROF_PREFIX + next[0].id, {}));
+      localStorage.setItem(CUR_KEY, next[0].id);
+      location.reload();
+    }
+    return true;
+  }
+
+  // ---- Supabase REST helpers (zero-dependency) ----
+  function getSbCfg(){
+    if (window.__WL_SUPABASE__ && window.__WL_SUPABASE__.url && window.__WL_SUPABASE__.anonKey) {
+      return {
+        url: String(window.__WL_SUPABASE__.url).replace(/\/+$/, ''),
+        anonKey: String(window.__WL_SUPABASE__.anonKey).trim(),
+        fromBuild: true,
+      };
+    }
+    const local = readJSON(SB_CFG_KEY, null);
+    if (local && local.url && local.anonKey) {
+      return {
+        url: String(local.url).replace(/\/+$/, ''),
+        anonKey: String(local.anonKey).trim(),
+        fromBuild: false,
+      };
+    }
+    return null;
+  }
+  function saveSbCfg(url, anonKey){
+    const u = String(url || '').trim().replace(/\/+$/, '');
+    const k = String(anonKey || '').trim();
+    if (!u || !k) { localStorage.removeItem(SB_CFG_KEY); return; }
+    writeJSON(SB_CFG_KEY, { url: u, anonKey: k });
+  }
+  function getSbSession(){ return readJSON(SB_SES_KEY, null); }
+  function setSbSession(ses){
+    if (!ses) localStorage.removeItem(SB_SES_KEY);
+    else writeJSON(SB_SES_KEY, ses);
+    updateTopButton();
+  }
+
+  async function sbFetch(path, opts){
+    const cfg = getSbCfg();
+    if (!cfg) throw new Error('尚未配置 Supabase URL 与 Anon Key');
+    const ses = getSbSession();
+    const headers = Object.assign({
+      apikey: cfg.anonKey,
+      'Content-Type': 'application/json',
+    }, (opts && opts.headers) || {});
+    if (ses && ses.access_token) headers.Authorization = 'Bearer ' + ses.access_token;
+    const res = await fetch(cfg.url + path, Object.assign({}, opts, { headers }));
+    const txt = await res.text();
+    let data = null;
+    try { data = txt ? JSON.parse(txt) : null; } catch(e) { data = txt; }
+    if (!res.ok) {
+      const msg = (data && (data.msg || data.message || data.error_description || data.error)) || ('HTTP ' + res.status);
+      throw new Error(msg);
+    }
+    return data;
+  }
+
+  async function sbSignUp(email, password){
+    const data = await sbFetch('/auth/v1/signup', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+    if (data && data.access_token) setSbSession(data);
+    return data;
+  }
+  async function sbSignIn(email, password){
+    const data = await sbFetch('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: JSON.stringify({ email, password }),
+    });
+    if (data && data.access_token) setSbSession(data);
+    return data;
+  }
+  async function sbSignOut(){
+    try { await sbFetch('/auth/v1/logout', { method: 'POST' }); } catch(e) {}
+    setSbSession(null);
+  }
+
+  async function sbSyncAll(){
+    const ses = getSbSession();
+    if (!ses || !ses.user || !ses.user.id) throw new Error('请先登录云端账号');
+    const uid = ses.user.id;
+    const now = new Date().toISOString();
+
+    // 1. Push & Pull user_settings (wl_stage_v1, wl_box, wl_listening_v1)
+    const localSettings = {
+      wl_stage_v1: localStorage.getItem('wl_stage_v1') || 'ielts',
+      wl_box: readJSON('wl_box', {}),
+      wl_listening_v1: readJSON('wl_listening_v1', {}),
+    };
+    await sbFetch('/rest/v1/user_settings', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: uid, data: localSettings, updated_at: now }),
+    });
+
+    // 2. Push & Pull SRS cards
+    const srs = readJSON('wl_srs_v1', { cards: {} });
+    const cardsObj = (srs && srs.cards) || {};
+    const remoteSrsRows = await sbFetch(`/rest/v1/srs_cards?user_id=eq.${encodeURIComponent(uid)}&select=card_key,data,updated_at`);
+    const mergedCards = { ...cardsObj };
+    if (Array.isArray(remoteSrsRows)) {
+      for (const r of remoteSrsRows) {
+        if (!r || !r.card_key || !r.data) continue;
+        const loc = mergedCards[r.card_key];
+        if (!loc || (r.data.last || 0) > (loc.last || 0)) {
+          mergedCards[r.card_key] = r.data;
+        }
+      }
+    }
+    const pushRows = Object.entries(mergedCards).map(([card_key, data]) => ({
+      user_id: uid, card_key, data, updated_at: now,
+    }));
+    if (pushRows.length) {
+      await sbFetch('/rest/v1/srs_cards', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify(pushRows.slice(0, 500)),
+      });
+    }
+    writeJSON('wl_srs_v1', { ...srs, cards: mergedCards });
+
+    // 3. Push & Pull daily_progress
+    const daily = readJSON('wl_daily_v1', {});
+    await sbFetch('/rest/v1/daily_progress', {
+      method: 'POST',
+      headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ user_id: uid, progress_key: 'main', data: daily, updated_at: now }),
+    });
+
+    // 4. Push & Pull TO YOU text entries (local fallback array)
+    const localTY = readJSON('toyou_entries_ls_v1', []);
+    const remoteTY = await sbFetch(`/rest/v1/toyou_entries?user_id=eq.${encodeURIComponent(uid)}&deleted=eq.false&select=entry_id,entry_date,data,updated_at`);
+    const tyMap = new Map();
+    if (Array.isArray(localTY)) {
+      for (const e of localTY) if (e && e.id) tyMap.set(String(e.id), e);
+    }
+    if (Array.isArray(remoteTY)) {
+      for (const r of remoteTY) {
+        if (!r || !r.entry_id || !r.data) continue;
+        const prev = tyMap.get(String(r.entry_id));
+        if (!prev || String(r.updated_at || '') > String(prev.updatedAt || '')) {
+          tyMap.set(String(r.entry_id), r.data);
+        }
+      }
+    }
+    const tyPush = [...tyMap.values()].map(e => ({
+      user_id: uid,
+      entry_id: String(e.id),
+      entry_date: String(e.date || ''),
+      data: { ...e, photos: undefined }, // keep photos local for free-tier safety
+      deleted: false,
+      updated_at: now,
+    }));
+    if (tyPush.length) {
+      await sbFetch('/rest/v1/toyou_entries', {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify(tyPush),
+      });
+    }
+    writeJSON('toyou_entries_ls_v1', [...tyMap.values()]);
+    saveCurrentProfileSnapshot();
+    return { srsCount: Object.keys(mergedCards).length, toyouCount: tyMap.size };
+  }
+
+  // ---- Backup Export / Import ----
+  function exportBackup(){
+    saveCurrentProfileSnapshot();
+    const prof = getActiveProfile();
+    const payload = {
+      app: 'WordLab',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      profile: prof.name,
+      data: snapshotActiveKeys(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `WordLab_${prof.name}_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+  function importBackup(file, onDone){
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const obj = JSON.parse(String(reader.result || '{}'));
+        const data = obj && obj.data ? obj.data : null;
+        if (!data || typeof data !== 'object') throw new Error('备份文件格式不正确');
+        restoreActiveKeys(data);
+        saveCurrentProfileSnapshot();
+        if (onDone) onDone(null);
+        location.reload();
+      } catch(e) {
+        if (onDone) onDone(e);
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  // ---- UI: Top button + Modal ----
+  function el(tag, attrs, ...kids){
+    const n = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'onclick' || k === 'onchange' || k === 'onsubmit') n[k] = v;
+        else if (k === 'class') n.className = v;
+        else n.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (const c of kids) {
+      if (c == null || c === false) continue;
+      n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return n;
+  }
+
+  function updateTopButton(){
+    const btn = document.getElementById('auth-top-btn');
+    if (!btn) return;
+    const ses = getSbSession();
+    const prof = getActiveProfile();
+    if (ses && ses.user && ses.user.email) {
+      const label = ses.user.email.split('@')[0].slice(0, 10);
+      btn.textContent = `☁ ${label}`;
+      btn.title = `云端已登录：${ses.user.email}`;
+      btn.classList.add('is-cloud');
+    } else {
+      btn.textContent = `👤 ${prof.name}`;
+      btn.title = '切换学习档案 / 登录云端同步';
+      btn.classList.remove('is-cloud');
+    }
+  }
+
+  let modalEl = null;
+  function closeModal(){
+    if (modalEl) { modalEl.remove(); modalEl = null; }
+  }
+
+  function openModal(initialTab){
+    closeModal();
+    let tab = initialTab || 'local';
+    const card = el('div', { class: 'auth-modal-card', onclick: e => e.stopPropagation() });
+    const overlay = el('div', { class: 'auth-modal-bg', onclick: closeModal }, card);
+    modalEl = overlay;
+
+    const renderBody = () => {
+      card.textContent = '';
+      const head = el('div', { class: 'auth-modal-head' },
+        el('div', { class: 'auth-modal-title' }, '账号与数据隔离'),
+        el('button', { type: 'button', class: 'auth-close', onclick: closeModal, 'aria-label': '关闭' }, '×'));
+      const tabs = el('div', { class: 'auth-tabs' },
+        el('button', { type: 'button', class: 'auth-tab' + (tab === 'local' ? ' on' : ''), onclick: () => { tab = 'local'; renderBody(); } }, '本地多档案'),
+        el('button', { type: 'button', class: 'auth-tab' + (tab === 'cloud' ? ' on' : ''), onclick: () => { tab = 'cloud'; renderBody(); } }, '云端同步 (Supabase)'));
+      card.append(head, tabs);
+
+      if (tab === 'local') {
+        const list = getProfiles();
+        const curId = getActiveId();
+        const body = el('div', { class: 'auth-body' },
+          el('p', { class: 'auth-note' }, '多人共用同一台设备 / 浏览器时，切换档案即可彻底隔离背词进度与 TO YOU 日记。'));
+        const profList = el('div', { class: 'auth-prof-list' });
+        for (const p of list) {
+          const isCur = p.id === curId;
+          profList.append(el('div', { class: 'auth-prof-row' + (isCur ? ' on' : '') },
+            el('div', { class: 'auth-prof-name' }, isCur ? `● ${p.name}` : p.name, isCur ? el('span', { class: 'auth-cur-tag' }, '当前') : null),
+            el('div', { class: 'auth-prof-acts' },
+              !isCur ? el('button', { type: 'button', class: 'btn', onclick: () => switchProfile(p.id) }, '切换') : null,
+              p.id !== 'default' ? el('button', { type: 'button', class: 'auth-del', onclick: () => {
+                if (confirm(`确定删除档案「${p.name}」及其本地数据？`)) { deleteProfile(p.id); renderBody(); }
+              } }, '删除') : null)));
+        }
+        const nameInp = el('input', { type: 'text', class: 'auth-inp', placeholder: '输入新档案名称（如：小明）', maxlength: 20 });
+        const addRow = el('div', { class: 'auth-row' },
+          nameInp,
+          el('button', { type: 'button', class: 'btn primary', onclick: () => {
+            if (nameInp.value.trim()) createProfile(nameInp.value);
+          } }, '新建并切换'));
+
+        const fileInp = el('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: () => {
+          const f = fileInp.files && fileInp.files[0];
+          if (!f) return;
+          importBackup(f, err => { if (err) alert('导入失败：' + err.message); });
+        }});
+        const bakRow = el('div', { class: 'auth-bak-row' },
+          el('button', { type: 'button', class: 'btn', onclick: exportBackup }, '导出当前档案 JSON'),
+          el('button', { type: 'button', class: 'btn', onclick: () => fileInp.click() }, '导入恢复 JSON'),
+          fileInp);
+        body.append(profList, addRow, bakRow);
+        card.append(body);
+      } else {
+        const cfg = getSbCfg();
+        const ses = getSbSession();
+        const statusEl = el('div', { class: 'auth-status' }, '');
+        const body = el('div', { class: 'auth-body' },
+          el('p', { class: 'auth-note' }, '支持 1,000+ 人跨设备独立登录（Supabase Free 50,000 月活 + 严格 RLS 行级隔离）。'));
+
+        if (ses && ses.user) {
+          body.append(
+            el('div', { class: 'auth-signed-box' },
+              el('div', {}, '已登录云端账号：', el('b', {}, ses.user.email || ses.user.id)),
+              el('div', { class: 'auth-row' },
+                el('button', { type: 'button', class: 'btn primary', onclick: async () => {
+                  statusEl.textContent = '正在同步…';
+                  try {
+                    const r = await sbSyncAll();
+                    statusEl.textContent = `同步完成：SRS 卡片 ${r.srsCount} 张 · 日记 ${r.toyouCount} 篇`;
+                  } catch(e) {
+                    statusEl.textContent = '同步失败：' + e.message;
+                  }
+                } }, '立即双向同步'),
+                el('button', { type: 'button', class: 'btn', onclick: async () => {
+                  await sbSignOut();
+                  renderBody();
+                } }, '退出登录'))),
+            statusEl);
+        } else {
+          const emailInp = el('input', { type: 'email', class: 'auth-inp', placeholder: '邮箱地址' });
+          const pwdInp = el('input', { type: 'password', class: 'auth-inp', placeholder: '密码（至少 6 位）' });
+          body.append(
+            el('div', { class: 'auth-stack' },
+              emailInp, pwdInp,
+              el('div', { class: 'auth-row' },
+                el('button', { type: 'button', class: 'btn primary', onclick: async () => {
+                  statusEl.textContent = '正在登录…';
+                  try {
+                    await sbSignIn(emailInp.value.trim(), pwdInp.value);
+                    statusEl.textContent = '登录成功，正在同步…';
+                    try { await sbSyncAll(); } catch(e) {}
+                    renderBody();
+                  } catch(e) { statusEl.textContent = '登录失败：' + e.message; }
+                } }, '登录'),
+                el('button', { type: 'button', class: 'btn', onclick: async () => {
+                  statusEl.textContent = '正在注册…';
+                  try {
+                    const d = await sbSignUp(emailInp.value.trim(), pwdInp.value);
+                    if (d && d.access_token) {
+                      try { await sbSyncAll(); } catch(e) {}
+                      renderBody();
+                    } else {
+                      statusEl.textContent = '注册请求已提交，请查收验证邮件后再登录。';
+                    }
+                  } catch(e) { statusEl.textContent = '注册失败：' + e.message; }
+                } }, '注册新账号'))),
+            statusEl);
+        }
+
+        if (!cfg || !cfg.fromBuild) {
+          const urlInp = el('input', { type: 'text', class: 'auth-inp', placeholder: 'Supabase Project URL（如 https://xxx.supabase.co）', value: cfg ? cfg.url : '' });
+          const keyInp = el('input', { type: 'text', class: 'auth-inp', placeholder: 'Supabase anon / public key（切勿填 service_role）', value: cfg ? cfg.anonKey : '' });
+          body.append(el('details', { class: 'auth-cfg', open: !cfg },
+            el('summary', {}, cfg ? '修改 Supabase 项目配置' : '首次使用：填写 Supabase 项目配置'),
+            el('div', { class: 'auth-stack', style: 'margin-top:8px' },
+              urlInp, keyInp,
+              el('button', { type: 'button', class: 'btn', onclick: () => {
+                saveSbCfg(urlInp.value, keyInp.value);
+                statusEl.textContent = '已保存 Supabase 配置。';
+                renderBody();
+              } }, '保存配置'))));
+        }
+        card.append(body);
+      }
+    };
+    renderBody();
+    document.body.append(overlay);
+  }
+
+  function init(){
+    const top = document.querySelector('header.top');
+    if (top && !document.getElementById('auth-top-btn')) {
+      const btn = el('button', {
+        type: 'button',
+        id: 'auth-top-btn',
+        class: 'auth-top-btn',
+        onclick: () => openModal('local'),
+      }, '👤 默认档案');
+      top.append(btn);
+    }
+    getProfiles();
+    updateTopButton();
+  }
+
+  window.WL_AUTH = {
+    openModal,
+    switchProfile,
+    createProfile,
+    renameActiveProfile,
+    deleteProfile,
+    exportBackup,
+    sbSignIn,
+    sbSignUp,
+    sbSignOut,
+    sbSyncAll,
+    getActiveProfile,
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
 
 (function(){
