@@ -1148,6 +1148,53 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
 .wb-link-chip:hover{background:#485A4C;color:#fff;border-color:#485A4C}
 .wb-link-chip:hover small{color:rgba(255,255,255,.88)}
 .wb-link-chip small{font-weight:400;color:var(--ink2)}
+.garden-top-btn{border:1px solid rgba(94,107,67,.3);background:rgba(124,131,59,.10);color:#485A4C;border-radius:99px;padding:5px 12px;font-size:12.5px;font-weight:600;white-space:nowrap;transition:.16s;flex:none;display:inline-flex;align-items:center;gap:5px}
+.garden-top-btn:hover{background:rgba(124,131,59,.18);border-color:#5E6B43}
+.garden-top-btn.can-claim{background:linear-gradient(135deg,#f3e3e6,#e9efe0);border-color:#c98a82;color:#394548;animation:gd-pulse 2s ease-in-out infinite}
+.g-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:#485A4C;color:#fff;font-size:10.5px;font-weight:700}
+@keyframes gd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,106,88,.25)}50%{box-shadow:0 0 0 5px rgba(201,106,88,0)}}
+@keyframes gd-sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+@keyframes gd-pop{0%{transform:scale(.4) rotate(-8deg);opacity:.3}65%{transform:scale(1.12) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.gd-modal-bg{position:fixed;inset:0;background:rgba(57,69,72,.38);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:210}
+.gd-modal-card{width:min(640px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px rgba(57,69,72,.26);padding:22px 24px}
+.gd-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.gd-title{font:600 21px/1.2 var(--serif);color:var(--ink)}
+.gd-sub{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.gd-today{display:flex;gap:16px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(155deg,rgba(127,158,190,.18),rgba(250,251,249,.95) 55%,rgba(124,131,59,.14));border:1px solid #cdd6d0}
+.gd-hero-flower{width:92px;height:112px;flex:none;display:flex;align-items:center;justify-content:center;transform-origin:50% 95%}
+.gd-hero-flower svg{width:88px;height:106px;filter:drop-shadow(0 6px 12px rgba(72,90,76,.18))}
+.gd-hero-flower.bloomed{animation:gd-sway 4.2s ease-in-out infinite}
+.gd-hero-flower.pop{animation:gd-pop .65s cubic-bezier(.22,1.25,.36,1) 1}
+.gd-today-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.gd-today-title{font-weight:700;font-size:15.5px;color:var(--ink)}
+.gd-quote{font-size:12.5px;color:var(--ink2);font-style:italic;line-height:1.45}
+.gd-tasks{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.gd-task{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.72)}
+.gd-task.done{color:#485A4C;background:rgba(94,107,67,.12);font-weight:600}
+.gd-chk{font-weight:700;width:16px;text-align:center}
+.gd-tval{margin-left:auto;font-variant-numeric:tabular-nums;font-size:12px}
+.gd-actions{margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gd-claim-btn{background:linear-gradient(135deg,#c96a58,#dfa83d);border:none;color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(201,106,88,.28)}
+.gd-claim-btn:hover{filter:brightness(1.05);color:#fff}
+.gd-wait-pill{font-size:12.5px;color:#485A4C;background:rgba(94,107,67,.10);border:1px solid rgba(94,107,67,.22);padding:5px 11px;border-radius:99px;font-weight:600}
+.gd-sec-lbl{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ink3);margin:16px 0 8px}
+.gd-meadow{min-height:108px;border-radius:16px;padding:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:linear-gradient(180deg,rgba(127,158,190,.28) 0%,rgba(238,243,238,.9) 55%,rgba(124,131,59,.26) 100%);border:1px solid #c9d3cc}
+.gd-empty{width:100%;text-align:center;color:var(--ink2);font-size:13px;padding:24px 8px}
+.gd-slot{border:none;background:transparent;padding:2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px;transition:.15s;transform-origin:50% 90%}
+.gd-slot svg{width:50px;height:62px;animation:gd-sway 4.8s ease-in-out infinite;transform-origin:50% 92%}
+.gd-slot:nth-child(2n) svg{animation-delay:-1.3s}
+.gd-slot:nth-child(3n) svg{animation-delay:-2.5s}
+.gd-slot:hover,.gd-slot.on{background:rgba(255,255,255,.7);transform:translateY(-3px)}
+.gd-slot-dt{font-size:10px;color:#394548;font-weight:600;background:rgba(255,255,255,.75);padding:0 5px;border-radius:99px}
+.gd-sel-note{margin-top:8px;font-size:12.5px;color:#485A4C;background:rgba(94,107,67,.09);padding:8px 12px;border-radius:10px;line-height:1.5}
+.gd-atlas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.gd-atlas-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;opacity:.62;filter:grayscale(.35);transition:.15s}
+.gd-atlas-item.owned{opacity:1;filter:none;border-color:#c6d2c8;background:linear-gradient(180deg,#fff,rgba(124,131,59,.07))}
+.gd-atlas-item:hover{opacity:1;filter:none}
+.gd-atlas-item svg{width:46px;height:56px}
+.gd-atlas-item span{font-size:12px;font-weight:600;color:var(--ink)}
+.gd-atlas-item small{font-size:10px;color:var(--ink3)}
+@media (max-width:640px){.gd-today{flex-direction:column;text-align:center}.gd-task{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -5628,6 +5675,7 @@ window.renderToYou = renderToYou;
     'wl_box',
     'wl_daily_v1',
     'wl_listening_v1',
+    'wl_garden_v1',
     'toyou_entries_ls_v1',
     'toyou_draft_v1',
   ];
@@ -6609,6 +6657,478 @@ window.renderToYou = renderToYou;
   window.WL_BUILD = { render, detectAffixes, openAffix };
 })();
 
+/* WordLab Monet Garden (今日花圃)
+   Task-driven daily blooming — NO timer pressure!
+   Complete >= 2 of 3 daily micro-tasks to claim today's Monet-style SVG flower.
+   Stored in localStorage key 'wl_garden_v1' (isolated per profile via web/auth.js).
+*/
+(function(){
+  const STORE_KEY = 'wl_garden_v1';
+
+  const FLOWERS = {
+    daisy: {
+      id: 'daisy', name: '白雏菊', tier: '日常', reqStreak: 1,
+      quote: '微小的坚持，会在某一天安静地开成一片海。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q38 72 40 48" stroke="#5E6B43" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M39 74 Q26 68 22 58 Q33 60 39 70" fill="#7C833B" opacity=".9"/>
+        <path d="M41 80 Q54 74 58 64 Q47 67 41 76" fill="#5E6B43" opacity=".88"/>
+        <g transform="translate(40,38)">
+          <ellipse rx="7" ry="18" transform="rotate(0)" fill="#fafbf9" stroke="#d9ddd8" stroke-width=".8"/>
+          <ellipse rx="7" ry="18" transform="rotate(45)" fill="#f3f6f4" stroke="#d9ddd8" stroke-width=".8"/>
+          <ellipse rx="7" ry="18" transform="rotate(90)" fill="#fafbf9" stroke="#d9ddd8" stroke-width=".8"/>
+          <ellipse rx="7" ry="18" transform="rotate(135)" fill="#f3f6f4" stroke="#d9ddd8" stroke-width=".8"/>
+          <ellipse rx="7" ry="18" transform="rotate(22.5)" fill="#fff" stroke="#dfe2dd" stroke-width=".6" opacity=".95"/>
+          <ellipse rx="7" ry="18" transform="rotate(67.5)" fill="#f5f7f5" stroke="#dfe2dd" stroke-width=".6" opacity=".95"/>
+          <ellipse rx="7" ry="18" transform="rotate(112.5)" fill="#fff" stroke="#dfe2dd" stroke-width=".6" opacity=".95"/>
+          <ellipse rx="7" ry="18" transform="rotate(157.5)" fill="#f5f7f5" stroke="#dfe2dd" stroke-width=".6" opacity=".95"/>
+          <circle r="9.5" fill="#d9a84c"/>
+          <circle r="6" fill="#e5bf6b" opacity=".85"/>
+        </g>
+      </svg>`,
+    },
+    cornflower: {
+      id: 'cornflower', name: '矢车菊', tier: '日常', reqStreak: 1,
+      quote: '像莫奈画布里的晴空，清爽而坚定地记住每一个词。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q42 72 40 48" stroke="#485A4C" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M40 76 Q28 66 20 62 Q30 62 40 72" fill="#5E6B43" opacity=".9"/>
+        <path d="M40 68 Q52 60 60 56 Q50 58 40 65" fill="#7C833B" opacity=".85"/>
+        <g transform="translate(40,38)">
+          <circle r="19" fill="#7F9EBE" opacity=".35"/>
+          <path d="M0-22 L5-9 L18-14 L9-3 L22 4 L8 6 L14 19 L2 10 L-4 22 L-6 8 L-19 14 L-10 2 L-22-4 L-9-7 L-14-19 L-2-10 Z" fill="#5E7DA0"/>
+          <path d="M0-16 L4-6 L14-10 L6-2 L16 3 L6 4 L10 14 L2 7 L-3 16 L-4 6 L-14 10 L-7 2 L-16-3 L-6-5 L-10-14 L-2-7 Z" fill="#7F9EBE"/>
+          <circle r="5.5" fill="#394548"/>
+          <circle r="2.2" fill="#d8e3ed" opacity=".85"/>
+        </g>
+      </svg>`,
+    },
+    poppy: {
+      id: 'poppy', name: '虞美人', tier: '日常', reqStreak: 1,
+      quote: '风吹过田野时，轻轻打开一页新的记忆。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q36 74 40 50" stroke="#485A4C" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+        <path d="M38 78 Q24 72 18 64 Q30 66 38 74" fill="#5E6B43"/>
+        <g transform="translate(40,38)">
+          <ellipse cx="-10" cy="2" rx="14" ry="12" fill="#c96a58" opacity=".92"/>
+          <ellipse cx="10" cy="2" rx="14" ry="12" fill="#d47864" opacity=".92"/>
+          <ellipse cx="0" cy="-9" rx="13" ry="12" fill="#de8671" opacity=".95"/>
+          <ellipse cx="0" cy="10" rx="13" ry="10" fill="#be5e4d" opacity=".9"/>
+          <circle r="6" fill="#394548"/>
+          <circle r="2.8" fill="#5E6B43"/>
+        </g>
+      </svg>`,
+    },
+    lavender: {
+      id: 'lavender', name: '薰衣草', tier: '日常', reqStreak: 1,
+      quote: '慢一点也没有关系，安静的重复最容易长久。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q40 68 40 24" stroke="#5E6B43" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M32 94 Q28 70 23 36" stroke="#7C833B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M48 94 Q52 72 56 38" stroke="#5E6B43" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g fill="#8c83b0">
+          <ellipse cx="40" cy="22" rx="4.5" ry="6"/><ellipse cx="35" cy="30" rx="4.5" ry="5.5"/><ellipse cx="45" cy="30" rx="4.5" ry="5.5"/>
+          <ellipse cx="35" cy="39" rx="5" ry="5.5"/><ellipse cx="45" cy="39" rx="5" ry="5.5"/>
+          <ellipse cx="36" cy="48" rx="4.5" ry="5"/><ellipse cx="44" cy="48" rx="4.5" ry="5"/>
+          <ellipse cx="22" cy="36" rx="4" ry="5" fill="#9c93bd"/><ellipse cx="25" cy="44" rx="4" ry="5" fill="#8178a3"/>
+          <ellipse cx="56" cy="38" rx="4" ry="5" fill="#9c93bd"/><ellipse cx="54" cy="46" rx="4" ry="5" fill="#8178a3"/>
+        </g>
+        <circle cx="40" cy="18" r="3" fill="#b4acd1"/>
+      </svg>`,
+    },
+    lily: {
+      id: 'lily', name: '白铃兰', tier: '日常', reqStreak: 1,
+      quote: '干净、温柔，像清晨第一次听清那个长单词。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 95 Q20 62 34 26 Q42 18 54 26" stroke="#5E6B43" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        <path d="M32 94 Q50 78 58 46 Q46 66 32 82" fill="#7C833B" opacity=".88"/>
+        <path d="M30 94 Q16 74 18 42 Q26 64 30 82" fill="#485A4C" opacity=".82"/>
+        <g fill="#fafbf9" stroke="#cfd5cf" stroke-width=".9">
+          <path d="M40 24 Q33 28 33 36 Q40 40 47 36 Q47 28 40 24 Z"/>
+          <path d="M51 30 Q45 34 45 41 Q51 45 57 41 Q57 34 51 30 Z"/>
+          <path d="M30 34 Q24 38 24 45 Q30 49 36 45 Q36 38 30 34 Z"/>
+          <path d="M37 46 Q31 50 31 57 Q37 61 43 57 Q43 50 37 46 Z"/>
+        </g>
+      </svg>`,
+    },
+    sunflower: {
+      id: 'sunflower', name: '向日葵', tier: '连签 3 天', reqStreak: 3,
+      quote: '连续三天向阳生长——你正在建立属于自己的节奏。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q41 72 40 50" stroke="#485A4C" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+        <path d="M39 76 Q24 68 18 58 Q32 62 39 70" fill="#5E6B43"/>
+        <path d="M41 70 Q56 64 62 54 Q48 58 41 66" fill="#7C833B"/>
+        <g transform="translate(40,36)">
+          <ellipse rx="5.5" ry="20" transform="rotate(0)" fill="#dfa83d"/>
+          <ellipse rx="5.5" ry="20" transform="rotate(30)" fill="#e8ba55"/>
+          <ellipse rx="5.5" ry="20" transform="rotate(60)" fill="#dfa83d"/>
+          <ellipse rx="5.5" ry="20" transform="rotate(90)" fill="#e8ba55"/>
+          <ellipse rx="5.5" ry="20" transform="rotate(120)" fill="#dfa83d"/>
+          <ellipse rx="5.5" ry="20" transform="rotate(150)" fill="#e8ba55"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(15)" fill="#d49932" opacity=".9"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(45)" fill="#f0c869" opacity=".9"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(75)" fill="#d49932" opacity=".9"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(105)" fill="#f0c869" opacity=".9"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(135)" fill="#d49932" opacity=".9"/>
+          <ellipse rx="5.2" ry="19" transform="rotate(165)" fill="#f0c869" opacity=".9"/>
+          <circle r="10.5" fill="#5a4332"/>
+          <circle r="7.5" fill="#755841" opacity=".8"/>
+        </g>
+      </svg>`,
+    },
+    iris: {
+      id: 'iris', name: '紫鸢尾', tier: '连签 7 天', reqStreak: 7,
+      quote: '七日不辍。莫奈画了无数次鸢尾，只为留住此刻的光。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M40 96 Q39 74 40 48" stroke="#485A4C" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M38 94 Q28 70 22 46 Q32 66 38 86" fill="#5E6B43"/>
+        <path d="M42 94 Q52 70 58 46 Q48 66 42 86" fill="#7C833B"/>
+        <g transform="translate(40,36)">
+          <path d="M0-22 Q-12-10 -6 2 Q0-2 6 2 Q12-10 0-22 Z" fill="#6f6fa8"/>
+          <path d="M-2 2 Q-22-4 -20 12 Q-10 18 -1 8 Z" fill="#585a94"/>
+          <path d="M2 2 Q22-4 20 12 Q10 18 1 8 Z" fill="#585a94"/>
+          <path d="M0 0 Q-9 12 0 22 Q9 12 0 0 Z" fill="#7f80ba"/>
+          <ellipse cx="0" cy="7" rx="3" ry="5" fill="#e5bf6b"/>
+        </g>
+      </svg>`,
+    },
+    lotus: {
+      id: 'lotus', name: '莫奈睡莲', tier: '连签 14 天', reqStreak: 14,
+      quote: '十四天，你的坚持已经静静倒映在水面上。',
+      svg: `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="74" rx="28" ry="11" fill="#5E6B43" opacity=".88"/>
+        <path d="M40 74 L58 68 L66 74 Z" fill="#7F9EBE" opacity=".55"/>
+        <ellipse cx="40" cy="74" rx="28" ry="11" fill="none" stroke="#7C833B" stroke-width="1.2" opacity=".6"/>
+        <g transform="translate(40,56)">
+          <ellipse cx="-14" cy="6" rx="14" ry="7" transform="rotate(-12)" fill="#e8bec4"/>
+          <ellipse cx="14" cy="6" rx="14" ry="7" transform="rotate(12)" fill="#e8bec4"/>
+          <ellipse cx="-8" cy="1" rx="11" ry="8" transform="rotate(-24)" fill="#f2d3d7"/>
+          <ellipse cx="8" cy="1" rx="11" ry="8" transform="rotate(24)" fill="#f2d3d7"/>
+          <path d="M0-18 Q-8-4 -6 10 Q0 14 6 10 Q8-4 0-18 Z" fill="#faf0f2"/>
+          <circle cx="0" cy="6" r="5" fill="#e8c36c"/>
+        </g>
+      </svg>`,
+    },
+  };
+
+  const DAILY_POOL = ['daisy', 'cornflower', 'poppy', 'lavender', 'lily'];
+
+  function todayStr(){
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+  function yesterdayStr(){
+    const d = new Date(Date.now() - 86400000);
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+
+  function loadState(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+      return {
+        blooms: Array.isArray(raw.blooms) ? raw.blooms : [],
+        daily: (raw.daily && typeof raw.daily === 'object') ? raw.daily : {},
+      };
+    } catch(e) {
+      return { blooms: [], daily: {} };
+    }
+  }
+  function saveState(st){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch(e) {}
+    updateTopBadge();
+  }
+
+  function ensureToday(st){
+    const td = todayStr();
+    if (!st.daily[td]) {
+      st.daily[td] = { words: [], review: 0, explore: 0 };
+    }
+    return st.daily[td];
+  }
+
+  function calcStreak(blooms){
+    const set = new Set((blooms || []).map(b => b.date));
+    let cur = todayStr();
+    if (!set.has(cur)) cur = yesterdayStr();
+    let streak = 0;
+    while (set.has(cur)) {
+      streak++;
+      const dt = new Date(cur + 'T00:00:00');
+      dt.setDate(dt.getDate() - 1);
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      cur = `${dt.getFullYear()}-${m}-${d}`;
+    }
+    return streak;
+  }
+
+  function pickFlowerForToday(st){
+    const nextStreak = calcStreak(st.blooms) + 1;
+    if (nextStreak >= 14 && nextStreak % 14 === 0) return FLOWERS.lotus;
+    if (nextStreak >= 7 && nextStreak % 7 === 0) return FLOWERS.iris;
+    if (nextStreak >= 3 && nextStreak % 3 === 0) return FLOWERS.sunflower;
+    const td = todayStr();
+    let hash = 0;
+    for (let i = 0; i < td.length; i++) hash = (hash * 31 + td.charCodeAt(i)) >>> 0;
+    return FLOWERS[DAILY_POOL[hash % DAILY_POOL.length]];
+  }
+
+  // ---- Public tracking hooks ----
+  function recordWord(wordId){
+    const st = loadState();
+    const td = ensureToday(st);
+    const key = String(wordId);
+    if (!td.words.includes(key)) {
+      td.words.push(key);
+      saveState(st);
+    }
+  }
+  function recordReview(){
+    const st = loadState();
+    const td = ensureToday(st);
+    td.review = (td.review || 0) + 1;
+    saveState(st);
+  }
+  function recordExplore(){
+    const st = loadState();
+    const td = ensureToday(st);
+    td.explore = (td.explore || 0) + 1;
+    saveState(st);
+  }
+
+  function getTodayProgress(st){
+    const td = ensureToday(st);
+    const wCount = (td.words || []).length;
+    const rCount = td.review || 0;
+    const eCount = td.explore || 0;
+    const tasks = [
+      { id: 'words', label: '浏览学习单词', cur: Math.min(wCount, 5), goal: 5, done: wCount >= 5 },
+      { id: 'review', label: '复习或拼写练习', cur: Math.min(rCount, 1), goal: 1, done: rCount >= 1 },
+      { id: 'explore', label: '阅读 / 听力 / 构建', cur: Math.min(eCount, 1), goal: 1, done: eCount >= 1 },
+    ];
+    const doneCount = tasks.filter(t => t.done).length;
+    const claimed = st.blooms.find(b => b.date === todayStr()) || null;
+    return { tasks, doneCount, canClaim: !claimed && doneCount >= 2, claimed, wCount, rCount, eCount };
+  }
+
+  function claimToday(){
+    const st = loadState();
+    const prog = getTodayProgress(st);
+    if (prog.claimed || !prog.canClaim) return null;
+    const flower = pickFlowerForToday(st);
+    const summary = `学 ${prog.wCount} 词` + (prog.rCount ? ` · 练习 ${prog.rCount} 次` : '') + (prog.eCount ? ` · 拓展 ${prog.eCount} 次` : '');
+    const bloom = {
+      date: todayStr(),
+      flowerId: flower.id,
+      summary,
+      perfect: prog.doneCount === 3,
+      ts: Date.now(),
+    };
+    st.blooms.push(bloom);
+    saveState(st);
+    return bloom;
+  }
+
+  function updateTopBadge(){
+    const btn = document.getElementById('garden-top-btn');
+    if (!btn) return;
+    const st = loadState();
+    const prog = getTodayProgress(st);
+    const n = st.blooms.length;
+    btn.classList.toggle('can-claim', prog.canClaim);
+    btn.innerHTML = prog.canClaim
+      ? `🌸 可领花`
+      : `🌷 花圃${n ? ` <span class="g-cnt">${n}</span>` : ''}`;
+  }
+
+  // ---- Modal UI ----
+  let modalEl = null;
+  let justBloomedId = null;
+
+  function closeModal(){
+    if (modalEl) { modalEl.remove(); modalEl = null; }
+  }
+
+  function el(tag, attrs, ...kids){
+    const n = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'onclick') n.onclick = v;
+        else if (k === 'class') n.className = v;
+        else n.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    const add = c => {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) { c.forEach(add); return; }
+      n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    };
+    kids.forEach(add);
+    return n;
+  }
+
+  function writeToYou(bloom, flower){
+    closeModal();
+    if (typeof window.switchTab === 'function') window.switchTab('toyou');
+    setTimeout(() => {
+      const titleEl = document.querySelector('#toyou input[placeholder*="标题"], #toyou .ty-title-inp');
+      const bodyEl = document.querySelector('#toyou textarea');
+      if (titleEl && !titleEl.value) titleEl.value = `今日花开 · ${flower.name}`;
+      if (bodyEl) {
+        const line = `🌷 ${bloom.date} 在花圃种下了一朵「${flower.name}」（${bloom.summary}）。\n「${flower.quote}」\n`;
+        bodyEl.value = bodyEl.value ? (bodyEl.value + '\n' + line) : line;
+        bodyEl.focus();
+      }
+    }, 180);
+  }
+
+  function openModal(){
+    closeModal();
+    const card = el('div', { class: 'gd-modal-card', onclick: e => e.stopPropagation() });
+    const bg = el('div', { class: 'gd-modal-bg', onclick: closeModal }, card);
+    modalEl = bg;
+
+    let selectedBloom = null;
+
+    const render = () => {
+      card.textContent = '';
+      const st = loadState();
+      const prog = getTodayProgress(st);
+      const streak = calcStreak(st.blooms);
+      const nextFl = prog.claimed ? (FLOWERS[prog.claimed.flowerId] || FLOWERS.daisy) : pickFlowerForToday(st);
+
+      const head = el('div', { class: 'gd-head' },
+        el('div', {},
+          el('div', { class: 'gd-title' }, '今日花圃 · Monet Garden'),
+          el('div', { class: 'gd-sub' }, `已绽放 ${st.blooms.length} 朵 · 连续打卡 ${streak} 天（完成 2/3 任务即可领花，无需倒计时）`)),
+        el('button', { type: 'button', class: 'auth-close', onclick: closeModal, 'aria-label': '关闭' }, '×'));
+
+      // Today panel
+      const taskList = el('div', { class: 'gd-tasks' },
+        prog.tasks.map(t =>
+          el('div', { class: 'gd-task' + (t.done ? ' done' : '') },
+            el('span', { class: 'gd-chk' }, t.done ? '✓' : '○'),
+            el('span', { class: 'gd-tlbl' }, t.label),
+            el('span', { class: 'gd-tval' }, `${t.cur}/${t.goal}`))));
+
+      const flowerPreview = el('div', { class: 'gd-hero-flower' + (prog.claimed ? ' bloomed' : ' bud') + (justBloomedId === nextFl.id ? ' pop' : '') });
+      if (prog.claimed) {
+        flowerPreview.innerHTML = nextFl.svg;
+      } else {
+        flowerPreview.innerHTML = `<svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 94 Q39 74 40 52" stroke="#5E6B43" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M39 76 Q26 70 22 62 Q33 64 39 72" fill="#7C833B" opacity=".9"/>
+          <path d="M41 72 Q54 66 58 58 Q47 61 41 69" fill="#5E6B43" opacity=".88"/>
+          <ellipse cx="40" cy="48" rx="8" ry="12" fill="${prog.canClaim ? '#e8bec4' : '#7C833B'}" opacity=".9"/>
+        </svg>`;
+      }
+
+      let actionBtn = null;
+      if (prog.claimed) {
+        actionBtn = el('button', { type: 'button', class: 'btn primary', onclick: () => writeToYou(prog.claimed, nextFl) }, '✎ 写入 TO YOU 日记');
+      } else if (prog.canClaim) {
+        actionBtn = el('button', { type: 'button', class: 'btn gd-claim-btn', onclick: () => {
+          const b = claimToday();
+          if (b) { justBloomedId = b.flowerId; selectedBloom = b; render(); }
+        } }, `🌸 领取今日之花（${nextFl.name}）`);
+      } else {
+        actionBtn = el('span', { class: 'gd-wait-pill' }, `🌱 培育中 · 已完成 ${prog.doneCount}/3（达 2 项可领）`);
+      }
+
+      const todayBox = el('div', { class: 'gd-today' },
+        flowerPreview,
+        el('div', { class: 'gd-today-info' },
+          el('div', { class: 'gd-today-title' },
+            prog.claimed ? `今日已绽放：${nextFl.name}${prog.claimed.perfect ? ' ✨' : ''}` : `今日待绽放：${nextFl.name}（${nextFl.tier}）`),
+          el('div', { class: 'gd-quote' }, `“${nextFl.quote}”`),
+          taskList,
+          el('div', { class: 'gd-actions' }, actionBtn)));
+
+      // Monet Meadow canvas
+      const meadow = el('div', { class: 'gd-meadow' });
+      if (!st.blooms.length) {
+        meadow.append(el('div', { class: 'gd-empty' }, '花圃还是空的，完成今天 2 项小任务，就能种下你的第一朵莫奈花 🌱'));
+      } else {
+        for (const b of st.blooms.slice(-28).reverse()) {
+          const fl = FLOWERS[b.flowerId] || FLOWERS.daisy;
+          const slot = el('button', {
+            type: 'button',
+            class: 'gd-slot' + (selectedBloom && selectedBloom.date === b.date ? ' on' : ''),
+            title: `${b.date} · ${fl.name} · ${b.summary}`,
+            onclick: () => { selectedBloom = b; render(); },
+          });
+          slot.innerHTML = `${fl.svg}<span class="gd-slot-dt">${b.date.slice(5)}</span>`;
+          meadow.append(slot);
+        }
+      }
+
+      const detailNote = selectedBloom ? (() => {
+        const fl = FLOWERS[selectedBloom.flowerId] || FLOWERS.daisy;
+        return el('div', { class: 'gd-sel-note' },
+          el('b', {}, `${selectedBloom.date} · ${fl.name}`),
+          `（${selectedBloom.summary}）— “${fl.quote}”`);
+      })() : null;
+
+      // Flower Atlas (preview all 8 flowers)
+      const atlas = el('div', { class: 'gd-atlas' },
+        Object.values(FLOWERS).map(fl => {
+          const owned = st.blooms.some(b => b.flowerId === fl.id);
+          const item = el('div', { class: 'gd-atlas-item' + (owned ? ' owned' : ''), title: `${fl.name}（${fl.tier}）· ${fl.quote}` });
+          item.innerHTML = `${fl.svg}<span>${fl.name}</span><small>${fl.tier}</small>`;
+          return item;
+        }));
+
+      card.append(...[head, todayBox, el('div', { class: 'gd-sec-lbl' }, '我的莫奈花圃'), meadow, detailNote, el('div', { class: 'gd-sec-lbl' }, '花朵图鉴（8 种）'), atlas].filter(Boolean));
+      justBloomedId = null;
+    };
+
+    render();
+    document.body.append(bg);
+  }
+
+  function init(){
+    const top = document.querySelector('header.top');
+    if (top && !document.getElementById('garden-top-btn')) {
+      const authBtn = document.getElementById('auth-top-btn');
+      const btn = el('button', {
+        type: 'button',
+        id: 'garden-top-btn',
+        class: 'garden-top-btn',
+        title: '今日花圃 · 完成每日任务领取莫奈风花朵',
+        onclick: openModal,
+      }, '🌷 花圃');
+      if (authBtn) top.insertBefore(btn, authBtn);
+      else top.append(btn);
+    }
+    updateTopBadge();
+    // Auto-record passive explore when user switches to reading / listening / build
+    document.addEventListener('click', e => {
+      const t = e.target && e.target.closest ? e.target.closest('#tab-reading,#tab-listening,#tab-build') : null;
+      if (t) recordExplore();
+    });
+  }
+
+  window.WL_GARDEN = {
+    openModal,
+    recordWord,
+    recordReview,
+    recordExplore,
+    claimToday,
+    updateTopBadge,
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
 (function(){
 'use strict';
 const RULES = JSON.parse(document.getElementById('rules-data').textContent);
@@ -6791,7 +7311,10 @@ function loadSrs(){
 }
 
 let SRS = loadSrs();
-function saveSrs(){ localStorage.setItem(SRS_KEY, JSON.stringify(SRS)); }
+function saveSrs(){
+  localStorage.setItem(SRS_KEY, JSON.stringify(SRS));
+  if (window.WL_GARDEN) window.WL_GARDEN.recordReview();
+}
 function getTodayLog(){
   const k = todayKey();
   if (!SRS.log[k]) SRS.log[k] = {new:0, rev:0, ok:0, bad:0};
@@ -8352,6 +8875,7 @@ function renderDetail(e, animDir='fade'){
     const dailyBar = window.WL_DAILY.buildDailyUnitBar(curStageKey, e);
     if (dailyBar) box.append(dailyBar);
   }
+  if (window.WL_GARDEN) window.WL_GARDEN.recordWord(e.i);
   box.append(hero);
 
   // Unified Synonym Replacement Group (179 / 538 / 英美拼写对照 — kept together to reduce memory load)
