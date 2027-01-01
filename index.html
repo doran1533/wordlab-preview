@@ -928,6 +928,103 @@ body.in-toyou #toyou-top-note{display:block}
   .yt-speed-menu{left:0;right:auto;width:214px}
 }
 
+/* ---------- 2-Tier Navigation: Secondary Sub-Nav Strip ---------- */
+.subnav-bar{position:sticky;top:62px;z-index:18;background:rgba(244,246,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 24px;display:flex;justify-content:center}
+.subnav-bar[hidden]{display:none!important}
+.subnav-group{display:none;align-items:center;gap:6px;padding:6px 0;max-width:1400px;width:100%}
+.subnav-group.on{display:flex}
+.subtab{border:0;background:transparent;padding:5px 15px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--ink2);transition:.14s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.subtab:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.subtab.on{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(57,69,72,.12)}
+.subtab .tbadge{margin-left:1px}
+.rules-in-ph{width:100%}
+.rules-in-ph .rules-jump{top:114px}
+body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
+@media (max-width:900px){
+  .subnav-bar{top:96px;padding:0 10px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .subnav-bar::-webkit-scrollbar{display:none}
+  .subnav-group{gap:4px;padding:5px 0;width:auto}
+  .subtab{padding:5px 13px;font-size:13px}
+  .rules-in-ph .rules-jump{top:148px}
+}
+
+/* ---------- Reading & Listening Studio Shared Layout ---------- */
+.studio-wrap{max-width:1040px;margin:0 auto;padding:22px 24px 56px;width:100%;min-width:0}
+.studio-hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 20px;padding:20px 24px;margin-bottom:16px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(250,251,249,.96),rgba(232,239,245,.88));border:1px solid var(--line);box-shadow:var(--shadow)}
+.studio-hero-l{min-width:0}
+.studio-title{margin:0;font:600 24px/1.15 var(--serif);color:var(--ink)}
+.studio-sub{margin:4px 0 0;font-size:13px;color:var(--ink3);line-height:1.5}
+.studio-stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.studio-stat{padding:6px 13px;border-radius:11px;background:rgba(255,255,255,.82);border:1px solid var(--line);display:inline-flex;align-items:baseline;gap:5px}
+.studio-stat b{font:600 18px/1 var(--serif);color:var(--ink)}
+.studio-stat span{font-size:12px;color:var(--ink3)}
+
+.studio-fbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.studio-pill{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:99px;padding:5px 13px;font-size:12.5px;font-weight:500;transition:.13s}
+.studio-pill:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.studio-pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.studio-tip{margin-left:auto;font-size:12px;color:var(--ink3)}
+
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.st-card{display:flex;flex-direction:column;gap:8px;margin-bottom:0;padding:20px 22px;transition:.15s}
+.st-card:hover{border-color:#b8c5cf;transform:translateY(-1px)}
+.st-card.is-done{background:linear-gradient(180deg,#fafbf9,#f4f7f1)}
+.st-card-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.card .st-card-title{margin:2px 0 0;font:600 19px/1.25 var(--serif);color:var(--ink);text-transform:none;letter-spacing:0}
+.st-card-zh{font-size:14px;color:var(--ink2);font-weight:500}
+.st-card-intro{margin:0;font-size:13px;color:var(--ink3);line-height:1.58;flex:1}
+.st-card-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink3);padding-top:4px;border-top:1px dashed #e3e6e1}
+.st-card-tags{display:flex;flex-wrap:wrap;gap:5px}
+.st-mini-tag{padding:1px 8px;border-radius:99px;font-size:11.5px;background:#eef3ee;color:var(--m-pine);border:1px solid #d4ddd5}
+.st-mini-more{font-size:11.5px;color:var(--ink3);align-self:center}
+.st-card-acts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px}
+
+.studio-empty{padding:48px 24px;text-align:center}
+.studio-empty h3{margin:0 0 8px;font:600 20px var(--serif);color:var(--ink);text-transform:none;letter-spacing:0}
+.studio-empty p{margin:0 auto 16px;max-width:460px;font-size:13.5px;color:var(--ink3);line-height:1.65}
+
+/* ---------- Listening Studio ---------- */
+.lst-track-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.lst-player{padding:22px 26px}
+.lst-p-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lst-p-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lst-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px;border-radius:12px;background:#f2f5f4;border:1px solid var(--line)}
+.lst-main-play{min-width:128px;justify-content:center}
+.lst-main-play.playing{background:var(--m-olive);border-color:var(--m-olive)}
+.lst-sents-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.lst-sents-lbl{font-size:12px;color:var(--ink3);font-weight:600;margin-right:2px}
+.lst-sent-pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;color:var(--ink2);transition:.13s}
+.lst-sent-pill:hover{border-color:var(--accent-ink);color:var(--accent-ink);background:var(--accent-soft)}
+.lst-sent-pill.playing{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.lst-blind-mask{margin-top:14px;padding:24px 18px;border-radius:12px;border:1.5px dashed #c4cfd6;background:#f5f8fa;text-align:center;display:grid;gap:4px}
+.lst-blind-mask b{font-size:14.5px;color:var(--ink)}
+.lst-blind-mask span{font-size:13px;color:var(--ink3)}
+
+.lst-transcript{margin-top:14px;padding:14px 16px;border-radius:12px;background:#fafbf9;border:1px solid var(--line);display:grid;gap:10px}
+.lst-tr-en{font-size:16.5px;line-height:1.6;color:var(--ink)}
+.lst-tr-zh{font-size:13px;color:var(--ink3);margin-top:2px}
+
+.lst-dict{padding:22px 26px}
+.lst-d-item{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fafbf9}
+.lst-d-item + .lst-d-item{margin-top:12px}
+.lst-d-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.lst-d-sent{font-size:16px;color:var(--ink);line-height:1.6;margin-bottom:10px;font-weight:500}
+.lst-d-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.lst-dict-in{flex:1;min-width:160px;max-width:260px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:600 15px var(--serif);outline:none}
+.lst-dict-in:focus{border-color:var(--accent-ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.lst-dict-in.ok{border-color:var(--m-olive);background:#f1f5eb}
+.lst-dict-in.bad{border-color:var(--irr);background:#f7eeeb}
+
+@media (max-width:760px){
+  .studio-wrap{padding:12px 12px 44px}
+  .studio-hero{padding:16px}
+  .studio-grid{grid-template-columns:minmax(0,1fr)}
+  .studio-tip{margin-left:0;width:100%}
+  .lst-player,.lst-dict{padding:16px}
+}
+
+
 
 
 
@@ -942,18 +1039,28 @@ body.in-toyou #toyou-top-note{display:block}
       <p>发音 → 音节 → 拼写</p>
     </div>
   </div>
-  <nav class="tabs" role="tablist">
-    <button id="tab-learn" class="tab on" data-tab="learn" role="tab">学习</button>
-    <button id="tab-phonetics" class="tab" data-tab="phonetics" role="tab">音标拼读</button>
-    <button id="tab-srs" class="tab" data-tab="srs" role="tab" title="艾宾浩斯间隔复习">复习 <span id="srs-badge" class="tbadge"></span></button>
-    <button id="tab-practice" class="tab" data-tab="practice" role="tab">自由练习</button>
-    <button id="tab-rules" class="tab" data-tab="rules" role="tab">规则库</button>
-    <button id="tab-toyou" class="tab tab-toyou" data-tab="toyou" role="tab" title="TO YOU · 写给自己的每日私人记录">TO YOU</button>
+  <nav class="tabs" role="tablist" aria-label="主导航">
+    <button id="group-english" class="tab on" data-group="english" role="tab">英语</button>
+    <button id="group-practice" class="tab" data-group="practice" role="tab" title="艾宾浩斯复习与自由拼写练习">练习 <span id="group-srs-badge" class="tbadge"></span></button>
+    <button id="tab-toyou" class="tab tab-toyou" data-group="toyou" data-tab="toyou" role="tab" title="TO YOU · 写给自己的每日私人记录">TO YOU</button>
   </nav>
   <div class="stage-bar" id="stage-bar" role="group" aria-label="选择学段"></div>
   <div class="meta" id="meta"></div>
   <div class="toyou-top-note" id="toyou-top-note" hidden>写给自己的每一天 · 私人记录</div>
 </header>
+
+<nav class="subnav-bar" id="subnav-bar" aria-label="子页面导航">
+  <div class="subnav-group on" id="subnav-english" data-group="english">
+    <button id="tab-phonetics" class="subtab" data-tab="phonetics" role="tab" title="音标、自然拼读、音标规范与规则库">音标</button>
+    <button id="tab-learn" class="subtab on" data-tab="learn" role="tab">单词</button>
+    <button id="tab-reading" class="subtab" data-tab="reading" role="tab">阅读</button>
+    <button id="tab-listening" class="subtab" data-tab="listening" role="tab">听力</button>
+  </div>
+  <div class="subnav-group" id="subnav-practice" data-group="practice">
+    <button id="tab-srs" class="subtab" data-tab="srs" role="tab" title="艾宾浩斯间隔复习">复习 <span id="srs-badge" class="tbadge"></span></button>
+    <button id="tab-practice" class="subtab" data-tab="practice" role="tab">自由练习</button>
+  </div>
+</nav>
 
 <main id="view-learn" class="view on">
   <button id="mobile-list-toggle" class="mobile-list-bar" type="button" aria-expanded="false" aria-controls="learn-side">
@@ -1015,6 +1122,14 @@ body.in-toyou #toyou-top-note{display:block}
 
 <main id="view-toyou" class="view">
   <section class="toyou" id="toyou"></section>
+</main>
+
+<main id="view-reading" class="view">
+  <section class="studio-wrap" id="reading-view"></section>
+</main>
+
+<main id="view-listening" class="view">
+  <section class="studio-wrap" id="listening-view"></section>
 </main>
 
 <main id="view-article" class="view">
@@ -3074,16 +3189,28 @@ document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape' && speedMenuOpen) closeSpeedMenu();
 });
 
+let articleReturnTab = 'learn';
+
 // ---------- Open & Render Article View ----------
-function openArticle(article){
+function openArticle(article, opts){
   if (!article) return;
+  const o = opts || {};
+  if (o.fromTab) articleReturnTab = o.fromTab;
+  else if (!opts) articleReturnTab = 'learn';
+  if (o.mode === 'extensive') {
+    D.showZh = false;
+    D.highlight = false;
+  } else if (o.mode === 'intensive') {
+    D.showZh = true;
+    D.highlight = true;
+  }
   const api = getApi();
   if (api) api.stopWordAudio();
   stopReading();
   closeWordPopover();
   curArticle = article;
   curQuizAnswers = {};
-  if (api) api.showArticleView();
+  if (api) api.showArticleView(articleReturnTab);
   renderArticleView();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -3115,12 +3242,15 @@ function renderArticleView(){
       onclick: () => {
         stopReading();
         closeWordPopover();
-        if (api) api.backToLearn();
+        if (api) {
+          if (articleReturnTab === 'reading') api.switchTab('reading');
+          else api.backToLearn();
+        }
       },
-    }, '← 返回单词学习'),
+    }, articleReturnTab === 'reading' ? '← 返回阅读书架' : '← 返回单词学习'),
     h('div', { class: 'daily-acts' },
-      prevU ? h('button', { type: 'button', class: 'btn', onclick: () => openArticle(prevU.parts[0]) }, `‹ ${prevU.unit}`) : null,
-      nextU ? h('button', { type: 'button', class: 'btn', onclick: () => openArticle(nextU.parts[0]) }, `${nextU.unit} ›`) : null
+      prevU ? h('button', { type: 'button', class: 'btn', onclick: () => openArticle(prevU.parts[0], { fromTab: articleReturnTab }) }, `‹ ${prevU.unit}`) : null,
+      nextU ? h('button', { type: 'button', class: 'btn', onclick: () => openArticle(nextU.parts[0], { fromTab: articleReturnTab }) }, `${nextU.unit} ›`) : null
     )
   );
 
@@ -3314,11 +3444,621 @@ window.WL_DAILY = {
   markWordStudied,
   toggleWordStudied,
   openArticle,
+  getStageArticles,
   getArticlesForUnit,
   getUnitsWithArticles,
+  isArticleDone: (id) => !!D.completed[id],
+  getCompletedDate: (id) => D.completed[id] || '',
+  getSpeed: () => clampSpeed(D.speed),
+  setSpeed: (v) => setPlaybackSpeed(v, false),
+  fmtSpeed,
+  SPEED_PRESETS,
+  buildHighlightedSentence,
+  speakSentenceText,
   stopReading,
   closeWordPopover,
 };
+})();
+
+// ==================== Reading Studio (Bookshelf + Intensive / Extensive) ====================
+(function(){
+'use strict';
+
+let filterMode = 'all'; // 'all' | 'unread' | 'done'
+
+function h(tag, attrs, ...children){
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'style') node.setAttribute('style', v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+      else if (v === true) node.setAttribute(k, '');
+      else node.setAttribute(k, String(v));
+    }
+  }
+  for (const ch of children.flat()) {
+    if (ch == null || ch === false) continue;
+    node.append(ch instanceof Node ? ch : document.createTextNode(String(ch)));
+  }
+  return node;
+}
+
+function countEnglishWords(article){
+  return (article.sentences || []).map(s => s.en || '').join(' ').trim().split(/\s+/).filter(Boolean).length;
+}
+
+function render(){
+  const root = document.getElementById('reading-view');
+  if (!root || !window.WL_DAILY || !window.WL_API) return;
+  root.textContent = '';
+
+  const stage = window.WL_API.getStageKey();
+  const stageLabel = window.WL_API.getStageLabel();
+  const all = window.WL_DAILY.getStageArticles(stage);
+  const doneCnt = all.filter(a => window.WL_DAILY.isArticleDone(a.id)).length;
+  const totalWords = all.reduce((s, a) => s + (a.targets ? a.targets.length : 0), 0);
+
+  const policyHint = {
+    elementary: '小学 · 对话故事（完整 3 段微绘本）',
+    secondary: '初中 · 记叙短文（建设中）',
+    high: '高中 · 说明与议论短文（建设中）',
+    ielts: '雅思 · 真实场景语篇（建设中）',
+  }[stage] || stageLabel;
+
+  const head = h('header', { class: 'studio-hero' },
+    h('div', { class: 'studio-hero-l' },
+      h('h2', { class: 'studio-title' }, '阅读书架'),
+      h('p', { class: 'studio-sub' }, `${policyHint} · 支持行间对照 / 逐句对话自由切换与词点查音标`)
+    ),
+    h('div', { class: 'studio-stats' },
+      h('div', { class: 'studio-stat' }, h('b', null, `${doneCnt}/${all.length}`), h('span', null, '已打卡')),
+      h('div', { class: 'studio-stat' }, h('b', null, totalWords), h('span', null, '覆盖目标词'))
+    )
+  );
+
+  root.append(head);
+
+  if (!all.length) {
+    root.append(h('div', { class: 'card studio-empty' },
+      h('h3', null, `「${stageLabel}」分级阅读内容即将上线`),
+      h('p', null, '当前 MVP 已率先完成「小学 · 三上」整册 6 篇完整连载故事（100% 词表覆盖），可先切换至小学体验完整精读与泛读流程。'),
+      h('button', {
+        type: 'button',
+        class: 'btn primary',
+        onclick: () => window.WL_API.switchStage('elementary'),
+      }, '前往小学三上书架（6 篇）→')
+    ));
+    return;
+  }
+
+  const filterBar = h('div', { class: 'studio-fbar' },
+    [['all', `全部 (${all.length})`], ['unread', `未读 (${all.length - doneCnt})`], ['done', `已打卡 (${doneCnt})`]].map(([k, lbl]) =>
+      h('button', {
+        type: 'button',
+        class: 'studio-pill' + (filterMode === k ? ' on' : ''),
+        onclick: () => { filterMode = k; render(); },
+      }, lbl)
+    ),
+    h('span', { class: 'studio-tip' }, '精读 = 高亮目标词 + 中文译文 · 泛读 = 纯英文盲读')
+  );
+  root.append(filterBar);
+
+  const filtered = all.filter(a => {
+    const done = window.WL_DAILY.isArticleDone(a.id);
+    if (filterMode === 'unread') return !done;
+    if (filterMode === 'done') return done;
+    return true;
+  });
+
+  if (!filtered.length) {
+    root.append(h('div', { class: 'card studio-empty' },
+      h('p', null, filterMode === 'unread' ? '本学段全部文章都已读完打卡！' : '还没有已打卡的文章，挑一篇开始吧。')
+    ));
+    return;
+  }
+
+  const grid = h('div', { class: 'studio-grid' },
+    ...filtered.map(a => {
+      const done = window.WL_DAILY.isArticleDone(a.id);
+      const wc = countEnglishWords(a);
+      const paras = new Set((a.sentences || []).map(s => s.para || 1)).size;
+      const preview = (a.targets || []).slice(0, 6);
+      return h('article', { class: 'card st-card' + (done ? ' is-done' : '') },
+        h('div', { class: 'st-card-top' },
+          h('span', { class: 'daily-badge' }, `${a.book} · ${a.unit}`),
+          h('span', { class: 'daily-genre' }, a.genre || '阅读短文'),
+          done ? h('span', { class: 'daily-done-pill' }, '✓ 已读') : null
+        ),
+        h('h3', { class: 'st-card-title' }, a.title),
+        h('div', { class: 'st-card-zh' }, a.titleZh || ''),
+        h('p', { class: 'st-card-intro' }, a.intro || ''),
+        h('div', { class: 'st-card-meta' },
+          h('span', null, `${wc} 词`),
+          h('span', null, `${paras} 段`),
+          h('span', null, `${(a.targets || []).length} 个目标词`),
+          h('span', null, `${(a.quiz || []).length} 道题`)
+        ),
+        h('div', { class: 'st-card-tags' },
+          ...preview.map(w => h('span', { class: 'st-mini-tag' }, w)),
+          (a.targets || []).length > 6 ? h('span', { class: 'st-mini-more' }, `+${a.targets.length - 6}`) : null
+        ),
+        h('div', { class: 'st-card-acts' },
+          h('button', {
+            type: 'button',
+            class: 'btn primary',
+            onclick: () => window.WL_DAILY.openArticle(a, { fromTab: 'reading', mode: 'intensive' }),
+          }, '精读 →'),
+          h('button', {
+            type: 'button',
+            class: 'btn',
+            onclick: () => window.WL_DAILY.openArticle(a, { fromTab: 'reading', mode: 'extensive' }),
+          }, '纯英文泛读')
+        )
+      );
+    })
+  );
+  root.append(grid);
+}
+
+window.WL_READING = { render };
+})();
+
+// ==================== Listening Studio (Blind Listen -> Dictation -> Reveal -> Check-in) ====================
+(function(){
+'use strict';
+
+const STORE_KEY = 'wl_listening_v1';
+function loadDone(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    return (raw && raw.done && typeof raw.done === 'object') ? raw.done : {};
+  } catch(e) { return {}; }
+}
+const L = {
+  done: loadDone(),
+  curId: null,
+  paraIdx: 0,
+  loopPara: false,
+  showEn: false,
+  showZh: false,
+  playing: false,
+  activeSentIdx: -1,
+  token: 0,
+  speedMenuOpen: false,
+  dictResults: {}, // qKey -> { typed, ok }
+  dictInputs: {},  // qKey -> str
+};
+function saveDone(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ done: L.done })); } catch(e) {}
+}
+function todayStr(){
+  const dt = new Date();
+  const p = n => (n < 10 ? '0' + n : '' + n);
+  return `${dt.getFullYear()}-${p(dt.getMonth() + 1)}-${p(dt.getDate())}`;
+}
+
+function h(tag, attrs, ...children){
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'style') node.setAttribute('style', v);
+      else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+      else if (v === true) node.setAttribute(k, '');
+      else node.setAttribute(k, String(v));
+    }
+  }
+  for (const ch of children.flat()) {
+    if (ch == null || ch === false) continue;
+    node.append(ch instanceof Node ? ch : document.createTextNode(String(ch)));
+  }
+  return node;
+}
+
+function groupParas(article){
+  const groups = [];
+  (article.sentences || []).forEach((s, gi) => {
+    const pNum = s.para || 1;
+    let g = groups[groups.length - 1];
+    if (!g || g.para !== pNum) {
+      g = { para: pNum, sents: [] };
+      groups.push(g);
+    }
+    g.sents.push({ ...s, gi });
+  });
+  return groups;
+}
+
+function buildDictationItems(article){
+  const targets = (article.targets || []).slice().sort((a, b) => b.length - a.length);
+  const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const items = [];
+  const usedWords = new Set();
+  for (let si = 0; si < (article.sentences || []).length && items.length < 4; si++) {
+    const s = article.sentences[si];
+    for (const t of targets) {
+      if (usedWords.has(t.toLowerCase()) || t.includes(' ') || t.length < 3) continue;
+      const re = new RegExp(`(?<![A-Za-z])(${escRe(t)})(?![A-Za-z])`, 'i');
+      if (re.test(s.en)) {
+        usedWords.add(t.toLowerCase());
+        items.push({
+          key: `${article.id}-d-${items.length}`,
+          sentIdx: si,
+          sentence: s.en,
+          zh: s.zh,
+          answer: t,
+          blanked: s.en.replace(re, '_____'),
+        });
+        break;
+      }
+    }
+  }
+  return items;
+}
+
+function stopAudio(){
+  L.token++;
+  L.playing = false;
+  L.activeSentIdx = -1;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e) {}
+  const pb = document.getElementById('lst-play-btn');
+  if (pb) { pb.textContent = '▶ 盲听本段'; pb.classList.remove('playing'); }
+  document.querySelectorAll('.lst-sent-pill.playing').forEach(n => n.classList.remove('playing'));
+}
+
+function speakOnce(text, rate, tok){
+  return new Promise(resolve => {
+    if (tok !== L.token) { resolve(false); return; }
+    try {
+      if (!('speechSynthesis' in window)) { resolve(false); return; }
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate || 1;
+      const voices = speechSynthesis.getVoices();
+      const v = voices.find(x => x.lang.toLowerCase() === 'en-us') || voices.find(x => x.lang.toLowerCase().startsWith('en'));
+      if (v) u.voice = v;
+      let done = false;
+      const fin = (ok) => { if (!done) { done = true; resolve(ok); } };
+      u.onend = () => fin(true);
+      u.onerror = () => fin(false);
+      speechSynthesis.speak(u);
+      setTimeout(() => fin(true), Math.max(4000, text.length * 140));
+    } catch(e) { resolve(false); }
+  });
+}
+
+async function playParagraph(article, paraIdx){
+  const paras = groupParas(article);
+  const p = paras[paraIdx];
+  if (!p) return;
+  if (L.playing && L.paraIdx === paraIdx) { stopAudio(); return; }
+  if (window.WL_API) window.WL_API.stopWordAudio();
+  stopAudio();
+  L.paraIdx = paraIdx;
+  L.playing = true;
+  const tok = L.token;
+  const pb = document.getElementById('lst-play-btn');
+  if (pb) { pb.textContent = '■ 停止播放'; pb.classList.add('playing'); }
+  do {
+    for (let i = 0; i < p.sents.length; i++) {
+      if (!L.playing || tok !== L.token) break;
+      const sent = p.sents[i];
+      L.activeSentIdx = sent.gi;
+      document.querySelectorAll('.lst-sent-pill').forEach(el => {
+        el.classList.toggle('playing', Number(el.dataset.gi) === sent.gi);
+      });
+      const speed = window.WL_DAILY ? window.WL_DAILY.getSpeed() : 1;
+      await speakOnce(sent.en, speed, tok);
+      if (!L.playing || tok !== L.token) break;
+      if (i < p.sents.length - 1) await new Promise(r => setTimeout(r, 240));
+    }
+    if (L.loopPara && L.playing && tok === L.token) {
+      await new Promise(r => setTimeout(r, 500));
+    } else {
+      break;
+    }
+  } while (L.loopPara && L.playing && tok === L.token);
+  if (tok === L.token) stopAudio();
+}
+
+async function playSentence(article, gi){
+  const s = (article.sentences || [])[gi];
+  if (!s) return;
+  if (window.WL_API) window.WL_API.stopWordAudio();
+  stopAudio();
+  L.playing = true;
+  L.activeSentIdx = gi;
+  const tok = L.token;
+  document.querySelectorAll('.lst-sent-pill').forEach(el => {
+    el.classList.toggle('playing', Number(el.dataset.gi) === gi);
+  });
+  const speed = window.WL_DAILY ? window.WL_DAILY.getSpeed() : 1;
+  await speakOnce(s.en, speed, tok);
+  if (tok === L.token) stopAudio();
+}
+
+function buildSpeedControlInline(){
+  const daily = window.WL_DAILY;
+  const curSpeed = daily ? daily.getSpeed() : 1;
+  const label = daily ? daily.fmtSpeed(curSpeed) : '1×';
+  const presets = daily ? daily.SPEED_PRESETS : [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2];
+
+  const menu = h('div', { class: 'yt-speed-menu', id: 'lst-speed-menu', hidden: !L.speedMenuOpen, onclick: e => e.stopPropagation() });
+  const btn = h('button', {
+    type: 'button',
+    class: 'btn yt-speed-btn' + (curSpeed !== 1 ? ' on' : ''),
+    id: 'lst-speed-btn',
+    onclick: ev => {
+      ev.stopPropagation();
+      L.speedMenuOpen = !L.speedMenuOpen;
+      menu.hidden = !L.speedMenuOpen;
+    },
+  }, '速度 ', h('span', { class: 'yt-sp-val' }, label), h('span', { class: 'yt-sp-caret' }, '▾'));
+
+  const updateSp = (val, closeAfter) => {
+    if (daily) daily.setSpeed(val);
+    if (closeAfter) L.speedMenuOpen = false;
+    render();
+  };
+
+  menu.append(
+    h('div', { class: 'yt-sp-head' },
+      h('span', { class: 'yt-sp-title' }, '播放速度'),
+      h('div', { class: 'yt-sp-head-r' },
+        h('b', { class: 'yt-sp-cur' }, label),
+        curSpeed !== 1 ? h('button', { type: 'button', class: 'yt-sp-reset', onclick: () => updateSp(1, false) }, '重置') : null
+      )
+    ),
+    h('div', { class: 'yt-sp-slider-row' },
+      h('button', { type: 'button', class: 'yt-sp-step', onclick: () => updateSp(curSpeed - 0.05, false) }, '−'),
+      h('input', {
+        type: 'range', class: 'yt-sp-slider', min: '0.5', max: '2', step: '0.05', value: String(curSpeed),
+        oninput: ev => { if (daily) daily.setSpeed(ev.target.value); btn.querySelector('.yt-sp-val').textContent = daily ? daily.fmtSpeed(ev.target.value) : ev.target.value + '×'; menu.querySelector('.yt-sp-cur').textContent = daily ? daily.fmtSpeed(ev.target.value) : ev.target.value + '×'; },
+      }),
+      h('button', { type: 'button', class: 'yt-sp-step', onclick: () => updateSp(curSpeed + 0.05, false) }, '+')
+    ),
+    h('div', { class: 'yt-sp-list' },
+      ...presets.map(sp => {
+        const active = Math.abs(sp - curSpeed) < 0.001;
+        return h('button', {
+          type: 'button',
+          class: 'yt-sp-opt' + (active ? ' on' : ''),
+          onclick: () => updateSp(sp, true),
+        },
+          h('span', { class: 'yt-sp-chk' }, '✓'),
+          h('span', { class: 'yt-sp-lbl' }, sp === 1 ? '正常' : (daily ? daily.fmtSpeed(sp) : sp + '×')),
+          sp === 1 ? h('span', { class: 'yt-sp-sub' }, '1×') : null
+        );
+      })
+    )
+  );
+  return h('div', { class: 'yt-speed-wrap' }, btn, menu);
+}
+
+document.addEventListener('click', () => {
+  if (!L.speedMenuOpen) return;
+  L.speedMenuOpen = false;
+  const m = document.getElementById('lst-speed-menu');
+  if (m) m.hidden = true;
+});
+
+function render(){
+  const root = document.getElementById('listening-view');
+  if (!root || !window.WL_DAILY || !window.WL_API) return;
+  root.textContent = '';
+
+  const stage = window.WL_API.getStageKey();
+  const stageLabel = window.WL_API.getStageLabel();
+  const all = window.WL_DAILY.getStageArticles(stage);
+  const doneCnt = all.filter(a => !!L.done[a.id]).length;
+
+  root.append(h('header', { class: 'studio-hero' },
+    h('div', { class: 'studio-hero-l' },
+      h('h2', { class: 'studio-title' }, '听力实验室'),
+      h('p', { class: 'studio-sub' }, '盲听磨耳朵 → 逐句复听 → 挖空听写纠错 → 一键揭晓原文（答错词自动加入复习）')
+    ),
+    h('div', { class: 'studio-stats' },
+      h('div', { class: 'studio-stat' }, h('b', null, `${doneCnt}/${all.length}`), h('span', null, '已精听'))
+    )
+  ));
+
+  if (!all.length) {
+    root.append(h('div', { class: 'card studio-empty' },
+      h('h3', null, `「${stageLabel}」听力素材即将上线`),
+      h('p', null, '当前 MVP 已接入「小学 · 三上」整册 6 篇完整故事作为首批精听与听写素材，先切换至小学体验完整盲听闭环吧。'),
+      h('button', { type: 'button', class: 'btn primary', onclick: () => window.WL_API.switchStage('elementary') }, '前往小学三上听力（6 篇）→')
+    ));
+    return;
+  }
+
+  let article = all.find(a => a.id === L.curId) || all[0];
+  if (L.curId !== article.id) {
+    L.curId = article.id;
+    L.paraIdx = 0;
+    L.showEn = false;
+    L.showZh = false;
+  }
+  const paras = groupParas(article);
+  if (L.paraIdx >= paras.length) L.paraIdx = 0;
+  const curPara = paras[L.paraIdx];
+  const isDone = !!L.done[article.id];
+
+  // Track selector strip
+  const trackStrip = h('div', { class: 'lst-track-strip' },
+    ...all.map(a => h('button', {
+      type: 'button',
+      class: 'du-pill' + (a.id === article.id ? ' on' : '') + (L.done[a.id] ? ' done' : ''),
+      onclick: () => {
+        stopAudio();
+        L.curId = a.id;
+        L.paraIdx = 0;
+        L.showEn = false;
+        L.showZh = false;
+        render();
+      },
+    }, `${a.unit} · ${a.titleZh || a.title}`))
+  );
+  root.append(trackStrip);
+
+  // Main Blind-Listening Player Card
+  const playerCard = h('div', { class: 'card lst-player' },
+    h('div', { class: 'lst-p-head' },
+      h('div', { class: 'daily-meta' },
+        h('span', { class: 'daily-badge' }, `${article.book} · ${article.unit}`),
+        h('span', { class: 'daily-genre' }, `第 ${L.paraIdx + 1} / ${paras.length} 段`),
+        isDone ? h('span', { class: 'daily-done-pill' }, `✓ 已打卡（${L.done[article.id]}）`) : null
+      ),
+      h('div', { class: 'lst-p-acts' },
+        h('button', { type: 'button', class: 'btn' + (L.showEn ? ' on' : ''), onclick: () => { L.showEn = !L.showEn; render(); } }, L.showEn ? '隐藏英文原文' : '揭晓英文原文'),
+        h('button', { type: 'button', class: 'btn' + (L.showZh ? ' on' : ''), onclick: () => { L.showZh = !L.showZh; render(); } }, L.showZh ? '隐藏中文' : '显示中文')
+      )
+    ),
+    h('h3', { class: 'st-card-title', style: 'margin:8px 0 2px;font-size:21px;text-transform:none;letter-spacing:0' }, article.title),
+    h('div', { class: 'st-card-zh', style: 'margin-bottom:14px' }, article.titleZh || ''),
+    h('div', { class: 'lst-controls' },
+      h('button', {
+        type: 'button',
+        class: 'btn',
+        disabled: L.paraIdx <= 0,
+        onclick: () => { stopAudio(); L.paraIdx = Math.max(0, L.paraIdx - 1); render(); },
+      }, '‹ 上一段'),
+      h('button', {
+        type: 'button',
+        id: 'lst-play-btn',
+        class: 'btn primary lst-main-play' + (L.playing ? ' playing' : ''),
+        onclick: () => playParagraph(article, L.paraIdx),
+      }, L.playing ? '■ 停止播放' : '▶ 盲听本段'),
+      h('button', {
+        type: 'button',
+        class: 'btn',
+        disabled: L.paraIdx >= paras.length - 1,
+        onclick: () => { stopAudio(); L.paraIdx = Math.min(paras.length - 1, L.paraIdx + 1); render(); },
+      }, '下一段 ›'),
+      h('button', {
+        type: 'button',
+        class: 'btn' + (L.loopPara ? ' on' : ''),
+        onclick: () => { L.loopPara = !L.loopPara; render(); },
+      }, '↻ 单段循环'),
+      buildSpeedControlInline()
+    ),
+    h('div', { class: 'lst-sents-bar' },
+      h('span', { class: 'lst-sents-lbl' }, '单句精听：'),
+      ...curPara.sents.map((s, idx) => h('button', {
+        type: 'button',
+        class: 'lst-sent-pill' + (L.activeSentIdx === s.gi ? ' playing' : ''),
+        'data-gi': String(s.gi),
+        title: `单句重播第 ${idx + 1} 句`,
+        onclick: () => playSentence(article, s.gi),
+      }, `▶ 第 ${idx + 1} 句`))
+    ),
+    (L.showEn || L.showZh) ? h('div', { class: 'lst-transcript' },
+      ...curPara.sents.map(s => h('div', { class: 'lst-tr-line' },
+        L.showEn ? h('div', { class: 'lst-tr-en' }, window.WL_DAILY.buildHighlightedSentence(s.en, article.targets)) : null,
+        L.showZh ? h('div', { class: 'lst-tr-zh' }, s.zh) : null
+      ))
+    ) : h('div', { class: 'lst-blind-mask' },
+      h('b', null, '盲听模式已开启'),
+      h('span', null, '先不看文字试着听懂大意，听不清可降低倍速、单句重播，或随时点击右上角「揭晓英文原文」。')
+    )
+  );
+  root.append(playerCard);
+
+  // Step 2: Cloze Dictation Card
+  const dictItems = buildDictationItems(article);
+  if (dictItems.length) {
+    const dictCard = h('div', { class: 'card lst-dict' },
+      h('h3', null, `听音挖空听写（${dictItems.length} 题 · 拼错自动加入艾宾浩斯复习）`),
+      ...dictItems.map((it, idx) => {
+        const res = L.dictResults[it.key];
+        const inp = h('input', {
+          type: 'text',
+          class: 'lst-dict-in' + (res ? (res.ok ? ' ok' : ' bad') : ''),
+          placeholder: '听完输入所缺单词…',
+          autocomplete: 'off',
+          autocapitalize: 'off',
+          spellcheck: 'false',
+          disabled: !!res,
+          value: res ? res.typed : (L.dictInputs[it.key] || ''),
+          oninput: ev => { L.dictInputs[it.key] = ev.target.value; },
+          onkeydown: ev => { if (ev.key === 'Enter' && !res) checkBtn.click(); },
+        });
+        const checkBtn = h('button', {
+          type: 'button',
+          class: 'btn primary',
+          disabled: !!res,
+          onclick: () => {
+            const typed = (inp.value || '').trim();
+            if (!typed) { inp.focus(); return; }
+            const ok = typed.toLowerCase() === it.answer.toLowerCase();
+            L.dictResults[it.key] = { typed, ok };
+            if (!ok) {
+              const e = window.WL_API.findWordInStage(it.answer.toLowerCase());
+              if (e) window.WL_API.enrollMistakeToSrs(e.i);
+            }
+            render();
+          },
+        }, '检查');
+
+        const fb = res ? h('div', { class: 'art-q-exp' + (res.ok ? '' : ' bad') },
+          res.ok
+            ? `✓ 拼写正确：${it.answer}`
+            : h('span', null, '✕ 正确拼写对比：',
+                h('span', { class: 'diff', style: 'font-size:15px;margin:0 4px' }),
+                `（已加入艾宾浩斯 Lv.1 复习）`)
+        ) : null;
+        if (fb && !res.ok) {
+          const diffSpan = fb.querySelector('.diff');
+          if (diffSpan) diffSpan.innerHTML = window.WL_API.diffHtml(res.typed, it.answer);
+        }
+
+        return h('div', { class: 'lst-d-item' },
+          h('div', { class: 'lst-d-top' },
+            h('span', { class: 'art-q-type cloze' }, `听写 ${idx + 1}`),
+            h('button', {
+              type: 'button',
+              class: 'btn',
+              style: 'padding:4px 10px;font-size:12.5px',
+              onclick: () => playSentence(article, it.sentIdx),
+            }, '🔊 播放原句')
+          ),
+          h('div', { class: 'lst-d-sent' }, it.blanked),
+          h('div', { class: 'lst-d-row' }, inp, checkBtn,
+            res ? h('button', { type: 'button', class: 'btn', onclick: () => { delete L.dictResults[it.key]; delete L.dictInputs[it.key]; render(); } }, '重做') : null
+          ),
+          fb
+        );
+      })
+    );
+    root.append(dictCard);
+  }
+
+  // Finish / Check-in bar
+  root.append(h('div', { class: 'card art-finish' },
+    h('div', null,
+      h('h3', null, isDone ? `✓ ${article.book} · ${article.unit} 已完成精听打卡` : '听懂并完成听写后，标记本篇精听完成'),
+      h('p', null, '也可一键切到阅读页查看完整行间双语故事与理解测验。')
+    ),
+    h('div', { class: 'daily-acts' },
+      h('button', {
+        type: 'button',
+        class: isDone ? 'btn on' : 'btn primary',
+        id: 'lst-complete-btn',
+        onclick: () => { L.done[article.id] = todayStr(); saveDone(); render(); },
+      }, isDone ? '✓ 已完成精听' : '✓ 完成本篇精听打卡'),
+      h('button', {
+        type: 'button',
+        class: 'btn',
+        onclick: () => { stopAudio(); window.WL_DAILY.openArticle(article, { fromTab: 'reading', mode: 'intensive' }); },
+      }, '去精读这篇文章 →')
+    )
+  ));
+}
+
+window.WL_LISTENING = { render, stopAudio };
 })();
 
 // ==================== TO YOU · Personal Daily Journal (Day One × Monet) ====================
@@ -5012,20 +5752,22 @@ function srsStats(now=Date.now()){
 }
 
 function updateSrsBadge(){
-  const b = $('#srs-badge'); if (!b) return;
   const st = srsStats();
-  if (st.due > 0) {
-    b.textContent = `${st.due}`;
-    b.className = 'tbadge due';
-    b.title = `待复习 ${st.due} 词 · 今日还可学 ${st.newLeft} 新词`;
-  } else if (st.newLeft > 0) {
-    b.textContent = `+${st.newLeft}`;
-    b.className = 'tbadge';
-    b.title = `今日可学 ${st.newLeft} 新词`;
-  } else {
-    b.textContent = '✔';
-    b.className = 'tbadge ok';
-    b.title = '今日待复习与新词已完成';
+  const badges = [$('#srs-badge'), $('#group-srs-badge')].filter(Boolean);
+  for (const b of badges) {
+    if (st.due > 0) {
+      b.textContent = `${st.due}`;
+      b.className = 'tbadge due';
+      b.title = `待复习 ${st.due} 词 · 今日还可学 ${st.newLeft} 新词`;
+    } else if (st.newLeft > 0) {
+      b.textContent = `+${st.newLeft}`;
+      b.className = 'tbadge';
+      b.title = `今日可学 ${st.newLeft} 新词`;
+    } else {
+      b.textContent = '✔';
+      b.className = 'tbadge ok';
+      b.title = '今日待复习与新词已完成';
+    }
   }
 }
 
@@ -6066,10 +6808,12 @@ async function activateStage(key, targetWordId=null){
     if (pickId != null) select(pickId, false);
     else detailBox.innerHTML = '<div class="empty">当前学段暂无词条</div>';
     // Refresh currently visible non-learn tab
-    const activeTab = document.querySelector('.tab.on');
-    if (activeTab) {
-      const tn = activeTab.dataset.tab;
+    const activeSub = document.querySelector('.subtab.on');
+    if (activeSub && !document.body.classList.contains('in-toyou')) {
+      const tn = activeSub.dataset.tab;
       if (tn === 'phonetics') renderPhonetics();
+      else if (tn === 'reading' && window.WL_READING) window.WL_READING.render();
+      else if (tn === 'listening' && window.WL_LISTENING) window.WL_LISTENING.render();
       else if (tn === 'srs') renderSrs();
       else if (tn === 'practice') renderPractice();
       else if (tn === 'rules') renderRules();
@@ -6166,18 +6910,39 @@ function updateListItemSrsPill(id){
 }
 
 // ---------- navigation helpers ----------------------------------------------------------
+const lastGroupTab = { english: 'learn', practice: 'srs' };
+function groupOfTab(tabName){
+  if (tabName === 'toyou') return 'toyou';
+  if (tabName === 'srs' || tabName === 'practice') return 'practice';
+  return 'english';
+}
+
 function switchTab(tabName){
+  if (tabName === 'rules') {
+    state.phSub = 'rules';
+    tabName = 'phonetics';
+  }
   if (tabName !== 'phonetics') stopIpaAudio();
   if (tabName !== 'learn') stopWordAudio();
   if (window.WL_DAILY) {
     window.WL_DAILY.stopReading();
     window.WL_DAILY.closeWordPopover();
   }
-  const isToYou = tabName === 'toyou';
+  if (window.WL_LISTENING && tabName !== 'listening') {
+    window.WL_LISTENING.stopAudio();
+  }
+  const grp = groupOfTab(tabName);
+  if (grp === 'english' || grp === 'practice') lastGroupTab[grp] = tabName;
+
+  const isToYou = grp === 'toyou';
   document.body.classList.toggle('in-toyou', isToYou);
   const topNote = document.getElementById('toyou-top-note');
   if (topNote) topNote.hidden = !isToYou;
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === tabName));
+  const subBar = document.getElementById('subnav-bar');
+  if (subBar) subBar.hidden = isToYou;
+  document.querySelectorAll('.subnav-group').forEach(g => g.classList.toggle('on', g.dataset.group === grp));
+  document.querySelectorAll('.tabs .tab').forEach(x => x.classList.toggle('on', x.dataset.group === grp));
+  document.querySelectorAll('.subtab').forEach(x => x.classList.toggle('on', x.dataset.tab === tabName));
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-' + tabName));
   window.scrollTo({top: 0, behavior: 'auto'});
   if (isToYou) {
@@ -6189,9 +6954,10 @@ function switchTab(tabName){
     location.hash = '#w' + state.sel;
   }
   if (tabName === 'phonetics') renderPhonetics();
+  if (tabName === 'reading' && window.WL_READING) window.WL_READING.render();
+  if (tabName === 'listening' && window.WL_LISTENING) window.WL_LISTENING.render();
   if (tabName === 'srs') renderSrs();
   if (tabName === 'practice') renderPractice();
-  if (tabName === 'rules') renderRules();
 }
 
 function filterByRule(ruleId){
@@ -6945,11 +7711,19 @@ function renderPhonetics(){
     el('button', {class:'seg-btn' + (state.phSub === 'ipa' ? ' on' : ''), onclick:() => {state.phSub = 'ipa'; renderPhonetics();}}, `国际音标 (${ALL_IPA_LIST.length})`),
     el('button', {class:'seg-btn' + (state.phSub === 'sa' ? ' on' : ''), onclick:() => {state.phSub = 'sa'; renderPhonetics();}}, `美音拼读专题 (${SA_TOPICS.length})`),
     el('button', {class:'seg-btn' + (state.phSub === 'phonics' ? ' on' : ''), onclick:() => {state.phSub = 'phonics'; renderPhonetics();}}, `自然拼读规则 (${KB_PHONICS_LIST.length})`),
-    window.__IPA_STD__ ? el('button', {class:'seg-btn' + (state.phSub === 'std' ? ' on' : ''), onclick:() => {state.phSub = 'std'; renderPhonetics();}}, '音标规范') : null);
+    window.__IPA_STD__ ? el('button', {class:'seg-btn' + (state.phSub === 'std' ? ' on' : ''), onclick:() => {state.phSub = 'std'; renderPhonetics();}}, '音标规范') : null,
+    el('button', {class:'seg-btn' + (state.phSub === 'rules' ? ' on' : ''), id:'ph-sub-rules', onclick:() => {state.phSub = 'rules'; renderPhonetics();}}, '规则库'));
 
   root.append(el('div', {class:'dash-head', style:'margin:6px 0 18px'},
-    el('h2', {style:'margin:0'}, '音标与自然拼读'),
+    el('h2', {style:'margin:0'}, state.phSub === 'rules' ? '音系与拼写规则库' : '音标与自然拼读'),
     subBar));
+
+  if (state.phSub === 'rules') {
+    const rBox = el('div', {class:'rules-in-ph'});
+    root.append(rBox);
+    renderRules(rBox);
+    return;
+  }
 
   if (state.phSub === 'ipa') {
     const GUIDE = window.IPA_GUIDE || {};
@@ -7424,8 +8198,8 @@ function buildRulesTxt(){
   return out.join('\n') + '\n';
 }
 
-function renderRules(){
-  const r = $('#rules'); r.textContent = '';
+function renderRules(targetEl){
+  const r = targetEl || $('#rules'); r.textContent = '';
   const ntuRules = RULES.ntu_rules || [];
   const spRules = RULES.spelling_rules || [];
   r.append(el('div', {class:'dash-head', style:'margin:6px 0 16px'},
@@ -7525,7 +8299,13 @@ function renderRules(){
 }
 
 // ---------- tabs / boot -------------------------------------------------------------------
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+document.querySelectorAll('.tabs .tab').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.group;
+  if (g === 'toyou') switchTab('toyou');
+  else if (g === 'practice') switchTab(lastGroupTab.practice || 'srs');
+  else switchTab(lastGroupTab.english || 'learn');
+}));
+document.querySelectorAll('.subtab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
 document.addEventListener('keydown', ev => {
   const tag = (ev.target && ev.target.tagName) || '';
@@ -7561,8 +8341,12 @@ function stageFromHashId(id){
 window.WL_API = {
   speak: (w) => speak(w),
   stopWordAudio: () => stopWordAudio(),
+  getStageKey: () => curStageKey,
+  getStageLabel: () => (STAGE_META && STAGE_META.label) || curStageKey,
+  switchStage: (key) => activateStage(key),
   getUnitWords: (bk, u0) => DATA.filter(x => x.bk === bk && x.u0 === u0),
   findWordInStage: (low) => DATA.find(x => (x.w || '').toLowerCase() === low) || null,
+  diffHtml: (typed, ans) => diffHtml(typed, ans),
   hasSrsCard: (id) => !!SRS.cards[id],
   addCardToSrs: (id) => { addCardToSrs(id); updateListItemSrsPill(id); updateSrsBadge(); },
   enrollMistakeToSrs: (id) => {
@@ -7571,6 +8355,7 @@ window.WL_API = {
     SRS.cards[id] = { s: 1, due: now, last: now, reps: (prev ? prev.reps : 0) + 1, lapses: (prev ? prev.lapses : 0) + 1 };
     saveSrs(); updateListItemSrsPill(id); updateSrsBadge();
   },
+  switchTab: (t) => switchTab(t),
   jumpToWord: (id) => jumpToWord(id),
   jumpToUnit: (bk, u0) => {
     fBook.value = bk; rebuildUnitOptions(); fUnit.value = `${bk}||${u0}`;
@@ -7579,11 +8364,16 @@ window.WL_API = {
     switchTab('learn');
     if (state.list.length) select(state.list[0].i, false);
   },
-  showArticleView: () => {
+  showArticleView: (fromTab) => {
     document.body.classList.remove('in-toyou');
     const topNote = document.getElementById('toyou-top-note');
     if (topNote) topNote.hidden = true;
-    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.tab === 'learn'));
+    const subBar = document.getElementById('subnav-bar');
+    if (subBar) subBar.hidden = false;
+    const active = fromTab || 'learn';
+    document.querySelectorAll('.subnav-group').forEach(g => g.classList.toggle('on', g.dataset.group === 'english'));
+    document.querySelectorAll('.tabs .tab').forEach(x => x.classList.toggle('on', x.dataset.group === 'english'));
+    document.querySelectorAll('.subtab').forEach(x => x.classList.toggle('on', x.dataset.tab === active));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'view-article'));
   },
   backToLearn: () => {
