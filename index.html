@@ -1134,6 +1134,20 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
 .wb-het-ipa{font-family:var(--ipa);color:var(--ink)}
 .wb-het-zh{color:var(--ink2);margin-left:auto;text-align:right}
 .wb-more{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);padding:12px}
+.wb-card.is-focus{border-color:var(--m-blue);box-shadow:0 0 0 3px var(--accent-soft)}
+.wb-het-block{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:8px;background:var(--paper-tint)}
+.wb-het-block .wb-het-row{padding:0;background:transparent}
+.wb-het-phr{align-self:flex-start;border:none;background:transparent;color:var(--accent-ink);font-size:12px;font-weight:500;padding:1px 0}
+.wb-het-phr:hover{text-decoration:underline}
+.wb-ms-row{display:flex;align-items:flex-start;gap:8px;padding:6px 8px;border-radius:8px;background:var(--paper-tint)}
+.wb-ms-ipa{min-width:52px;font-weight:600;padding-top:3px}
+.wb-link-card{padding:12px 22px}
+.wb-link-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.wb-lbl{font-size:12px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.wb-link-chip{border:1px solid rgba(72,90,76,.28);background:rgba(94,107,67,.09);color:#485A4C;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700;transition:.14s}
+.wb-link-chip:hover{background:#485A4C;color:#fff;border-color:#485A4C}
+.wb-link-chip:hover small{color:rgba(255,255,255,.88)}
+.wb-link-chip small{font-weight:400;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -6122,85 +6136,201 @@ window.renderToYou = renderToYou;
   }
 })();
 
-/* WordLab Vocabulary Building Module (词汇构建)
-   4 pillars:
-   1. 词族网络 — powered by 3,314 Word Atlas (CC BY 4.0) word family networks
-   2. 词根词缀 — curated high-frequency prefixes, suffixes, and Latin/Greek roots
-   3. 合成词   — everyday & academic compound words (A + B = AB)
-   4. 一形多音 — classic English heteronyms (same spelling, different stress/IPA/POS)
+/* WordLab Vocabulary Building Module v2 (词汇构建)
+   5 pillars:
+   1. 词族网络 — 3,314 Word Atlas (CC BY 4.0) word family networks
+   2. 词根词缀 — 80 curated prefixes, suffixes & roots + live scan of current stage vocab
+   3. 合成词   — 72 everyday & academic compound words (A + B = AB)
+   4. 一形多音 — 30 heteronyms with POS, IPA, meaning & contrastive phrases
+   5. 多音拼写 — 18 high-frequency multi-pronunciation spellings (ea, oo, ow, ough, th, c, g...)
+   Also provides bidirectional API for word detail cards: detectAffixes(word), openAffix(form).
 */
 (function(){
   const AFFIXES = [
-    { kind: '前缀', form: 'un-', mean: '不；非；相反', ex: ['unhappy', 'unable', 'unusual', 'unlock'] },
-    { kind: '前缀', form: 're-', mean: '再；重新；返回', ex: ['return', 'repeat', 'rebuild', 'review'] },
-    { kind: '前缀', form: 'dis-', mean: '不；否定；分开', ex: ['agree', 'disagree', 'appear', 'disappear'] },
-    { kind: '前缀', form: 'pre-', mean: '在……之前；预先', ex: ['preview', 'predict', 'prepare', 'prefix'] },
-    { kind: '前缀', form: 'in- / im-', mean: '不；向内', ex: ['incorrect', 'possible', 'impossible', 'include'] },
-    { kind: '前缀', form: 'inter-', mean: '在……之间；相互', ex: ['internet', 'international', 'interact', 'interview'] },
-    { kind: '前缀', form: 'sub-', mean: '在……下；次级', ex: ['subway', 'subject', 'subtitle', 'submarine'] },
-    { kind: '前缀', form: 'mis-', mean: '错误地；误', ex: ['mistake', 'misunderstand', 'mislead', 'misuse'] },
-    { kind: '后缀', form: '-tion / -sion', mean: '名词后缀：行为/状态', ex: ['education', 'decision', 'information', 'action'] },
-    { kind: '后缀', form: '-ment', mean: '名词后缀：结果/过程', ex: ['development', 'agreement', 'environment', 'moment'] },
-    { kind: '后缀', form: '-able / -ible', mean: '形容词后缀：可……的', ex: ['comfortable', 'possible', 'available', 'reliable'] },
-    { kind: '后缀', form: '-ful / -less', mean: '充满……的 / 没有……的', ex: ['useful', 'useless', 'careful', 'careless'] },
-    { kind: '后缀', form: '-ous', mean: '形容词后缀：具有……特质的', ex: ['famous', 'dangerous', 'curious', 'various'] },
-    { kind: '后缀', form: '-er / -or / -ist', mean: '名词后缀：做……的人/物', ex: ['teacher', 'visitor', 'artist', 'scientist'] },
-    { kind: '后缀', form: '-ize / -ise', mean: '动词后缀：使……化', ex: ['realize', 'organize', 'modernize', 'recognize'] },
-    { kind: '后缀', form: '-ly', mean: '副词后缀（或部分形容词）', ex: ['quickly', 'actually', 'friendly', 'monthly'] },
-    { kind: '词根', form: 'spect', mean: '看（to look）', ex: ['respect', 'inspect', 'expect', 'aspect'] },
-    { kind: '词根', form: 'dict', mean: '说（to say）', ex: ['dictionary', 'predict', 'dictation', 'contradict'] },
-    { kind: '词根', form: 'port', mean: '搬运；携带（to carry）', ex: ['transport', 'export', 'import', 'support'] },
-    { kind: '词根', form: 'struct', mean: '建造；结构（to build）', ex: ['structure', 'construct', 'instruct', 'destroy'] },
-    { kind: '词根', form: 'scrib / script', mean: '写（to write）', ex: ['describe', 'description', 'script', 'subscribe'] },
-    { kind: '词根', form: 'vis / vid', mean: '看见（to see）', ex: ['visit', 'vision', 'visible', 'video'] },
-    { kind: '词根', form: 'duc / duct', mean: '引导（to lead）', ex: ['educate', 'produce', 'conduct', 'reduce'] },
-    { kind: '词根', form: 'tract', mean: '拉；吸引（to pull）', ex: ['attract', 'contract', 'extract', 'abstract'] },
+    // ---- Prefixes (28) ----
+    { kind: '前缀', form: 'un-', re: '^un[a-z]{3,}', mean: '不；非；相反', ex: ['unhappy', 'unable', 'unusual', 'unlock'] },
+    { kind: '前缀', form: 're-', re: '^re[a-z]{3,}', mean: '再；重新；返回', ex: ['return', 'repeat', 'rebuild', 'review'] },
+    { kind: '前缀', form: 'dis-', re: '^dis[a-z]{3,}', mean: '不；否定；分开', ex: ['disagree', 'disappear', 'discover', 'dislike'] },
+    { kind: '前缀', form: 'pre-', re: '^pre[a-z]{3,}', mean: '在……之前；预先', ex: ['preview', 'predict', 'prepare', 'prefix'] },
+    { kind: '前缀', form: 'post-', re: '^post[a-z]{3,}', mean: '在……之后', ex: ['postwar', 'postpone', 'postgraduate', 'postcard'] },
+    { kind: '前缀', form: 'in-', re: '^in[a-z]{4,}', mean: '不；向内', ex: ['incorrect', 'independent', 'include', 'income'] },
+    { kind: '前缀', form: 'im-', re: '^im[bmp][a-z]{3,}', mean: '不（接 b/m/p）', ex: ['impossible', 'impolite', 'impatient', 'import'] },
+    { kind: '前缀', form: 'il- / ir-', re: '^(il[l]|ir[r])[a-z]{3,}', mean: '不（接 l/r）', ex: ['illegal', 'illiterate', 'irregular', 'irresponsible'] },
+    { kind: '前缀', form: 'non-', re: '^non[a-z]{3,}', mean: '非；无', ex: ['nonstop', 'nonsense', 'nonprofit', 'nonlinear'] },
+    { kind: '前缀', form: 'mis-', re: '^mis[a-z]{3,}', mean: '错误地；误', ex: ['mistake', 'misunderstand', 'mislead', 'misuse'] },
+    { kind: '前缀', form: 'de-', re: '^de[a-z]{4,}', mean: '向下；去除；减少', ex: ['decrease', 'decline', 'destroy', 'develop'] },
+    { kind: '前缀', form: 'inter-', re: '^inter[a-z]{3,}', mean: '在……之间；相互', ex: ['internet', 'international', 'interact', 'interview'] },
+    { kind: '前缀', form: 'sub-', re: '^sub[a-z]{3,}', mean: '在……下；次级', ex: ['subway', 'subject', 'subtitle', 'submarine'] },
+    { kind: '前缀', form: 'super-', re: '^super[a-z]{3,}', mean: '超级；在……之上', ex: ['supermarket', 'superhero', 'superior', 'supervise'] },
+    { kind: '前缀', form: 'over-', re: '^over[a-z]{3,}', mean: '过度；在……上方', ex: ['overcome', 'overload', 'overlook', 'overseas'] },
+    { kind: '前缀', form: 'under-', re: '^under[a-z]{3,}', mean: '不足；在……下方', ex: ['understand', 'underground', 'underestimate', 'underline'] },
+    { kind: '前缀', form: 'ex-', re: '^ex[a-z]{3,}', mean: '向外；前任', ex: ['export', 'exclude', 'expand', 'exchange'] },
+    { kind: '前缀', form: 'trans-', re: '^trans[a-z]{3,}', mean: '横穿；转换', ex: ['transport', 'translate', 'transform', 'transfer'] },
+    { kind: '前缀', form: 'co- / com-', re: '^(co|com|con)[a-z]{3,}', mean: '共同；一起', ex: ['cooperate', 'combine', 'connect', 'community'] },
+    { kind: '前缀', form: 'pro-', re: '^pro[a-z]{3,}', mean: '向前；支持', ex: ['progress', 'promote', 'protect', 'produce'] },
+    { kind: '前缀', form: 'anti-', re: '^anti[a-z]{3,}', mean: '反对；抗', ex: ['antibiotic', 'antivirus', 'antisocial', 'antonym'] },
+    { kind: '前缀', form: 'auto-', re: '^auto[a-z]{3,}', mean: '自动；自己', ex: ['automatic', 'automobile', 'autobiography', 'autonomy'] },
+    { kind: '前缀', form: 'bi-', re: '^bi[a-z]{4,}', mean: '二；双', ex: ['bicycle', 'bilingual', 'billion', 'biology'] },
+    { kind: '前缀', form: 'multi-', re: '^multi[a-z]{3,}', mean: '多；多种', ex: ['multimedia', 'multiple', 'multicultural', 'multitask'] },
+    { kind: '前缀', form: 'micro-', re: '^micro[a-z]{3,}', mean: '微；小', ex: ['microwave', 'microscope', 'microphone', 'microbe'] },
+    { kind: '前缀', form: 'tele-', re: '^tele[a-z]{3,}', mean: '远距离', ex: ['telephone', 'television', 'telescope', 'telegram'] },
+    { kind: '前缀', form: 'en- / em-', re: '^(en|em)[a-z]{4,}', mean: '使成为；置于', ex: ['enable', 'encourage', 'enjoy', 'employ'] },
+    { kind: '前缀', form: 'fore-', re: '^fore[a-z]{3,}', mean: '在前；预先', ex: ['forecast', 'forehead', 'foreign', 'foresee'] },
+    // ---- Suffixes (24) ----
+    { kind: '后缀', form: '-tion / -sion', re: '(tion|sion)$', mean: '名词：行为/状态/结果', ex: ['education', 'decision', 'information', 'action'] },
+    { kind: '后缀', form: '-ment', re: 'ment$', mean: '名词：结果/过程', ex: ['development', 'agreement', 'environment', 'moment'] },
+    { kind: '后缀', form: '-ness', re: 'ness$', mean: '名词：性质/状态', ex: ['happiness', 'kindness', 'darkness', 'awareness'] },
+    { kind: '后缀', form: '-ity / -ty', re: '(ity|ty)$', mean: '名词：抽象特性', ex: ['ability', 'quality', 'society', 'activity'] },
+    { kind: '后缀', form: '-ance / -ence', re: '(ance|ence)$', mean: '名词：状态/行为', ex: ['importance', 'difference', 'experience', 'evidence'] },
+    { kind: '后缀', form: '-ship', re: 'ship$', mean: '名词：关系/身份', ex: ['friendship', 'leadership', 'relationship', 'scholarship'] },
+    { kind: '后缀', form: '-er / -or', re: '[a-z]{3,}(er|or)$', mean: '名词：做……的人/器物', ex: ['teacher', 'visitor', 'driver', 'author'] },
+    { kind: '后缀', form: '-ist', re: 'ist$', mean: '名词：专业人士/主义者', ex: ['artist', 'scientist', 'tourist', 'journalist'] },
+    { kind: '后缀', form: '-ian / -ean', re: '(ian|ean)$', mean: '名词/形容词：……人', ex: ['musician', 'librarian', 'historian', 'european'] },
+    { kind: '后缀', form: '-age', re: '[a-z]{3,}age$', mean: '名词：集合/状态/费用', ex: ['language', 'village', 'package', 'average'] },
+    { kind: '后缀', form: '-al', re: '[a-z]{3,}al$', mean: '形容词/名词：……的', ex: ['natural', 'global', 'cultural', 'arrival'] },
+    { kind: '后缀', form: '-able / -ible', re: '(able|ible)$', mean: '形容词：可……的', ex: ['comfortable', 'possible', 'available', 'reliable'] },
+    { kind: '后缀', form: '-ful', re: '[a-z]{3,}ful$', mean: '形容词：充满……的', ex: ['useful', 'careful', 'helpful', 'powerful'] },
+    { kind: '后缀', form: '-less', re: '[a-z]{3,}less$', mean: '形容词：没有……的', ex: ['useless', 'careless', 'endless', 'harmless'] },
+    { kind: '后缀', form: '-ous / -ious', re: '(ous|ious)$', mean: '形容词：具有……特质', ex: ['famous', 'dangerous', 'curious', 'various'] },
+    { kind: '后缀', form: '-ive', re: '[a-z]{3,}ive$', mean: '形容词：有……倾向的', ex: ['active', 'creative', 'effective', 'positive'] },
+    { kind: '后缀', form: '-ic / -ical', re: '(ical|ic)$', mean: '形容词：……的', ex: ['economic', 'scientific', 'classic', 'practical'] },
+    { kind: '后缀', form: '-y', re: '[a-z]{4,}y$', mean: '形容词：多……的', ex: ['rainy', 'healthy', 'lucky', 'noisy'] },
+    { kind: '后缀', form: '-ize / -ise', re: '(ize|ise)$', mean: '动词：使……化', ex: ['realize', 'organize', 'modernize', 'recognize'] },
+    { kind: '后缀', form: '-ify', re: 'ify$', mean: '动词：使变成', ex: ['simplify', 'identify', 'clarify', 'satisfy'] },
+    { kind: '后缀', form: '-ate', re: '[a-z]{3,}ate$', mean: '动词/形容词：使……', ex: ['create', 'educate', 'graduate', 'accurate'] },
+    { kind: '后缀', form: '-en', re: '[a-z]{3,}en$', mean: '动词：使变得', ex: ['strengthen', 'widen', 'broaden', 'sharpen'] },
+    { kind: '后缀', form: '-ly', re: '[a-z]{3,}ly$', mean: '副词（或部分形容词）', ex: ['quickly', 'actually', 'friendly', 'monthly'] },
+    { kind: '后缀', form: '-ward(s)', re: 'wards?$', mean: '副词/形容词：朝向', ex: ['forward', 'backward', 'towards', 'upward'] },
+    // ---- Roots (28) ----
+    { kind: '词根', form: 'spect / spic', re: '(spect|spic)', mean: '看（to look）', ex: ['respect', 'inspect', 'expect', 'aspect'] },
+    { kind: '词根', form: 'dict', re: 'dict', mean: '说（to say）', ex: ['dictionary', 'predict', 'dictation', 'contradict'] },
+    { kind: '词根', form: 'port', re: 'port', mean: '搬运；携带（to carry）', ex: ['transport', 'export', 'import', 'support'] },
+    { kind: '词根', form: 'struct', re: 'struct', mean: '建造；结构（to build）', ex: ['structure', 'construct', 'instruct', 'infrastructure'] },
+    { kind: '词根', form: 'scrib / script', re: '(scrib|script)', mean: '写（to write）', ex: ['describe', 'description', 'script', 'subscribe'] },
+    { kind: '词根', form: 'vis / vid', re: '(vis|vid)', mean: '看见（to see）', ex: ['visit', 'vision', 'visible', 'evidence'] },
+    { kind: '词根', form: 'duc / duct', re: '(duc|duct)', mean: '引导（to lead）', ex: ['educate', 'produce', 'conduct', 'reduce'] },
+    { kind: '词根', form: 'tract', re: 'tract', mean: '拉；吸引（to pull）', ex: ['attract', 'contract', 'extract', 'abstract'] },
+    { kind: '词根', form: 'press', re: 'press', mean: '压；按（to press）', ex: ['express', 'impress', 'pressure', 'depress'] },
+    { kind: '词根', form: 'form', re: 'form', mean: '形状；形成', ex: ['inform', 'reform', 'uniform', 'perform'] },
+    { kind: '词根', form: 'graph / gram', re: '(graph|gram)', mean: '写；画；记录', ex: ['paragraph', 'geography', 'diagram', 'grammar'] },
+    { kind: '词根', form: 'bio', re: '^bio|bio[a-z]', mean: '生命（life）', ex: ['biology', 'biodiversity', 'biography', 'antibiotic'] },
+    { kind: '词根', form: 'geo', re: '^geo', mean: '地球；土地', ex: ['geography', 'geology', 'geometry', 'geothermal'] },
+    { kind: '词根', form: 'eco', re: '^eco', mean: '环境；家庭；经济', ex: ['ecology', 'economy', 'ecosystem', 'economic'] },
+    { kind: '词根', form: 'chron', re: 'chron', mean: '时间（time）', ex: ['chronic', 'chronology', 'synchronize', 'chronicle'] },
+    { kind: '词根', form: 'phon', re: 'phon', mean: '声音（sound）', ex: ['phone', 'phonetics', 'symphony', 'microphone'] },
+    { kind: '词根', form: 'log / logy', re: 'log(y|ic|ue|ist)?$', mean: '学科；话语', ex: ['biology', 'dialogue', 'logic', 'technology'] },
+    { kind: '词根', form: 'pos / pon', re: '(pos|pon)', mean: '放置（to put）', ex: ['position', 'compose', 'postpone', 'opponent'] },
+    { kind: '词根', form: 'mit / miss', re: '(mit|miss)', mean: '送出；发射', ex: ['submit', 'permit', 'mission', 'emission'] },
+    { kind: '词根', form: 'cred', re: 'cred', mean: '相信（to believe）', ex: ['credit', 'credible', 'incredible', 'credential'] },
+    { kind: '词根', form: 'rupt', re: 'rupt', mean: '断裂；破坏', ex: ['interrupt', 'disrupt', 'erupt', 'bankrupt'] },
+    { kind: '词根', form: 'act', re: 'act', mean: '行动；做', ex: ['action', 'active', 'react', 'interact'] },
+    { kind: '词根', form: 'fac / fect', re: '(fact|fect)', mean: '做；制作', ex: ['factory', 'effect', 'affect', 'perfect'] },
+    { kind: '词根', form: 'aud', re: 'aud', mean: '听（to hear）', ex: ['audio', 'audience', 'auditorium', 'audible'] },
+    { kind: '词根', form: 'ped / pod', re: '(ped|pod)', mean: '脚（foot）', ex: ['pedestrian', 'pedal', 'podium', 'tripod'] },
+    { kind: '词根', form: 'soc', re: 'soc', mean: '社会；同伴', ex: ['social', 'society', 'associate', 'sociology'] },
+    { kind: '词根', form: 'urb', re: 'urb', mean: '城市（city）', ex: ['urban', 'suburb', 'urbanization', 'suburban'] },
+    { kind: '词根', form: 'agri / agr', re: '^agri|^agr[io]', mean: '农田；农业', ex: ['agriculture', 'agricultural', 'agronomy', 'agrarian'] },
   ];
 
   const COMPOUNDS = [
-    ['class', 'room', 'classroom', '教室'],
-    ['sun', 'flower', 'sunflower', '向日葵'],
-    ['book', 'shop', 'bookshop', '书店'],
-    ['note', 'book', 'notebook', '笔记本'],
-    ['earth', 'quake', 'earthquake', '地震'],
-    ['green', 'house', 'greenhouse', '温室'],
-    ['wild', 'life', 'wildlife', '野生动植物'],
-    ['back', 'ground', 'background', '背景'],
-    ['feed', 'back', 'feedback', '反馈'],
-    ['break', 'through', 'breakthrough', '突破'],
-    ['wide', 'spread', 'widespread', '广泛的'],
-    ['life', 'style', 'lifestyle', '生活方式'],
-    ['net', 'work', 'network', '网络'],
-    ['frame', 'work', 'framework', '框架'],
-    ['land', 'mark', 'landmark', '地标'],
-    ['time', 'table', 'timetable', '时间表'],
-    ['every', 'where', 'everywhere', '到处'],
-    ['home', 'town', 'hometown', '家乡'],
-    ['week', 'end', 'weekend', '周末'],
-    ['air', 'port', 'airport', '机场'],
+    ['class', 'room', 'classroom', '教室'], ['sun', 'flower', 'sunflower', '向日葵'],
+    ['book', 'shop', 'bookshop', '书店'], ['note', 'book', 'notebook', '笔记本'],
+    ['home', 'work', 'homework', '家庭作业'], ['play', 'ground', 'playground', '操场'],
+    ['black', 'board', 'blackboard', '黑板'], ['bed', 'room', 'bedroom', '卧室'],
+    ['bath', 'room', 'bathroom', '浴室'], ['birth', 'day', 'birthday', '生日'],
+    ['week', 'end', 'weekend', '周末'], ['home', 'town', 'hometown', '家乡'],
+    ['air', 'port', 'airport', '机场'], ['rail', 'way', 'railway', '铁路'],
+    ['foot', 'ball', 'football', '足球'], ['basket', 'ball', 'basketball', '篮球'],
+    ['rain', 'bow', 'rainbow', '彩虹'], ['snow', 'man', 'snowman', '雪人'],
+    ['sun', 'light', 'sunlight', '阳光'], ['moon', 'light', 'moonlight', '月光'],
+    ['water', 'fall', 'waterfall', '瀑布'], ['earth', 'quake', 'earthquake', '地震'],
+    ['green', 'house', 'greenhouse', '温室'], ['wild', 'life', 'wildlife', '野生动植物'],
+    ['eco', 'system', 'ecosystem', '生态系统'], ['land', 'scape', 'landscape', '风景'],
+    ['land', 'mark', 'landmark', '地标'], ['sea', 'side', 'seaside', '海边'],
+    ['foot', 'print', 'footprint', '脚印'], ['back', 'ground', 'background', '背景'],
+    ['feed', 'back', 'feedback', '反馈'], ['break', 'through', 'breakthrough', '突破'],
+    ['wide', 'spread', 'widespread', '广泛的'], ['life', 'style', 'lifestyle', '生活方式'],
+    ['net', 'work', 'network', '网络'], ['frame', 'work', 'framework', '框架'],
+    ['team', 'work', 'teamwork', '团队合作'], ['work', 'shop', 'workshop', '工作坊'],
+    ['time', 'table', 'timetable', '时间表'], ['dead', 'line', 'deadline', '截止日期'],
+    ['head', 'line', 'headline', '标题'], ['guide', 'line', 'guideline', '指导方针'],
+    ['out', 'come', 'outcome', '结果'], ['out', 'look', 'outlook', '展望；观点'],
+    ['out', 'line', 'outline', '提纲'], ['up', 'grade', 'upgrade', '升级'],
+    ['down', 'load', 'download', '下载'], ['with', 'draw', 'withdraw', '撤回；取款'],
+    ['every', 'where', 'everywhere', '到处'], ['some', 'thing', 'something', '某事'],
+    ['mean', 'while', 'meanwhile', '同时'], ['more', 'over', 'moreover', '此外'],
+    ['further', 'more', 'furthermore', '而且'], ['there', 'fore', 'therefore', '因此'],
+    ['how', 'ever', 'however', '然而'], ['short', 'age', 'shortage', '短缺'],
+    ['news', 'paper', 'newspaper', '报纸'], ['pass', 'port', 'passport', '护照'],
+    ['suit', 'case', 'suitcase', '行李箱'], ['sight', 'seeing', 'sightseeing', '观光'],
+    ['web', 'site', 'website', '网站'], ['key', 'board', 'keyboard', '键盘'],
+    ['smart', 'phone', 'smartphone', '智能手机'], ['data', 'base', 'database', '数据库'],
+    ['well', 'being', 'well-being', '福祉'], ['long', 'term', 'long-term', '长期的'],
+    ['short', 'cut', 'shortcut', '捷径'], ['draw', 'back', 'drawback', '缺点'],
+    ['set', 'back', 'setback', '挫折'], ['up', 'bring', 'upbringing', '教养'],
+    ['side', 'effect', 'side effect', '副作用'], ['life', 'time', 'lifetime', '一生'],
   ];
 
   const HETERONYMS = [
-    { w: 'record', forms: [['n.', '/ˈrekɔːrd/', '记录；唱片'], ['v.', '/rɪˈkɔːrd/', '录音；记录']] },
-    { w: 'present', forms: [['n./adj.', '/ˈprezənt/', '礼物；现在的'], ['v.', '/prɪˈzent/', '呈现；颁发']] },
-    { w: 'produce', forms: [['v.', '/prəˈduːs/', '生产；制造'], ['n.', '/ˈproʊduːs/', '农产品']] },
-    { w: 'increase', forms: [['v.', '/ɪnˈkriːs/', '增加'], ['n.', '/ˈɪnkriːs/', '增长']] },
-    { w: 'object', forms: [['n.', '/ˈɑːbdʒekt/', '物体；目标'], ['v.', '/əbˈdʒekt/', '反对']] },
-    { w: 'permit', forms: [['v.', '/pərˈmɪt/', '允许'], ['n.', '/ˈpɜːrmɪt/', '许可证']] },
-    { w: 'tear', forms: [['n.', '/tɪr/', '眼泪'], ['v.', '/ter/', '撕裂']] },
-    { w: 'wind', forms: [['n.', '/wɪnd/', '风'], ['v.', '/waɪnd/', '缠绕；上发条']] },
-    { w: 'lead', forms: [['v.', '/liːd/', '领导；通向'], ['n.', '/led/', '铅']] },
-    { w: 'live', forms: [['v.', '/lɪv/', '居住；生活'], ['adj.', '/laɪv/', '现场的；活的']] },
-    { w: 'read', forms: [['v. 原形', '/riːd/', '读'], ['v. 过去', '/red/', '读过']] },
-    { w: 'close', forms: [['v.', '/kloʊz/', '关闭'], ['adj.', '/kloʊs/', '近的；亲密的']] },
-    { w: 'minute', forms: [['n.', '/ˈmɪnɪt/', '分钟'], ['adj.', '/maɪˈnuːt/', '微小的']] },
-    { w: 'bow', forms: [['v.', '/baʊ/', '鞠躬'], ['n.', '/boʊ/', '弓；蝴蝶结']] },
+    { w: 'record', forms: [['n.', '/ˈrekɔːrd/', '记录；唱片', 'keep a record'], ['v.', '/rɪˈkɔːrd/', '录音；记录', 'record a video']] },
+    { w: 'present', forms: [['n./adj.', '/ˈprezənt/', '礼物；现在的', 'a nice present'], ['v.', '/prɪˈzent/', '呈现；颁发', 'present a report']] },
+    { w: 'produce', forms: [['v.', '/prəˈduːs/', '生产；制造', 'produce energy'], ['n.', '/ˈproʊduːs/', '农产品', 'fresh produce']] },
+    { w: 'increase', forms: [['v.', '/ɪnˈkriːs/', '增加', 'increase sales'], ['n.', '/ˈɪnkriːs/', '增长', 'a sharp increase']] },
+    { w: 'decrease', forms: [['v.', '/dɪˈkriːs/', '减少', 'decrease waste'], ['n.', '/ˈdiːkriːs/', '下降', 'a slight decrease']] },
+    { w: 'object', forms: [['n.', '/ˈɑːbdʒekt/', '物体；目标', 'a heavy object'], ['v.', '/əbˈdʒekt/', '反对', 'object to the plan']] },
+    { w: 'permit', forms: [['v.', '/pərˈmɪt/', '允许', 'permit entry'], ['n.', '/ˈpɜːrmɪt/', '许可证', 'a work permit']] },
+    { w: 'export', forms: [['v.', '/ɪkˈspɔːrt/', '出口', 'export goods'], ['n.', '/ˈekspɔːrt/', '出口商品', 'oil exports']] },
+    { w: 'import', forms: [['v.', '/ɪmˈpɔːrt/', '进口', 'import food'], ['n.', '/ˈɪmpɔːrt/', '进口品', 'car imports']] },
+    { w: 'contract', forms: [['n.', '/ˈkɑːntrækt/', '合同', 'sign a contract'], ['v.', '/kənˈtrækt/', '收缩；感染', 'muscles contract']] },
+    { w: 'conflict', forms: [['n.', '/ˈkɑːnflɪkt/', '冲突', 'armed conflict'], ['v.', '/kənˈflɪkt/', '抵触', 'conflict with rules']] },
+    { w: 'content', forms: [['n.', '/ˈkɑːntent/', '内容；目录', 'table of contents'], ['adj.', '/kənˈtent/', '满足的', 'feel content']] },
+    { w: 'desert', forms: [['n.', '/ˈdezərt/', '沙漠', 'the Sahara desert'], ['v.', '/dɪˈzɜːrt/', '抛弃', 'desert the post']] },
+    { w: 'project', forms: [['n.', '/ˈprɑːdʒekt/', '项目', 'a research project'], ['v.', '/prəˈdʒekt/', '投射；预测', 'project an image']] },
+    { w: 'research', forms: [['n.', '/ˈriːsɜːrtʃ/', '研究', 'do research'], ['v.', '/rɪˈsɜːrtʃ/', '调查研究', 'research the topic']] },
+    { w: 'survey', forms: [['n.', '/ˈsɜːrveɪ/', '调查', 'a quick survey'], ['v.', '/sərˈveɪ/', '审视；测绘', 'survey the land']] },
+    { w: 'progress', forms: [['n.', '/ˈprɑːɡres/', '进步', 'make progress'], ['v.', '/prəˈɡres/', '进展', 'progress steadily']] },
+    { w: 'contrast', forms: [['n.', '/ˈkɑːntræst/', '对比', 'in sharp contrast'], ['v.', '/kənˈtræst/', '对照', 'contrast two views']] },
+    { w: 'suspect', forms: [['n.', '/ˈsʌspekt/', '嫌疑人', 'a prime suspect'], ['v.', '/səˈspekt/', '怀疑', 'suspect a problem']] },
+    { w: 'tear', forms: [['n.', '/tɪr/', '眼泪', 'shed a tear'], ['v.', '/ter/', '撕裂', 'tear the paper']] },
+    { w: 'wind', forms: [['n.', '/wɪnd/', '风', 'strong wind'], ['v.', '/waɪnd/', '缠绕；上发条', 'wind the clock']] },
+    { w: 'lead', forms: [['v.', '/liːd/', '领导；通向', 'lead the team'], ['n.', '/led/', '铅', 'lead pipe']] },
+    { w: 'live', forms: [['v.', '/lɪv/', '居住；生活', 'live in London'], ['adj.', '/laɪv/', '现场的；活的', 'a live show']] },
+    { w: 'read', forms: [['v. 原形', '/riːd/', '读', 'read a book'], ['v. 过去', '/red/', '读过', 'I read it yesterday']] },
+    { w: 'close', forms: [['v.', '/kloʊz/', '关闭', 'close the door'], ['adj.', '/kloʊs/', '近的；亲密的', 'a close friend']] },
+    { w: 'minute', forms: [['n.', '/ˈmɪnɪt/', '分钟', 'wait a minute'], ['adj.', '/maɪˈnuːt/', '微小的', 'minute details']] },
+    { w: 'bow', forms: [['v.', '/baʊ/', '鞠躬', 'take a bow'], ['n.', '/boʊ/', '弓；蝴蝶结', 'bow and arrow']] },
+    { w: 'row', forms: [['n.', '/roʊ/', '一排；划船', 'front row'], ['n./v.', '/raʊ/', '争吵（英）', 'have a row']] },
+    { w: 'use', forms: [['v.', '/juːz/', '使用', 'use a tool'], ['n.', '/juːs/', '用途', 'put to good use']] },
+    { w: 'separate', forms: [['v.', '/ˈsepəreɪt/', '分开', 'separate the two'], ['adj.', '/ˈsepərət/', '单独的', 'separate rooms']] },
+  ];
+
+  // Multi-pronunciation spellings (inspired by 《人人都能用英语》 Ch.6 词汇构建)
+  const MULTI_SPELLINGS = [
+    { g: 'ea', tip: '最常见长音 /iː/，部分短音 /e/，少数 /eɪ/', vars: [['/iː/', ['tea', 'sea', 'read', 'beach']], ['/e/', ['head', 'bread', 'heavy', 'weather']], ['/eɪ/', ['great', 'break', 'steak']]] },
+    { g: 'oo', tip: '多数长音 /uː/，在 k/d 等前常变短音 /ʊ/，极少数 /ʌ/', vars: [['/uː/', ['moon', 'food', 'school', 'room']], ['/ʊ/', ['book', 'look', 'good', 'wood']], ['/ʌ/', ['blood', 'flood']]] },
+    { g: 'ow', tip: '在单音节多读 /aʊ/，词尾表达状态/动作多读 /oʊ/', vars: [['/aʊ/', ['cow', 'now', 'down', 'brown']], ['/oʊ/', ['snow', 'show', 'window', 'grow']]] },
+    { g: 'ou', tip: '核心读 /aʊ/，弱读或词尾变体多见 /ʌ/ /uː/ /ə/', vars: [['/aʊ/', ['house', 'mouth', 'sound', 'cloud']], ['/ʌ/', ['young', 'country', 'touch', 'enough']], ['/uː/', ['soup', 'group', 'route']]] },
+    { g: 'ough', tip: '英语著名多音拼写，需按词组块记忆', vars: [['/ʌf/', ['enough', 'rough', 'tough']], ['/oʊ/', ['though', 'although']], ['/uː/', ['through']], ['/ɔː/', ['thought', 'bought', 'brought']], ['/aʊ/', ['drought']]] },
+    { g: 'th', tip: '实词多清音 /θ/，代词/冠词/连词等功能词多浊音 /ð/', vars: [['/θ/', ['think', 'three', 'thank', 'mouth']], ['/ð/', ['this', 'that', 'mother', 'weather']]] },
+    { g: 'c', tip: '软硬音规则：接 e/i/y 读 /s/，其余读 /k/', vars: [['/k/', ['cat', 'cold', 'cup', 'music']], ['/s/', ['city', 'face', 'nice', 'cycle']]] },
+    { g: 'g', tip: '接 e/i/y 常读 /dʒ/，但 get/give/girl 为高频例外', vars: [['/ɡ/', ['game', 'go', 'green', 'give']], ['/dʒ/', ['giant', 'gym', 'age', 'orange']]] },
+    { g: 's', tip: '词尾 -s 清辅音后读 /s/，元音/浊辅音后读 /z/', vars: [['/s/', ['sun', 'bus', 'cats', 'books']], ['/z/', ['rose', 'dogs', 'music', 'is']], ['/ʃ/ /ʒ/', ['sugar', 'usual', 'vision']]] },
+    { g: 'ch', tip: '常规 /tʃ/，希腊来源词 /k/，法语借词 /ʃ/', vars: [['/tʃ/', ['chair', 'teacher', 'watch', 'cheap']], ['/k/', ['school', 'chemistry', 'stomach']], ['/ʃ/', ['chef', 'machine']]] },
+    { g: 'gh', tip: '词首读 /ɡ/，词尾多静音，少数读 /f/', vars: [['/f/', ['laugh', 'cough', 'enough', 'rough']], ['静音', ['night', 'light', 'high', 'though']]] },
+    { g: 'ie', tip: '词尾多读 /aɪ/，词中常见 /iː/', vars: [['/aɪ/', ['pie', 'tie', 'lie', 'die']], ['/iː/', ['field', 'piece', 'believe', 'chief']]] },
+    { g: 'ei / ey', tip: '常读 /eɪ/ 或 /iː/', vars: [['/eɪ/', ['eight', 'neighbor', 'they', 'grey']], ['/iː/', ['receive', 'ceiling', 'key']]] },
+    { g: 'ear', tip: '常见 /ɪr/、/er/ 与 /ɜːr/ 三种', vars: [['/ɪr/', ['ear', 'near', 'clear', 'year']], ['/er/', ['bear', 'wear', 'pear']], ['/ɜːr/', ['learn', 'earth', 'early', 'search']]] },
+    { g: '-ed', tip: '动词过去式词尾：看最后一个音素决定', vars: [['/t/', ['walked', 'worked', 'helped', 'watched']], ['/d/', ['played', 'opened', 'called', 'lived']], ['/ɪd/', ['wanted', 'needed', 'decided']]] },
+    { g: 'a', tip: '开音节 /eɪ/，闭音节 /æ/，弱读 /ə/，接 l/w 常 /ɔː/', vars: [['/eɪ/', ['name', 'cake', 'late']], ['/æ/', ['cat', 'map', 'happy']], ['/ə/', ['about', 'panda', 'banana']], ['/ɔː/', ['ball', 'water', 'walk']]] },
+    { g: 'o', tip: '开音节 /oʊ/，闭音节 /ɑː/(美)/ɒ/(英)，弱读 /ə/', vars: [['/oʊ/', ['home', 'go', 'note']], ['/ɑː/', ['hot', 'box', 'clock']], ['/ʌ/', ['love', 'come', 'month', 'money']]] },
+    { g: 'y', tip: '词首作辅音 /j/，词尾单音节 /aɪ/，多音节 /i/', vars: [['/j/', ['yes', 'yellow', 'young']], ['/aɪ/', ['my', 'sky', 'fly']], ['/i/', ['happy', 'city', 'study']]] },
   ];
 
   let curSub = 'family';
   let famQuery = '';
   let famCefr = '';
   let affixKind = '全部';
+  let affixQuery = '';
 
   function el(tag, attrs, ...kids){
     const n = document.createElement(tag);
@@ -6221,9 +6351,7 @@ window.renderToYou = renderToYou;
     return n;
   }
 
-  function say(w){
-    if (typeof window.speak === 'function') window.speak(w);
-  }
+  function say(w){ if (typeof window.speak === 'function') window.speak(w); }
 
   function jumpToWordIfExists(word){
     const norm = String(word || '').trim().toLowerCase();
@@ -6235,6 +6363,52 @@ window.renderToYou = renderToYou;
     } else {
       say(word);
     }
+  }
+
+  // ---- Bidirectional API for word detail cards ----
+  const compiledAffixes = AFFIXES.map(a => ({ ...a, rx: new RegExp(a.re, 'i') }));
+
+  function detectAffixes(word){
+    const w = String(word || '').trim().toLowerCase();
+    if (!w || w.includes(' ') || w.length < 5) return [];
+    const hits = [];
+    for (const a of compiledAffixes) {
+      if (a.rx.test(w)) hits.push({ kind: a.kind, form: a.form, mean: a.mean });
+      if (hits.length >= 4) break;
+    }
+    return hits;
+  }
+
+  function openAffix(form){
+    curSub = 'affix';
+    affixKind = '全部';
+    affixQuery = String(form || '').trim();
+    if (typeof window.switchTab === 'function') window.switchTab('build');
+    else render();
+  }
+
+  // Scan current stage vocab for matching words per affix
+  function getStageWordMatches(rx, fallback){
+    const out = [];
+    const seen = new Set();
+    if (Array.isArray(window.DATA)) {
+      for (const e of window.DATA) {
+        const w = String(e.w || '').trim();
+        const wl = w.toLowerCase();
+        if (!w || w.includes(' ') || w.length < 4 || seen.has(wl)) continue;
+        if (rx.test(wl)) {
+          seen.add(wl);
+          out.push(w);
+          if (out.length >= 10) break;
+        }
+      }
+    }
+    if (out.length < 4) {
+      for (const f of fallback) {
+        if (!seen.has(f.toLowerCase())) { seen.add(f.toLowerCase()); out.push(f); }
+      }
+    }
+    return out;
   }
 
   function getFamilyEntries(){
@@ -6270,7 +6444,6 @@ window.renderToYou = renderToYou;
     }));
     const countEl = el('span', { class: 'wb-count' }, '');
     ctrl.append(qInp, cefrSel, countEl);
-
     const grid = el('div', { class: 'wb-grid' });
     body.append(ctrl, grid);
 
@@ -6280,28 +6453,19 @@ window.renderToYou = renderToYou;
       const filtered = all.filter(it => {
         if (famCefr && it.c !== famCefr) return false;
         if (!q) return true;
-        if (it.w.includes(q)) return true;
-        return it.fm.some(x => x.toLowerCase().includes(q));
+        return it.w.includes(q) || it.fm.some(x => x.toLowerCase().includes(q));
       });
-      countEl.textContent = `共 ${filtered.length} 组词族（数据：Word Atlas · CC BY 4.0）`;
+      countEl.textContent = `共 ${filtered.length} 组词族（Word Atlas · CC BY 4.0）`;
       const show = filtered.slice(0, 60);
-      if (!show.length) {
-        grid.append(el('div', { class: 'empty' }, '未找到匹配词族'));
-        return;
-      }
+      if (!show.length) { grid.append(el('div', { class: 'empty' }, '未找到匹配词族')); return; }
       for (const it of show) {
         const chips = it.fm.map(f => {
           const cleanW = f.split('(')[0].trim();
-          return el('button', {
-            type: 'button',
-            class: 'wb-chip',
-            title: `点击朗读：${cleanW}`,
-            onclick: () => say(cleanW),
-          }, f);
+          return el('button', { type: 'button', class: 'wb-chip', title: `点击朗读：${cleanW}`, onclick: () => say(cleanW) }, f);
         });
         grid.append(el('div', { class: 'card wb-card' },
           el('div', { class: 'wb-card-head' },
-            el('button', { type: 'button', class: 'wb-word-btn', title: '点击跳转单词详情或发音', onclick: () => jumpToWordIfExists(it.w) }, it.w),
+            el('button', { type: 'button', class: 'wb-word-btn', title: '跳转单词详情或发音', onclick: () => jumpToWordIfExists(it.w) }, it.w),
             it.c ? el('span', { class: 'wa-cefr' }, it.c) : null,
             el('button', { type: 'button', class: 'wb-spk', title: '朗读主词', onclick: () => say(it.w) }, '🔊')),
           el('div', { class: 'wb-chips' }, chips),
@@ -6315,26 +6479,48 @@ window.renderToYou = renderToYou;
   }
 
   function renderAffixes(body){
-    const bar = el('div', { class: 'wb-pills' },
+    const ctrl = el('div', { class: 'wb-ctrl' });
+    const pills = el('div', { class: 'wb-pills', style: 'margin:0' },
       ['全部', '前缀', '后缀', '词根'].map(k =>
-        el('button', {
-          type: 'button',
-          class: 'wb-pill' + (affixKind === k ? ' on' : ''),
-          onclick: () => { affixKind = k; render(); },
-        }, k)));
-    const list = AFFIXES.filter(a => affixKind === '全部' || a.kind === affixKind);
-    const grid = el('div', { class: 'wb-grid' },
-      list.map(a => el('div', { class: 'card wb-card' },
-        el('div', { class: 'wb-card-head' },
-          el('span', { class: 'wb-form' }, a.form),
-          el('span', { class: 'wb-kind' }, a.kind)),
-        el('div', { class: 'wb-mean' }, a.mean),
-        el('div', { class: 'wb-chips' }, a.ex.map(w =>
-          el('button', { type: 'button', class: 'wb-chip', onclick: () => say(w) }, '🔊 ', w))))));
-    body.append(bar, grid);
+        el('button', { type: 'button', class: 'wb-pill' + (affixKind === k ? ' on' : ''), onclick: () => { affixKind = k; render(); } }, k)));
+    const qInp = el('input', {
+      type: 'search',
+      class: 'wb-search',
+      placeholder: '搜索前缀/后缀/词根或释义（如 -tion / spect / 反）',
+      value: affixQuery,
+      oninput: () => { affixQuery = qInp.value; renderAffixGrid(); },
+    });
+    const countEl = el('span', { class: 'wb-count' }, '');
+    ctrl.append(pills, qInp, countEl);
+    const grid = el('div', { class: 'wb-grid' });
+    body.append(ctrl, grid);
+
+    function renderAffixGrid(){
+      grid.textContent = '';
+      const q = affixQuery.trim().toLowerCase();
+      const list = compiledAffixes.filter(a => {
+        if (affixKind !== '全部' && a.kind !== affixKind) return false;
+        if (!q) return true;
+        return a.form.toLowerCase().includes(q) || a.mean.toLowerCase().includes(q) || a.ex.some(w => w.toLowerCase().includes(q));
+      });
+      countEl.textContent = `共 ${list.length} 组（已联动当前学段真实词库）`;
+      for (const a of list) {
+        const words = getStageWordMatches(a.rx, a.ex);
+        grid.append(el('div', { class: 'card wb-card' + (q && a.form.toLowerCase() === q ? ' is-focus' : '') },
+          el('div', { class: 'wb-card-head' },
+            el('span', { class: 'wb-form' }, a.form),
+            el('span', { class: 'wb-kind' }, a.kind)),
+          el('div', { class: 'wb-mean' }, a.mean),
+          el('div', { class: 'wb-chips' }, words.map(w =>
+            el('button', { type: 'button', class: 'wb-chip', title: '点击跳转单词详情或发音', onclick: () => jumpToWordIfExists(w) }, w)))));
+      }
+    }
+    renderAffixGrid();
   }
 
   function renderCompounds(body){
+    const ctrl = el('div', { class: 'wb-ctrl' },
+      el('span', { class: 'wb-count', style: 'margin-left:0' }, `共 ${COMPOUNDS.length} 组常用与学术合成词 · 点击主词跳转详情或发音`));
     const grid = el('div', { class: 'wb-grid' },
       COMPOUNDS.map(([p1, p2, full, zh]) =>
         el('div', { class: 'card wb-card' },
@@ -6347,22 +6533,44 @@ window.renderToYou = renderToYou;
             el('button', { type: 'button', class: 'wb-word-btn', onclick: () => jumpToWordIfExists(full) }, full),
             el('span', { class: 'wb-zh' }, zh),
             el('button', { type: 'button', class: 'wb-spk', onclick: () => say(full) }, '🔊')))));
-    body.append(grid);
+    body.append(ctrl, grid);
   }
 
   function renderHeteronyms(body){
+    const ctrl = el('div', { class: 'wb-ctrl' },
+      el('span', { class: 'wb-count', style: 'margin-left:0' }, `共 ${HETERONYMS.length} 组经典一形多音词 · 点击短语听语境对比`));
     const grid = el('div', { class: 'wb-grid' },
       HETERONYMS.map(h =>
         el('div', { class: 'card wb-card' },
           el('div', { class: 'wb-card-head' },
             el('button', { type: 'button', class: 'wb-word-btn', onclick: () => jumpToWordIfExists(h.w) }, h.w),
             el('button', { type: 'button', class: 'wb-spk', onclick: () => say(h.w) }, '🔊')),
-          el('div', { class: 'wb-het-list' }, h.forms.map(([pos, ipa, zh]) =>
-            el('div', { class: 'wb-het-row' },
-              el('span', { class: 'wb-het-pos' }, pos),
-              el('span', { class: 'wb-het-ipa' }, ipa),
-              el('span', { class: 'wb-het-zh' }, zh)))))));
-    body.append(grid);
+          el('div', { class: 'wb-het-list' }, h.forms.map(([pos, ipa, zh, phr]) =>
+            el('div', { class: 'wb-het-block' },
+              el('div', { class: 'wb-het-row' },
+                el('span', { class: 'wb-het-pos' }, pos),
+                el('span', { class: 'wb-het-ipa' }, ipa),
+                el('span', { class: 'wb-het-zh' }, zh)),
+              phr ? el('button', { type: 'button', class: 'wb-het-phr', onclick: () => say(phr) }, '🔊 ', phr) : null))))));
+    body.append(ctrl, grid);
+  }
+
+  function renderMultiSpellings(body){
+    const ctrl = el('div', { class: 'wb-ctrl' },
+      el('span', { class: 'wb-count', style: 'margin-left:0' }, `共 ${MULTI_SPELLINGS.length} 组多音拼写 · 点击例词直接听读音差异`));
+    const grid = el('div', { class: 'wb-grid' },
+      MULTI_SPELLINGS.map(m =>
+        el('div', { class: 'card wb-card' },
+          el('div', { class: 'wb-card-head' },
+            el('span', { class: 'wb-form' }, m.g),
+            el('span', { class: 'wb-kind' }, `${m.vars.length} 种读音`)),
+          el('div', { class: 'wb-mean' }, m.tip),
+          el('div', { class: 'wb-het-list' }, m.vars.map(([ipa, words]) =>
+            el('div', { class: 'wb-ms-row' },
+              el('span', { class: 'wb-het-ipa wb-ms-ipa' }, ipa),
+              el('div', { class: 'wb-chips' }, words.map(w =>
+                el('button', { type: 'button', class: 'wb-chip', onclick: () => say(w) }, w)))))))));
+    body.append(ctrl, grid);
   }
 
   function render(){
@@ -6373,13 +6581,14 @@ window.renderToYou = renderToYou;
     const head = el('div', { class: 'wb-head' },
       el('div', {},
         el('h2', { class: 'wb-title' }, '词汇构建'),
-        el('p', { class: 'wb-sub' }, '用词族、词根词缀、合成词与一形多音串联记忆，把零散单词变成一张网。')),
+        el('p', { class: 'wb-sub' }, '用词族、词根词缀、合成词、一形多音与多音拼写串联记忆，把零散单词变成一张网。')),
       el('div', { class: 'wb-tabs' },
         [
-          ['family', '词族网络'],
-          ['affix', '词根词缀'],
-          ['compound', '合成词'],
-          ['heteronym', '一形多音'],
+          ['family', `词族网络`],
+          ['affix', `词根词缀 (${AFFIXES.length})`],
+          ['compound', `合成词 (${COMPOUNDS.length})`],
+          ['heteronym', `一形多音 (${HETERONYMS.length})`],
+          ['multispell', `多音拼写 (${MULTI_SPELLINGS.length})`],
         ].map(([k, lbl]) =>
           el('button', {
             type: 'button',
@@ -6391,12 +6600,13 @@ window.renderToYou = renderToYou;
     if (curSub === 'family') renderFamily(body);
     else if (curSub === 'affix') renderAffixes(body);
     else if (curSub === 'compound') renderCompounds(body);
-    else renderHeteronyms(body);
+    else if (curSub === 'heteronym') renderHeteronyms(body);
+    else renderMultiSpellings(body);
 
     root.append(head, body);
   }
 
-  window.WL_BUILD = { render };
+  window.WL_BUILD = { render, detectAffixes, openAffix };
 })();
 
 (function(){
@@ -8260,6 +8470,23 @@ function renderDetail(e, animDir='fade'){
       waBody.append(el('div', {class:'wa-tip'}, `💡 ${wa.t}`));
     }
     box.append(el('div', {class:'card wa-card'}, head, waBody));
+  }
+
+  // Bidirectional link to Vocabulary Building (词汇构建 -> 词根词缀)
+  if (window.WL_BUILD && window.WL_BUILD.detectAffixes) {
+    const affHits = window.WL_BUILD.detectAffixes(e.w);
+    if (affHits.length) {
+      box.append(el('div', {class:'card wb-link-card'},
+        el('div', {class:'wb-link-row'},
+          el('span', {class:'wb-lbl'}, '构词拆解'),
+          el('div', {class:'wa-chips'}, affHits.map(h =>
+            el('button', {
+              type: 'button',
+              class: 'wb-link-chip',
+              title: `点击在「构建 · 词根词缀」中查看 ${h.form}（${h.mean}）`,
+              onclick: () => window.WL_BUILD.openAffix(h.form),
+            }, `${h.form} `, el('small', {}, `${h.kind} · ${h.mean}`)))))));
+    }
   }
 
   if (hasAnalysis) {
