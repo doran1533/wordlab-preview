@@ -1095,6 +1095,45 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
 .auth-status{font-size:12.5px;color:#485A4C;min-height:18px}
 .auth-cfg{font-size:12.5px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
 .auth-cfg summary{cursor:pointer;font-weight:600}
+.wb-wrap{max-width:1180px;margin:0 auto;padding:22px 24px 48px}
+.wb-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px}
+.wb-title{margin:0;font:600 26px/1.2 var(--serif);color:var(--ink)}
+.wb-sub{margin:4px 0 0;font-size:13.5px;color:var(--ink2)}
+.wb-tabs{display:inline-flex;gap:4px;background:var(--paper-tint);border:1px solid var(--line);border-radius:11px;padding:3px}
+.wb-tab{border:none;background:transparent;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink2);transition:.14s}
+.wb-tab.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(57,69,72,.1)}
+.wb-ctrl{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.wb-search{flex:1;min-width:220px;max-width:380px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;outline:none}
+.wb-search:focus{border-color:var(--m-blue);box-shadow:0 0 0 3px var(--accent-soft)}
+.wb-sel{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 11px;font-size:13px}
+.wb-count{font-size:12.5px;color:var(--ink3);margin-left:auto}
+.wb-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.wb-pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;color:var(--ink2)}
+.wb-pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.wb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.wb-card{padding:16px 18px;margin-bottom:0;display:flex;flex-direction:column;gap:10px}
+.wb-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wb-word-btn{border:none;background:transparent;padding:0;font:700 20px/1.2 var(--word-font);color:var(--ink);text-align:left}
+.wb-word-btn:hover{color:var(--accent-ink);text-decoration:underline}
+.wb-spk{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:99px;width:30px;height:30px;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.wb-spk:hover{border-color:var(--m-blue);background:var(--accent-soft)}
+.wb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wb-chip{border:1px solid #c6d0d8;background:#fff;color:var(--ink);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:500;transition:.14s}
+.wb-chip:hover{border-color:var(--m-blue);background:var(--accent-soft);color:var(--accent-ink)}
+.wb-tip{font-size:12.5px;line-height:1.5;color:var(--ink2);border-top:1px dashed var(--line);padding-top:7px}
+.wb-form{font:700 20px var(--word-font);color:var(--m-pine)}
+.wb-kind{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(94,107,67,.12);color:#485A4C}
+.wb-mean{font-size:13.5px;color:var(--ink2)}
+.wb-eq{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wb-part{padding:2px 9px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font:600 13px var(--word-font)}
+.wb-plus{color:var(--ink3);font-weight:700}
+.wb-zh{font-size:13.5px;color:var(--ink2)}
+.wb-het-list{display:flex;flex-direction:column;gap:6px}
+.wb-het-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 8px;border-radius:8px;background:var(--paper-tint)}
+.wb-het-pos{font-weight:700;color:var(--m-pine);min-width:48px}
+.wb-het-ipa{font-family:var(--ipa);color:var(--ink)}
+.wb-het-zh{color:var(--ink2);margin-left:auto;text-align:right}
+.wb-more{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);padding:12px}
 </style>
 </head>
 <body>
@@ -1120,6 +1159,7 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
   <div class="subnav-group on" id="subnav-english" data-group="english">
     <button id="tab-phonetics" class="subtab" data-tab="phonetics" role="tab" title="音标、自然拼读、音标规范与规则库">音标</button>
     <button id="tab-learn" class="subtab on" data-tab="learn" role="tab">单词</button>
+    <button id="tab-build" class="subtab" data-tab="build" role="tab" title="词族网络、词根词缀、合成词与一形多音">构建</button>
     <button id="tab-reading" class="subtab" data-tab="reading" role="tab">阅读</button>
     <button id="tab-listening" class="subtab" data-tab="listening" role="tab">听力</button>
   </div>
@@ -1189,6 +1229,10 @@ body:not(.in-toyou) .side{top:118px;max-height:calc(100vh - 134px)}
 
 <main id="view-toyou" class="view">
   <section class="toyou" id="toyou"></section>
+</main>
+
+<main id="view-build" class="view">
+  <div class="wb-wrap" id="build-root"></div>
 </main>
 
 <main id="view-reading" class="view">
@@ -6078,6 +6122,283 @@ window.renderToYou = renderToYou;
   }
 })();
 
+/* WordLab Vocabulary Building Module (词汇构建)
+   4 pillars:
+   1. 词族网络 — powered by 3,314 Word Atlas (CC BY 4.0) word family networks
+   2. 词根词缀 — curated high-frequency prefixes, suffixes, and Latin/Greek roots
+   3. 合成词   — everyday & academic compound words (A + B = AB)
+   4. 一形多音 — classic English heteronyms (same spelling, different stress/IPA/POS)
+*/
+(function(){
+  const AFFIXES = [
+    { kind: '前缀', form: 'un-', mean: '不；非；相反', ex: ['unhappy', 'unable', 'unusual', 'unlock'] },
+    { kind: '前缀', form: 're-', mean: '再；重新；返回', ex: ['return', 'repeat', 'rebuild', 'review'] },
+    { kind: '前缀', form: 'dis-', mean: '不；否定；分开', ex: ['agree', 'disagree', 'appear', 'disappear'] },
+    { kind: '前缀', form: 'pre-', mean: '在……之前；预先', ex: ['preview', 'predict', 'prepare', 'prefix'] },
+    { kind: '前缀', form: 'in- / im-', mean: '不；向内', ex: ['incorrect', 'possible', 'impossible', 'include'] },
+    { kind: '前缀', form: 'inter-', mean: '在……之间；相互', ex: ['internet', 'international', 'interact', 'interview'] },
+    { kind: '前缀', form: 'sub-', mean: '在……下；次级', ex: ['subway', 'subject', 'subtitle', 'submarine'] },
+    { kind: '前缀', form: 'mis-', mean: '错误地；误', ex: ['mistake', 'misunderstand', 'mislead', 'misuse'] },
+    { kind: '后缀', form: '-tion / -sion', mean: '名词后缀：行为/状态', ex: ['education', 'decision', 'information', 'action'] },
+    { kind: '后缀', form: '-ment', mean: '名词后缀：结果/过程', ex: ['development', 'agreement', 'environment', 'moment'] },
+    { kind: '后缀', form: '-able / -ible', mean: '形容词后缀：可……的', ex: ['comfortable', 'possible', 'available', 'reliable'] },
+    { kind: '后缀', form: '-ful / -less', mean: '充满……的 / 没有……的', ex: ['useful', 'useless', 'careful', 'careless'] },
+    { kind: '后缀', form: '-ous', mean: '形容词后缀：具有……特质的', ex: ['famous', 'dangerous', 'curious', 'various'] },
+    { kind: '后缀', form: '-er / -or / -ist', mean: '名词后缀：做……的人/物', ex: ['teacher', 'visitor', 'artist', 'scientist'] },
+    { kind: '后缀', form: '-ize / -ise', mean: '动词后缀：使……化', ex: ['realize', 'organize', 'modernize', 'recognize'] },
+    { kind: '后缀', form: '-ly', mean: '副词后缀（或部分形容词）', ex: ['quickly', 'actually', 'friendly', 'monthly'] },
+    { kind: '词根', form: 'spect', mean: '看（to look）', ex: ['respect', 'inspect', 'expect', 'aspect'] },
+    { kind: '词根', form: 'dict', mean: '说（to say）', ex: ['dictionary', 'predict', 'dictation', 'contradict'] },
+    { kind: '词根', form: 'port', mean: '搬运；携带（to carry）', ex: ['transport', 'export', 'import', 'support'] },
+    { kind: '词根', form: 'struct', mean: '建造；结构（to build）', ex: ['structure', 'construct', 'instruct', 'destroy'] },
+    { kind: '词根', form: 'scrib / script', mean: '写（to write）', ex: ['describe', 'description', 'script', 'subscribe'] },
+    { kind: '词根', form: 'vis / vid', mean: '看见（to see）', ex: ['visit', 'vision', 'visible', 'video'] },
+    { kind: '词根', form: 'duc / duct', mean: '引导（to lead）', ex: ['educate', 'produce', 'conduct', 'reduce'] },
+    { kind: '词根', form: 'tract', mean: '拉；吸引（to pull）', ex: ['attract', 'contract', 'extract', 'abstract'] },
+  ];
+
+  const COMPOUNDS = [
+    ['class', 'room', 'classroom', '教室'],
+    ['sun', 'flower', 'sunflower', '向日葵'],
+    ['book', 'shop', 'bookshop', '书店'],
+    ['note', 'book', 'notebook', '笔记本'],
+    ['earth', 'quake', 'earthquake', '地震'],
+    ['green', 'house', 'greenhouse', '温室'],
+    ['wild', 'life', 'wildlife', '野生动植物'],
+    ['back', 'ground', 'background', '背景'],
+    ['feed', 'back', 'feedback', '反馈'],
+    ['break', 'through', 'breakthrough', '突破'],
+    ['wide', 'spread', 'widespread', '广泛的'],
+    ['life', 'style', 'lifestyle', '生活方式'],
+    ['net', 'work', 'network', '网络'],
+    ['frame', 'work', 'framework', '框架'],
+    ['land', 'mark', 'landmark', '地标'],
+    ['time', 'table', 'timetable', '时间表'],
+    ['every', 'where', 'everywhere', '到处'],
+    ['home', 'town', 'hometown', '家乡'],
+    ['week', 'end', 'weekend', '周末'],
+    ['air', 'port', 'airport', '机场'],
+  ];
+
+  const HETERONYMS = [
+    { w: 'record', forms: [['n.', '/ˈrekɔːrd/', '记录；唱片'], ['v.', '/rɪˈkɔːrd/', '录音；记录']] },
+    { w: 'present', forms: [['n./adj.', '/ˈprezənt/', '礼物；现在的'], ['v.', '/prɪˈzent/', '呈现；颁发']] },
+    { w: 'produce', forms: [['v.', '/prəˈduːs/', '生产；制造'], ['n.', '/ˈproʊduːs/', '农产品']] },
+    { w: 'increase', forms: [['v.', '/ɪnˈkriːs/', '增加'], ['n.', '/ˈɪnkriːs/', '增长']] },
+    { w: 'object', forms: [['n.', '/ˈɑːbdʒekt/', '物体；目标'], ['v.', '/əbˈdʒekt/', '反对']] },
+    { w: 'permit', forms: [['v.', '/pərˈmɪt/', '允许'], ['n.', '/ˈpɜːrmɪt/', '许可证']] },
+    { w: 'tear', forms: [['n.', '/tɪr/', '眼泪'], ['v.', '/ter/', '撕裂']] },
+    { w: 'wind', forms: [['n.', '/wɪnd/', '风'], ['v.', '/waɪnd/', '缠绕；上发条']] },
+    { w: 'lead', forms: [['v.', '/liːd/', '领导；通向'], ['n.', '/led/', '铅']] },
+    { w: 'live', forms: [['v.', '/lɪv/', '居住；生活'], ['adj.', '/laɪv/', '现场的；活的']] },
+    { w: 'read', forms: [['v. 原形', '/riːd/', '读'], ['v. 过去', '/red/', '读过']] },
+    { w: 'close', forms: [['v.', '/kloʊz/', '关闭'], ['adj.', '/kloʊs/', '近的；亲密的']] },
+    { w: 'minute', forms: [['n.', '/ˈmɪnɪt/', '分钟'], ['adj.', '/maɪˈnuːt/', '微小的']] },
+    { w: 'bow', forms: [['v.', '/baʊ/', '鞠躬'], ['n.', '/boʊ/', '弓；蝴蝶结']] },
+  ];
+
+  let curSub = 'family';
+  let famQuery = '';
+  let famCefr = '';
+  let affixKind = '全部';
+
+  function el(tag, attrs, ...kids){
+    const n = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'onclick' || k === 'oninput' || k === 'onchange') n[k] = v;
+        else if (k === 'class') n.className = v;
+        else n.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    const addKid = c => {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) { for (const x of c) addKid(x); return; }
+      n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    };
+    for (const c of kids) addKid(c);
+    return n;
+  }
+
+  function say(w){
+    if (typeof window.speak === 'function') window.speak(w);
+  }
+
+  function jumpToWordIfExists(word){
+    const norm = String(word || '').trim().toLowerCase();
+    if (!Array.isArray(window.DATA)) { say(word); return; }
+    const hit = window.DATA.find(e => String(e.w || '').trim().toLowerCase() === norm);
+    if (hit && typeof window.select === 'function' && typeof window.switchTab === 'function') {
+      window.switchTab('learn');
+      window.select(hit.i);
+    } else {
+      say(word);
+    }
+  }
+
+  function getFamilyEntries(){
+    const wa = (window.__WL_PACK__ && window.__WL_PACK__.wordAtlas) || {};
+    const out = [];
+    for (const [w, obj] of Object.entries(wa)) {
+      if (obj && Array.isArray(obj.fm) && obj.fm.length) {
+        out.push({ w, c: obj.c || '', fm: obj.fm, t: obj.t || '' });
+      }
+    }
+    out.sort((a, b) => a.w.localeCompare(b.w));
+    return out;
+  }
+
+  function renderFamily(body){
+    const all = getFamilyEntries();
+    const ctrl = el('div', { class: 'wb-ctrl' });
+    const qInp = el('input', {
+      type: 'search',
+      class: 'wb-search',
+      placeholder: '搜索词族或派生词（如 strong / use / nation）',
+      value: famQuery,
+      oninput: () => { famQuery = qInp.value; renderFamilyGrid(); },
+    });
+    const cefrSel = el('select', {
+      class: 'wb-sel',
+      onchange: () => { famCefr = cefrSel.value; renderFamilyGrid(); },
+    }, ['全部 CEFR', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(lbl => {
+      const val = lbl === '全部 CEFR' ? '' : lbl;
+      const opt = el('option', { value: val }, lbl);
+      if (val === famCefr) opt.selected = true;
+      return opt;
+    }));
+    const countEl = el('span', { class: 'wb-count' }, '');
+    ctrl.append(qInp, cefrSel, countEl);
+
+    const grid = el('div', { class: 'wb-grid' });
+    body.append(ctrl, grid);
+
+    function renderFamilyGrid(){
+      grid.textContent = '';
+      const q = famQuery.trim().toLowerCase();
+      const filtered = all.filter(it => {
+        if (famCefr && it.c !== famCefr) return false;
+        if (!q) return true;
+        if (it.w.includes(q)) return true;
+        return it.fm.some(x => x.toLowerCase().includes(q));
+      });
+      countEl.textContent = `共 ${filtered.length} 组词族（数据：Word Atlas · CC BY 4.0）`;
+      const show = filtered.slice(0, 60);
+      if (!show.length) {
+        grid.append(el('div', { class: 'empty' }, '未找到匹配词族'));
+        return;
+      }
+      for (const it of show) {
+        const chips = it.fm.map(f => {
+          const cleanW = f.split('(')[0].trim();
+          return el('button', {
+            type: 'button',
+            class: 'wb-chip',
+            title: `点击朗读：${cleanW}`,
+            onclick: () => say(cleanW),
+          }, f);
+        });
+        grid.append(el('div', { class: 'card wb-card' },
+          el('div', { class: 'wb-card-head' },
+            el('button', { type: 'button', class: 'wb-word-btn', title: '点击跳转单词详情或发音', onclick: () => jumpToWordIfExists(it.w) }, it.w),
+            it.c ? el('span', { class: 'wa-cefr' }, it.c) : null,
+            el('button', { type: 'button', class: 'wb-spk', title: '朗读主词', onclick: () => say(it.w) }, '🔊')),
+          el('div', { class: 'wb-chips' }, chips),
+          it.t ? el('div', { class: 'wb-tip' }, it.t) : null));
+      }
+      if (filtered.length > 60) {
+        grid.append(el('div', { class: 'wb-more' }, `已展示前 60 组（共 ${filtered.length} 组），输入关键词可精准筛选。`));
+      }
+    }
+    renderFamilyGrid();
+  }
+
+  function renderAffixes(body){
+    const bar = el('div', { class: 'wb-pills' },
+      ['全部', '前缀', '后缀', '词根'].map(k =>
+        el('button', {
+          type: 'button',
+          class: 'wb-pill' + (affixKind === k ? ' on' : ''),
+          onclick: () => { affixKind = k; render(); },
+        }, k)));
+    const list = AFFIXES.filter(a => affixKind === '全部' || a.kind === affixKind);
+    const grid = el('div', { class: 'wb-grid' },
+      list.map(a => el('div', { class: 'card wb-card' },
+        el('div', { class: 'wb-card-head' },
+          el('span', { class: 'wb-form' }, a.form),
+          el('span', { class: 'wb-kind' }, a.kind)),
+        el('div', { class: 'wb-mean' }, a.mean),
+        el('div', { class: 'wb-chips' }, a.ex.map(w =>
+          el('button', { type: 'button', class: 'wb-chip', onclick: () => say(w) }, '🔊 ', w))))));
+    body.append(bar, grid);
+  }
+
+  function renderCompounds(body){
+    const grid = el('div', { class: 'wb-grid' },
+      COMPOUNDS.map(([p1, p2, full, zh]) =>
+        el('div', { class: 'card wb-card' },
+          el('div', { class: 'wb-eq' },
+            el('span', { class: 'wb-part' }, p1),
+            el('span', { class: 'wb-plus' }, '+'),
+            el('span', { class: 'wb-part' }, p2),
+            el('span', { class: 'wb-plus' }, '=')),
+          el('div', { class: 'wb-card-head' },
+            el('button', { type: 'button', class: 'wb-word-btn', onclick: () => jumpToWordIfExists(full) }, full),
+            el('span', { class: 'wb-zh' }, zh),
+            el('button', { type: 'button', class: 'wb-spk', onclick: () => say(full) }, '🔊')))));
+    body.append(grid);
+  }
+
+  function renderHeteronyms(body){
+    const grid = el('div', { class: 'wb-grid' },
+      HETERONYMS.map(h =>
+        el('div', { class: 'card wb-card' },
+          el('div', { class: 'wb-card-head' },
+            el('button', { type: 'button', class: 'wb-word-btn', onclick: () => jumpToWordIfExists(h.w) }, h.w),
+            el('button', { type: 'button', class: 'wb-spk', onclick: () => say(h.w) }, '🔊')),
+          el('div', { class: 'wb-het-list' }, h.forms.map(([pos, ipa, zh]) =>
+            el('div', { class: 'wb-het-row' },
+              el('span', { class: 'wb-het-pos' }, pos),
+              el('span', { class: 'wb-het-ipa' }, ipa),
+              el('span', { class: 'wb-het-zh' }, zh)))))));
+    body.append(grid);
+  }
+
+  function render(){
+    const root = document.getElementById('build-root');
+    if (!root) return;
+    root.textContent = '';
+
+    const head = el('div', { class: 'wb-head' },
+      el('div', {},
+        el('h2', { class: 'wb-title' }, '词汇构建'),
+        el('p', { class: 'wb-sub' }, '用词族、词根词缀、合成词与一形多音串联记忆，把零散单词变成一张网。')),
+      el('div', { class: 'wb-tabs' },
+        [
+          ['family', '词族网络'],
+          ['affix', '词根词缀'],
+          ['compound', '合成词'],
+          ['heteronym', '一形多音'],
+        ].map(([k, lbl]) =>
+          el('button', {
+            type: 'button',
+            class: 'wb-tab' + (curSub === k ? ' on' : ''),
+            onclick: () => { curSub = k; render(); },
+          }, lbl))));
+
+    const body = el('div', { class: 'wb-body' });
+    if (curSub === 'family') renderFamily(body);
+    else if (curSub === 'affix') renderAffixes(body);
+    else if (curSub === 'compound') renderCompounds(body);
+    else renderHeteronyms(body);
+
+    root.append(head, body);
+  }
+
+  window.WL_BUILD = { render };
+})();
+
 (function(){
 'use strict';
 const RULES = JSON.parse(document.getElementById('rules-data').textContent);
@@ -7445,6 +7766,7 @@ async function activateStage(key, targetWordId=null){
     if (activeSub && !document.body.classList.contains('in-toyou')) {
       const tn = activeSub.dataset.tab;
       if (tn === 'phonetics') renderPhonetics();
+      else if (tn === 'build' && window.WL_BUILD) window.WL_BUILD.render();
       else if (tn === 'reading' && window.WL_READING) window.WL_READING.render();
       else if (tn === 'listening' && window.WL_LISTENING) window.WL_LISTENING.render();
       else if (tn === 'srs') renderSrs();
@@ -7593,6 +7915,7 @@ function switchTab(tabName){
     location.hash = '#w' + state.sel;
   }
   if (tabName === 'phonetics') renderPhonetics();
+  if (tabName === 'build' && window.WL_BUILD) window.WL_BUILD.render();
   if (tabName === 'reading' && window.WL_READING) window.WL_READING.render();
   if (tabName === 'listening' && window.WL_LISTENING) window.WL_LISTENING.render();
   if (tabName === 'srs') renderSrs();
